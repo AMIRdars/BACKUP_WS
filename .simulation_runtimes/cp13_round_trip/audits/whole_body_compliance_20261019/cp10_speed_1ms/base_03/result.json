@@ -1,0 +1,74 @@
+{
+  "scope": "simulation-only ungrasped base motion; not loaded transport",
+  "passed": true,
+  "acceleration_m_s2": 0.5,
+  "hold_s": 2.0,
+  "ROS_DOMAIN_ID": "97",
+  "IGN_PARTITION": "amir_cp10_base_03",
+  "leader_model": {
+    "wheel_radius_m": 0.076,
+    "wheel_limits_rad_s": {
+      "front_left_joint": 20.0,
+      "front_right_joint": 20.0,
+      "back_left_joint": 20.0,
+      "back_right_joint": 20.0
+    },
+    "hardware_plugins": [
+      "gz_ros2_control/GazeboSimSystem",
+      "gz_ros2_control/GazeboSimSystem"
+    ]
+  },
+  "follower_model": {
+    "wheel_radius_m": 0.076,
+    "wheel_limits_rad_s": {
+      "front_left_joint": 20.0,
+      "front_right_joint": 20.0,
+      "back_left_joint": 20.0,
+      "back_right_joint": 20.0
+    },
+    "hardware_plugins": [
+      "gz_ros2_control/GazeboSimSystem",
+      "gz_ros2_control/GazeboSimSystem"
+    ]
+  },
+  "initial_placement": {
+    "leader": [
+      -10.00000000302034,
+      2.9680329781116126e-08,
+      4.983978531135286e-07
+    ],
+    "follower": [
+      10.000000003020359,
+      -2.9680371733180702e-08,
+      -3.1415921551919577
+    ]
+  },
+  "final_controllers": {
+    "leader": {
+      "joint_state_broadcaster": "active",
+      "arm_controller": "inactive",
+      "gripper_controller": "active",
+      "mecanum_drive_controller": "inactive"
+    },
+    "follower": {
+      "joint_state_broadcaster": "active",
+      "arm_controller": "inactive",
+      "gripper_controller": "active",
+      "mecanum_drive_controller": "inactive"
+    }
+  },
+  "owned_process_roots": {
+    "scene": {
+      "pid": 39729,
+      "returncode": 0
+    },
+    "evaluation": {
+      "pid": 39730,
+      "returncode": 0
+    },
+    "placement_bridge": {
+      "pid": 39731,
+      "returncode": 0
+    }
+  }
+}

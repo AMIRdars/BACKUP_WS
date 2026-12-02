@@ -1,0 +1,739 @@
+{
+  "suite_complete": true,
+  "started_at": "2026-12-02 22:39:27 +0900",
+  "completed_at": "2026-12-03 01:23:21 +0900",
+  "cases": [
+    {
+      "name": "lower_micro_gui",
+      "state": "passed",
+      "elapsed_s": 198.42312706098892,
+      "documented_command": "ros2 launch cooperative_transport_bringup compliance_z_lower_return.launch.py    z_distance_m:=0.005    headless:=false gui_nvidia_offload:=true keep_gui_open:=true",
+      "actual_gui_verified": true,
+      "peak_following_error_m": 0.00381006398241933,
+      "report_html": "z_index.html",
+      "error": "",
+      "safe_stop_verified": true,
+      "grasp_held_after_stop": true,
+      "gripper_hold_verified": true,
+      "remaining_owned_pids": [],
+      "source_result": "lower_micro_gui/case/trial/result.json",
+      "base_assist_observed": false,
+      "passed": true
+    },
+    {
+      "name": "world_avoid",
+      "state": "passed",
+      "elapsed_s": 27.871483056020224,
+      "documented_command": "ros2 launch amir_transport_world validation_world.launch.py    scenario:=avoid headless:=false gui_nvidia_offload:=true",
+      "actual_gui_verified": true,
+      "peak_following_error_m": null,
+      "report_html": null,
+      "error": null,
+      "source_result": "world_avoid/measured_scene.json",
+      "remaining_owned_pids": [],
+      "scene_checks": {
+        "payload_height_matches": true,
+        "payload_bottom_matches": true,
+        "supported_by_start_table": true,
+        "pose_fresh": true,
+        "automatic_transport_disabled": true,
+        "all_controllers_active": true,
+        "leader_joints": true,
+        "follower_joints": true,
+        "leader_ft": true,
+        "follower_ft": true,
+        "no_duplicate_writer_/leader/rover_twist": true,
+        "no_duplicate_writer_/leader/arm_controller/joint_trajectory": true,
+        "no_duplicate_writer_/leader/mecanum_drive_controller/reference_unstamped": true,
+        "no_duplicate_writer_/follower/rover_twist": true,
+        "no_duplicate_writer_/follower/arm_controller/joint_trajectory": true,
+        "no_duplicate_writer_/follower/mecanum_drive_controller/reference_unstamped": true
+      },
+      "passed": true
+    },
+    {
+      "name": "world_over",
+      "state": "passed",
+      "elapsed_s": 30.931115291983588,
+      "documented_command": "ros2 launch amir_transport_world validation_world.launch.py    scenario:=over headless:=false gui_nvidia_offload:=true",
+      "actual_gui_verified": true,
+      "peak_following_error_m": null,
+      "report_html": null,
+      "error": null,
+      "source_result": "world_over/measured_scene.json",
+      "remaining_owned_pids": [],
+      "scene_checks": {
+        "payload_height_matches": true,
+        "payload_bottom_matches": true,
+        "supported_by_start_table": true,
+        "pose_fresh": true,
+        "automatic_transport_disabled": true,
+        "all_controllers_active": true,
+        "leader_joints": true,
+        "follower_joints": true,
+        "leader_ft": true,
+        "follower_ft": true,
+        "no_duplicate_writer_/leader/rover_twist": true,
+        "no_duplicate_writer_/leader/arm_controller/joint_trajectory": true,
+        "no_duplicate_writer_/leader/mecanum_drive_controller/reference_unstamped": true,
+        "no_duplicate_writer_/follower/rover_twist": true,
+        "no_duplicate_writer_/follower/arm_controller/joint_trajectory": true,
+        "no_duplicate_writer_/follower/mecanum_drive_controller/reference_unstamped": true
+      },
+      "passed": true
+    },
+    {
+      "name": "world_regrasp",
+      "state": "passed",
+      "elapsed_s": 27.91840186799527,
+      "documented_command": "ros2 launch amir_transport_world validation_world.launch.py    scenario:=regrasp headless:=false gui_nvidia_offload:=true",
+      "actual_gui_verified": true,
+      "peak_following_error_m": null,
+      "report_html": null,
+      "error": null,
+      "source_result": "world_regrasp/measured_scene.json",
+      "remaining_owned_pids": [],
+      "scene_checks": {
+        "payload_height_matches": true,
+        "payload_bottom_matches": true,
+        "supported_by_start_table": true,
+        "pose_fresh": true,
+        "automatic_transport_disabled": true,
+        "all_controllers_active": true,
+        "leader_joints": true,
+        "follower_joints": true,
+        "leader_ft": true,
+        "follower_ft": true,
+        "no_duplicate_writer_/leader/rover_twist": true,
+        "no_duplicate_writer_/leader/arm_controller/joint_trajectory": true,
+        "no_duplicate_writer_/leader/mecanum_drive_controller/reference_unstamped": true,
+        "no_duplicate_writer_/follower/rover_twist": true,
+        "no_duplicate_writer_/follower/arm_controller/joint_trajectory": true,
+        "no_duplicate_writer_/follower/mecanum_drive_controller/reference_unstamped": true
+      },
+      "passed": true
+    },
+    {
+      "name": "world_scene_only",
+      "state": "passed",
+      "elapsed_s": 12.602716427994892,
+      "documented_command": "ros2 launch amir_transport_world validation_world.launch.py    scenario:=avoid spawn_robots:=false headless:=false gui_nvidia_offload:=true",
+      "actual_gui_verified": true,
+      "peak_following_error_m": null,
+      "report_html": null,
+      "error": null,
+      "source_result": "world_scene_only/measured_scene.json",
+      "remaining_owned_pids": [],
+      "scene_checks": {
+        "payload_height_matches": true,
+        "payload_bottom_matches": true,
+        "supported_by_start_table": true,
+        "pose_fresh": true,
+        "automatic_transport_disabled": true
+      },
+      "passed": true
+    },
+    {
+      "name": "z_arm_only_micro",
+      "state": "passed",
+      "elapsed_s": 237.4973339329881,
+      "documented_command": "ros2 launch cooperative_transport_bringup compliance_z_admittance.launch.py    z_phase:=1C enable_base_assist:=false    z_distance_m:=0.005 x_distance_m:=0.0 speed_m_s:=0.001    headless:=false gui_nvidia_offload:=true keep_gui_open:=true",
+      "actual_gui_verified": true,
+      "peak_following_error_m": 0.000834605476269648,
+      "report_html": "z_index.html",
+      "error": "",
+      "safe_stop_verified": true,
+      "grasp_held_after_stop": true,
+      "gripper_hold_verified": true,
+      "remaining_owned_pids": [],
+      "source_result": "z_arm_only_micro/case/trial/result.json",
+      "base_assist_observed": false,
+      "passed": true
+    },
+    {
+      "name": "x_arm_pull_push",
+      "state": "passed",
+      "elapsed_s": 288.53198919197894,
+      "documented_command": "ros2 launch cooperative_transport_bringup compliance_round_trip.launch.py    control_mode:=ARM_ONLY phase:=1 arm_only_trial:=dual_arm    enable_base_assist:=false    dual_arm_distance_m:=0.213    dual_arm_speed_m_s:=0.0536    dual_arm_return:=true dual_arm_push_distance_m:=auto    dual_arm_push_speed_m_s:=0.03    dual_arm_follow_tolerance_m:=0.01    headless:=false gui_nvidia_offload:=true record_data:=true",
+      "actual_gui_verified": true,
+      "peak_following_error_m": 0.0025873090021817616,
+      "report_html": null,
+      "error": "",
+      "safe_stop_verified": true,
+      "grasp_held_after_stop": true,
+      "gripper_hold_verified": true,
+      "remaining_owned_pids": [],
+      "source_result": "x_arm_pull_push/case/trial/result.json",
+      "pull_push_measured_legs": {
+        "pull": {
+          "leader_local_x_displacement_m": 0.21299995782467207,
+          "follower_local_x_displacement_m": -0.2127947273420599,
+          "payload_displacement_xyz_m": [
+            0.21285359953713281,
+            4.4776917834039965e-05,
+            -5.02876396846208e-06
+          ],
+          "payload_receipt_age_sim_s": 0.0,
+          "first_sim_s": 105.936,
+          "last_sim_s": 115.524,
+          "samples": 1150
+        },
+        "push": {
+          "leader_local_x_displacement_m": -0.4259992577731549,
+          "follower_local_x_displacement_m": 0.4234608546548478,
+          "payload_displacement_xyz_m": [
+            -0.42467049710028487,
+            -1.8704969494340185e-05,
+            8.298038300436072e-05
+          ],
+          "payload_receipt_age_sim_s": 0.0,
+          "first_sim_s": 118.536,
+          "last_sim_s": 147.272,
+          "samples": 3024
+        },
+        "final_position": {
+          "leader_net_local_TCP_xyz_m": [
+            -0.21299929936580841,
+            1.2125897035663055e-07,
+            -6.518329953575375e-08
+          ],
+          "leader_final_position_error_m": 7.140314214668628e-07,
+          "follower_net_local_TCP_xyz_m": [
+            0.2108358583131149,
+            -1.9975518358265888e-05,
+            -0.0004212423317883074
+          ],
+          "follower_final_position_error_m": 0.0022048476964039838,
+          "requested_leader_final_offset_m": -0.213,
+          "measurement_sim_s": 149.272,
+          "measurement_phase": "HOLD",
+          "settling_after_push_s": 2.0
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "xy_phase1",
+      "state": "passed",
+      "elapsed_s": 198.4028821910033,
+      "documented_command": "ros2 launch cooperative_transport_bringup compliance_round_trip.launch.py    control_mode:=ARM_ONLY phase:=1 arm_only_trial:=dual_arm_xy    enable_base_assist:=false    arm_xy_world_x_m:=0.002 arm_xy_world_y_m:=0.002    arm_xy_speed_m_s:=0.003    follower_control_rate_hz:=50 dual_arm_follow_tolerance_m:=0.01    headless:=false gui_nvidia_offload:=true record_data:=true",
+      "actual_gui_verified": true,
+      "peak_following_error_m": 0.0006184393081971493,
+      "report_html": "xy_index.html",
+      "error": "",
+      "safe_stop_verified": true,
+      "grasp_held_after_stop": true,
+      "gripper_hold_verified": true,
+      "remaining_owned_pids": [],
+      "source_result": "xy_phase1/case/trial/result.json",
+      "measured_motion": {
+        "leader": {
+          "world_displacement_xyz_m": [
+            0.0020035836500076343,
+            0.0019796068097864706,
+            -2.7032923566316924e-07
+          ],
+          "projected_progress_m": 0.0028165409848779736,
+          "endpoint_error_m": 2.07074342292343e-05,
+          "grasp_translation_residual_peak_m": 0.0002984948211573604,
+          "base_GT_drift_peak_m": 5.064659095597955e-06,
+          "base_GT_yaw_drift_peak_rad": 4.136688509965329e-05,
+          "left_force_range_N": [
+            17.240437262129937,
+            17.27121153484265
+          ],
+          "right_force_range_N": [
+            20.19057437679737,
+            20.22057550869529
+          ]
+        },
+        "follower": {
+          "world_displacement_xyz_m": [
+            0.002088222255923977,
+            0.0013958105663147457,
+            1.5563146482655554e-07
+          ],
+          "projected_progress_m": 0.0024635832344815064,
+          "endpoint_error_m": 0.0006105964808598039,
+          "grasp_translation_residual_peak_m": 0.0003248384773222063,
+          "base_GT_drift_peak_m": 5.872217008585293e-06,
+          "base_GT_yaw_drift_peak_rad": 2.259668548187932e-05,
+          "left_force_range_N": [
+            17.248795965625142,
+            18.594438924267255
+          ],
+          "right_force_range_N": [
+            20.10616249477269,
+            21.455872533705733
+          ]
+        },
+        "object": {
+          "world_displacement_xyz_m": [
+            0.0020127833889651762,
+            0.0017044422676684944,
+            7.579327711892958e-06
+          ],
+          "projected_progress_m": 0.0026284754690062855,
+          "endpoint_error_m": 0.0002959311311486867,
+          "rotation_peak_rad": 0.0006059428240948088
+        }
+      },
+      "position_tracking_tolerance_m": 0.01,
+      "passed": true
+    },
+    {
+      "name": "xy_phase2",
+      "state": "passed",
+      "elapsed_s": 339.58381955401273,
+      "documented_command": "ros2 launch cooperative_transport_bringup compliance_round_trip.launch.py    control_mode:=ARM_ONLY phase:=2 arm_only_trial:=dual_arm_xy    enable_base_assist:=false    arm_xy_world_x_m:=0.030 arm_xy_world_y_m:=0.002    leader_base_world_x_m:=0.020 leader_base_world_y_m:=-0.00075    arm_xy_speed_m_s:=0.003    follower_control_rate_hz:=50 dual_arm_follow_tolerance_m:=0.01    headless:=false gui_nvidia_offload:=true record_data:=true",
+      "actual_gui_verified": true,
+      "peak_following_error_m": 0.00014036787007085008,
+      "report_html": "phase2_index.html",
+      "error": "",
+      "safe_stop_verified": true,
+      "grasp_held_after_stop": true,
+      "gripper_hold_verified": true,
+      "remaining_owned_pids": [],
+      "source_result": "xy_phase2/case/trial/result.json",
+      "measured_motion": {
+        "leader": {
+          "world_displacement_xyz_m": [
+            0.029973772845947266,
+            0.001974966546475847,
+            -7.271081159387904e-07
+          ],
+          "projected_progress_m": 0.030038758491140762,
+          "endpoint_error_m": 3.6263839996116746e-05,
+          "legacy_world_offset_change_peak_m": 6.370370546007383e-05,
+          "grasp_translation_residual_peak_m": 6.370370546007383e-05,
+          "base_GT_drift_peak_m": 0.019990671241791377,
+          "base_GT_yaw_drift_peak_rad": 4.9090454640847755e-05,
+          "base_world_displacement_xy_m": [
+            0.019976554436679228,
+            -0.0007511388259012501
+          ],
+          "left_force_range_N": [
+            15.811700444347403,
+            17.25761033768686
+          ],
+          "right_force_range_N": [
+            19.296000839416337,
+            20.206630644995005
+          ]
+        },
+        "follower": {
+          "world_displacement_xyz_m": [
+            0.03011392344354813,
+            0.0019729285872279057,
+            2.032230199677798e-06
+          ],
+          "projected_progress_m": 0.030178463114258976,
+          "endpoint_error_m": 0.00011711337386876748,
+          "legacy_world_offset_change_peak_m": 0.0001035544867176429,
+          "grasp_translation_residual_peak_m": 0.0001035544867176429,
+          "base_GT_drift_peak_m": 3.016496275121074e-05,
+          "base_GT_yaw_drift_peak_rad": 2.243474738161666e-05,
+          "left_force_range_N": [
+            16.42735473188719,
+            18.532608023086617
+          ],
+          "right_force_range_N": [
+            19.255944184280196,
+            21.47718314457271
+          ]
+        },
+        "object": {
+          "world_displacement_xyz_m": [
+            0.030022203380184614,
+            0.0020163334015674632,
+            4.681921217386531e-07
+          ],
+          "projected_progress_m": 0.030089833441659025,
+          "endpoint_error_m": 2.7567903479398184e-05,
+          "rotation_peak_rad": 0.0003085439045641655
+        }
+      },
+      "position_tracking_tolerance_m": 0.01,
+      "passed": true
+    },
+    {
+      "name": "leader_base_micro",
+      "state": "passed",
+      "elapsed_s": 186.46973744599381,
+      "documented_command": "ros2 launch cooperative_transport_bringup compliance_arm_first.launch.py    phase:=1 enable_base_assist:=false    leader_base_distance_m:=0.009 arm_only_speed_m_s:=0.005    headless:=false gui_nvidia_offload:=true keep_gui_open:=true",
+      "actual_gui_verified": true,
+      "peak_following_error_m": null,
+      "report_html": null,
+      "error": "",
+      "safe_stop_verified": true,
+      "grasp_held_after_stop": true,
+      "gripper_hold_verified": true,
+      "remaining_owned_pids": [],
+      "source_result": "leader_base_micro/case/trial/result.json",
+      "passed": true
+    },
+    {
+      "name": "xy_phase3_medium",
+      "state": "failed",
+      "elapsed_s": 723.9468757429859,
+      "documented_command": "ros2 launch cooperative_transport_bringup compliance_round_trip.launch.py    control_mode:=ARM_ONLY phase:=3 arm_only_trial:=dual_arm_xy    enable_base_assist:=true    arm_xy_world_x_m:=0.250 arm_xy_world_y_m:=0.010    leader_base_world_x_m:=0.050 leader_base_world_y_m:=0.010    arm_xy_speed_m_s:=0.003 phase3_y_damping_ns_m:=0.5    follower_control_rate_hz:=50 dual_arm_follow_tolerance_m:=0.01    headless:=false gui_nvidia_offload:=true record_data:=true",
+      "actual_gui_verified": true,
+      "peak_following_error_m": 0.0009466273150859685,
+      "report_html": "phase3_index.html",
+      "error": "measured XY motion acceptance failed: ['leader_native_left_within_inherited_force_band', 'leader_native_right_within_inherited_force_band', 'follower_native_left_within_inherited_force_band', 'follower_native_right_within_inherited_force_band']",
+      "safe_stop_verified": true,
+      "grasp_held_after_stop": true,
+      "gripper_hold_verified": true,
+      "remaining_owned_pids": [],
+      "source_result": "xy_phase3_medium/case/trial/result.json",
+      "measured_motion": {
+        "leader": {
+          "world_displacement_xyz_m": [
+            0.2498597838405181,
+            0.00998591000593922,
+            -1.75721410911045e-05
+          ],
+          "projected_progress_m": 0.2500592527935305,
+          "endpoint_error_m": 0.0001420136593958894,
+          "local_FK_endpoint_error_m": 9.55977582270284e-07,
+          "world_endpoint_limit_m": 0.01,
+          "legacy_world_offset_change_peak_m": 0.00037855599194323055,
+          "grasp_translation_residual_peak_m": 0.00037855599194323055,
+          "base_GT_drift_peak_m": 0.050841650351261904,
+          "base_GT_yaw_drift_peak_rad": 7.528419944072151e-06,
+          "base_world_displacement_xy_m": [
+            0.049847555956356704,
+            0.009999547313211895
+          ],
+          "left_force_range_N": [
+            0.41741879955142114,
+            18.560308686435636
+          ],
+          "right_force_range_N": [
+            2.439068717839523,
+            21.421297905011343
+          ],
+          "observer_latched_debug_age_peak_s": 0.07999999999998408,
+          "encoder_age_at_control_source_peak_s": 0.008000000000038199
+        },
+        "follower": {
+          "world_displacement_xyz_m": [
+            0.2501474175861199,
+            0.00908899239052767,
+            2.2798322186767805e-06
+          ],
+          "projected_progress_m": 0.25031080867024796,
+          "endpoint_error_m": 0.0009228607732745267,
+          "legacy_world_offset_change_peak_m": 0.0005919935189906617,
+          "grasp_translation_residual_peak_m": 0.0005919935189906617,
+          "base_GT_drift_peak_m": 0.21980652143530077,
+          "base_GT_yaw_drift_peak_rad": 3.46977845455676e-05,
+          "left_force_range_N": [
+            0.09308627872747921,
+            17.275387462469816
+          ],
+          "right_force_range_N": [
+            2.2823758529820046,
+            20.22643408121553
+          ]
+        },
+        "object": {
+          "world_displacement_xyz_m": [
+            0.2500649240658421,
+            0.009674225634045122,
+            7.327705664472717e-08
+          ],
+          "projected_progress_m": 0.250251771690418,
+          "endpoint_error_m": 0.0003321807899447171,
+          "rotation_peak_rad": 0.002370312285383675
+        }
+      },
+      "position_tracking_tolerance_m": 0.01,
+      "passed": false
+    },
+    {
+      "name": "lower_full_fast_gui",
+      "state": "passed",
+      "elapsed_s": 1492.9283215859905,
+      "documented_command": "ros2 launch cooperative_transport_bringup compliance_z_lower_return.launch.py    headless:=false gui_nvidia_offload:=true keep_gui_open:=true",
+      "actual_gui_verified": true,
+      "peak_following_error_m": 0.004224495426729887,
+      "report_html": "z_index.html",
+      "error": "",
+      "safe_stop_verified": true,
+      "grasp_held_after_stop": true,
+      "gripper_hold_verified": true,
+      "remaining_owned_pids": [],
+      "source_result": "lower_full_fast_gui/case/trial/result.json",
+      "base_assist_observed": true,
+      "passed": true
+    },
+    {
+      "name": "upper250_gui",
+      "state": "failed",
+      "elapsed_s": 759.9474052100268,
+      "documented_command": "ros2 launch cooperative_transport_bringup compliance_z_round_trip.launch.py    z_distance_m:=0.250    speed_m_s:=0.0015 z_return_speed_m_s:=0.0015    z_mass_kg:=2 z_damping_ns_m:=5    z_max_speed_m_s:=0.002 z_acceleration_m_s2:=0.05    z_force_rate_limit_n_s:=0.01    z_force_direction_confirmation:=true    headless:=false gui_nvidia_offload:=true keep_gui_open:=true",
+      "actual_gui_verified": true,
+      "peak_following_error_m": 0.00910116228983197,
+      "report_html": "z_index.html",
+      "error": "timeout at HOLD status={'armed': True, 'pending_arm': False, 'fault': '', 'ready': True, 'reason': ''} states={'follower': {'state': 'TRANSPORT', 'reason': '', 'local_ready': True, 'local_reason': '', 'role': 'ARM_ONLY', 'prepared': True, 'homed': True, 'accepted_goals': 0, 'rejected_goals': 0, 'completed_goals': 0, 'last_rejection': '', 'command_vx': 0.0, 'command_vy': 0.0, 'command_wz': 0.0, 'sim_time': 389.428}, 'leader': {'state': 'READY', 'reason': '', 'local_ready': True, 'local_reason': '', 'role': 'leader', 'prepared': True, 'homed': True, 'accepted_goals': 1, 'rejected_goals': 0, 'completed_goals': 1, 'last_rejection': '', 'command_vx': 0.0, 'command_vy': 0.0, 'command_wz': 0.0, 'sim_time': 389.428}}",
+      "safe_stop_verified": true,
+      "grasp_held_after_stop": true,
+      "gripper_hold_verified": true,
+      "remaining_owned_pids": [],
+      "source_result": "upper250_gui/case/trial/result.json",
+      "base_assist_observed": true,
+      "passed": false
+    },
+    {
+      "name": "lower_full_calibration_gui",
+      "state": "passed",
+      "elapsed_s": 1634.1650199260039,
+      "documented_command": "ros2 launch cooperative_transport_bringup compliance_z_lower_return.launch.py    preparation_profile:=full    headless:=false gui_nvidia_offload:=true keep_gui_open:=true",
+      "actual_gui_verified": true,
+      "peak_following_error_m": 0.009627805896665759,
+      "report_html": "z_index.html",
+      "error": "",
+      "safe_stop_verified": true,
+      "grasp_held_after_stop": true,
+      "gripper_hold_verified": true,
+      "remaining_owned_pids": [],
+      "source_result": "lower_full_calibration_gui/case/trial/result.json",
+      "base_assist_observed": false,
+      "passed": true
+    },
+    {
+      "name": "lower_full_headless",
+      "state": "passed",
+      "elapsed_s": 1345.558090645005,
+      "documented_command": "ros2 launch cooperative_transport_bringup compliance_z_lower_return.launch.py    headless:=true keep_gui_open:=false",
+      "actual_gui_verified": true,
+      "peak_following_error_m": 0.009614748230975334,
+      "report_html": "z_index.html",
+      "error": "",
+      "safe_stop_verified": true,
+      "grasp_held_after_stop": true,
+      "gripper_hold_verified": true,
+      "remaining_owned_pids": [],
+      "source_result": "lower_full_headless/case/trial/result.json",
+      "base_assist_observed": false,
+      "passed": true
+    },
+    {
+      "name": "xy_phase3_extended",
+      "state": "failed",
+      "elapsed_s": 2243.754454727983,
+      "documented_command": "ros2 launch cooperative_transport_bringup compliance_round_trip.launch.py    control_mode:=ARM_ONLY phase:=3 arm_only_trial:=dual_arm_xy    enable_base_assist:=true phase3_extended_travel:=true    arm_xy_world_x_m:=1.0 arm_xy_world_y_m:=0.5    leader_base_world_x_m:=0.8 leader_base_world_y_m:=0.5    arm_xy_speed_m_s:=0.002    dual_arm_virtual_damping_ns_m:=0.5 phase3_y_damping_ns_m:=0.05    follower_control_rate_hz:=50 dual_arm_follow_tolerance_m:=0.01    headless:=false gui_nvidia_offload:=true record_data:=true",
+      "actual_gui_verified": true,
+      "peak_following_error_m": 0.004503922496393156,
+      "report_html": "interrupted_index.html",
+      "error": "requested stop signal: GUI_CLIENT_EXIT",
+      "safe_stop_verified": true,
+      "grasp_held_after_stop": true,
+      "gripper_hold_verified": true,
+      "remaining_owned_pids": [],
+      "source_result": "xy_phase3_extended/case/trial/result.json",
+      "partial_motion": {
+        "scope": "partial motion; not normal completion",
+        "reference": "first valid leader_translation observer row; same-world measured TCP/object positions",
+        "rows": 90272,
+        "motion_start_sim_s": 228.96,
+        "motion_end_sim_s": 1185.096,
+        "partial_peak_3D_displacement_difference_mm": 4.503922496393156,
+        "final_displacements_mm": {
+          "leader": [
+            994.2130402214676,
+            496.952735119934,
+            -0.018063315024963167
+          ],
+          "follower": [
+            998.6049029812078,
+            495.95965052098387,
+            0.0020509472411500695
+          ],
+          "object": [
+            996.6436800309373,
+            496.47574734740607,
+            -0.05186087581787735
+          ]
+        }
+      },
+      "passed": false
+    }
+  ],
+  "passed_count": 13,
+  "protected_models_unchanged": {
+    "audits/whole_body_compliance_20261019/cp12_speed_release/generated_gui20/follower_controllers.yaml": true,
+    "audits/whole_body_compliance_20261019/cp12_speed_release/generated_gui20/follower.urdf": true,
+    "audits/whole_body_compliance_20261019/cp12_speed_release/generated_gui20/world.sdf": true,
+    "audits/whole_body_compliance_20261019/cp12_speed_release/generated_gui20/follower_base_controller.yaml": true,
+    "audits/whole_body_compliance_20261019/cp12_speed_release/generated_gui20/leader.urdf": true,
+    "audits/whole_body_compliance_20261019/cp12_speed_release/generated_gui20/leader_controllers.yaml": true,
+    "audits/whole_body_compliance_20261019/cp12_speed_release/generated_gui20/leader_base_controller.yaml": true,
+    "src/humbleble_ws/amir740_ros/amir_bringup/launch/controllers.yaml": true,
+    "src/humbleble_ws/cooperative_transport_bringup/config/native_preparation_cache/follower_xy_odometry_calibration.json": true,
+    "src/humbleble_ws/cooperative_transport_bringup/config/native_preparation_cache/follower_servo_response.json": true,
+    "src/humbleble_ws/cooperative_transport_bringup/config/native_preparation_cache/manifest.json": true,
+    "src/humbleble_ws/cooperative_transport_bringup/config/native_preparation_cache/qualification_summary.json": true,
+    "src/humbleble_ws/cooperative_transport_bringup/config/native_preparation_cache/leader_servo_response.json": true
+  },
+  "cli_checks_complete": true,
+  "cli_checks_passed": true,
+  "static_checks_passed": true,
+  "manual_stop": {
+    "passed": true,
+    "checks": {
+      "stop_service_called": true,
+      "service_success": true,
+      "nominal_completion_not_claimed": true,
+      "safe_stop_verified": true,
+      "grasp_held_after_stop": true,
+      "gripper_hold_verified": true,
+      "owned_process_cleanup": true
+    },
+    "error": "shared stop: requested stop",
+    "returncode": 1,
+    "elapsed_s": 113.80908194000949
+  },
+  "html_open_checks": [
+    {
+      "path": "audits/z_fast_preparation_20261202/index.html",
+      "exists": true,
+      "returncode": 0,
+      "stdout": "Opening in existing browser session.\n",
+      "stderr": ""
+    },
+    {
+      "path": "audits/z_down_return_20261202/full376/trial/z_index.html",
+      "exists": true,
+      "returncode": 0,
+      "stdout": "Opening in existing browser session.\n",
+      "stderr": ""
+    },
+    {
+      "path": "audits/z_trial_20261130_230018_eed7e500/trial/z_index.html",
+      "exists": true,
+      "returncode": 0,
+      "stdout": "Opening in existing browser session.\n",
+      "stderr": ""
+    },
+    {
+      "path": "audits/dual_arm_extended_push_20261116/posture/index.html",
+      "exists": true,
+      "returncode": 0,
+      "stdout": "Opening in existing browser session.\n",
+      "stderr": ""
+    },
+    {
+      "path": "audits/phase3_full_workflow_20261120/optimized_gui/case/trial/phase3_index.html",
+      "exists": true,
+      "returncode": 0,
+      "stdout": "Opening in existing browser session.\n",
+      "stderr": "[9331:9331:0100/000000.960347:ERROR:content/zygote/zygote_linux.cc:669] write: Broken pipe (32)\n"
+    },
+    {
+      "path": "audits/validation_world_native_payload_20261202/index.html",
+      "exists": true,
+      "returncode": 0,
+      "stdout": "Opening in existing browser session.\n",
+      "stderr": ""
+    },
+    {
+      "path": "audits/gazebosim_commands_20261202/x_arm_pull_push/posture/index.html",
+      "exists": true,
+      "returncode": 0,
+      "stdout": "Opening in existing browser session.\n",
+      "stderr": ""
+    },
+    {
+      "path": "audits/gazebosim_commands_20261202/xy_phase3_extended/case/trial/interrupted_index.html",
+      "exists": true,
+      "returncode": 0,
+      "stdout": "Opening in existing browser session.\n",
+      "stderr": ""
+    },
+    {
+      "path": "audits/gazebosim_commands_20261202/index.html",
+      "exists": true,
+      "returncode": 0,
+      "stdout": "Opening in existing browser session.\n",
+      "stderr": ""
+    }
+  ],
+  "medium_force_diagnostics": {
+    "runtime_passed": false,
+    "following_error_peak_m": 0.0009466273150859685,
+    "force_samples": {
+      "leader_native_left_force_N": {
+        "low_observer_samples": 1,
+        "minimum_N": 0.41741879955142114,
+        "low_times_sim_s": [
+          347.528
+        ]
+      },
+      "leader_native_right_force_N": {
+        "low_observer_samples": 1,
+        "minimum_N": 2.439068717839523,
+        "low_times_sim_s": [
+          347.528
+        ]
+      },
+      "follower_native_left_force_N": {
+        "low_observer_samples": 3,
+        "minimum_N": 0.09308627872747921,
+        "low_times_sim_s": [
+          238.5,
+          347.528,
+          347.536
+        ]
+      },
+      "follower_native_right_force_N": {
+        "low_observer_samples": 3,
+        "minimum_N": 2.2823758529820046,
+        "low_times_sim_s": [
+          238.5,
+          347.528,
+          347.536
+        ]
+      }
+    },
+    "safe_stop_verified": true,
+    "grasp_held_after_stop": true,
+    "continuous_contact_checks_passed": true,
+    "native_monitor_event_stream_available": false,
+    "limits": "Finger F/T source stamps and full native monitor event stream were not recorded by this non-extended profile. Observer samples establish the force dips, not their exact source-time duration. Do not turn the failed instantaneous band check into a passed hold-loss replay.",
+    "acceptance_criteria_changed": false
+  },
+  "upper_hold_diagnostics": {
+    "runtime_error": "timeout at HOLD status={'armed': True, 'pending_arm': False, 'fault': '', 'ready': True, 'reason': ''} states={'follower': {'state': 'TRANSPORT', 'reason': '', 'local_ready': True, 'local_reason': '', 'role': 'ARM_ONLY', 'prepared': True, 'homed': True, 'accepted_goals': 0, 'rejected_goals': 0, 'completed_goals': 0, 'last_rejection': '', 'command_vx': 0.0, 'command_vy': 0.0, 'command_wz': 0.0, 'sim_time': 389.428}, 'leader': {'state': 'READY', 'reason': '', 'local_ready': True, 'local_reason': '', 'role': 'leader', 'prepared': True, 'homed': True, 'accepted_goals': 1, 'rejected_goals': 0, 'completed_goals': 1, 'last_rejection': '', 'command_vx': 0.0, 'command_vy': 0.0, 'command_wz': 0.0, 'sim_time': 389.428}}",
+    "hold_sample_sim_s": 390.132,
+    "measurements": {
+      "h_up_m": 0.015999999688957475,
+      "h_down_m": 0.054999999688957475,
+      "base_travel_m": 0.019921077530233536,
+      "base_cmd": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "margin_at_recovery_m": null,
+      "delta_Fz_N": 0.0013466485487132207,
+      "Fz_ref_N": -4.724194713684088,
+      "Fz_raw_N": -4.722847497913706,
+      "selected_candidate_json": "{\"dx_body_m\": 0.005, \"valid\": true, \"h_up_m\": 0.018999999688957478, \"h_down_m\": 0.054999999688957475, \"q_at_target\": [-2.1028668455082254e-07, 1.2439266025256726, -0.5190225946185953, -0.7249039987415543, 1.5707959999973615], \"joint_normalized_margin\": 0.18586126279838844, \"reach_resolution_m\": 0.001, \"reach_reserve_m\": 0.005, \"scope\": \"local URDF IK and fixed grasp orientation; external collision/grasp monitoring still required\"}"
+    },
+    "recorded_controller_parameters": {
+      "force_deadband_N": 0.003,
+      "z_force_deadband_n": 0.003,
+      "z_margin_off_m": 0.02
+    },
+    "limits_changed": false,
+    "status": "Upward endpoint reached; return not started; hold timed out; grasp held after safe stop."
+  },
+  "notes": [
+    "output_directory is the sole addition to each documented launch command.",
+    "Independent worlds qualify scene display/placement only; automatic grasp/transport is not implemented.",
+    "leader_base_micro uses the existing Gazebo follower base fixture after grasp.",
+    "XY reports now use each archived run's recorded position tolerance; controller and force guards are unchanged."
+  ]
+}

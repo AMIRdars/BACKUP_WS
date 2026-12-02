@@ -1,0 +1,468 @@
+{
+  "complete": true,
+  "started_at": "2026-12-03 04:09:35 +0900",
+  "completed_at": "2026-12-03 05:25:49 +0900",
+  "command_equivalence": {
+    "xy_phase3_medium": true,
+    "upper250_gui": true,
+    "xy_phase3_extended": true
+  },
+  "protected_model_hashes_unchanged": {
+    "audits/whole_body_compliance_20261019/cp12_speed_release/generated_gui20/follower_controllers.yaml": true,
+    "audits/whole_body_compliance_20261019/cp12_speed_release/generated_gui20/follower.urdf": true,
+    "audits/whole_body_compliance_20261019/cp12_speed_release/generated_gui20/world.sdf": true,
+    "audits/whole_body_compliance_20261019/cp12_speed_release/generated_gui20/follower_base_controller.yaml": true,
+    "audits/whole_body_compliance_20261019/cp12_speed_release/generated_gui20/leader.urdf": true,
+    "audits/whole_body_compliance_20261019/cp12_speed_release/generated_gui20/leader_controllers.yaml": true,
+    "audits/whole_body_compliance_20261019/cp12_speed_release/generated_gui20/leader_base_controller.yaml": true,
+    "src/humbleble_ws/amir740_ros/amir_bringup/launch/controllers.yaml": true,
+    "src/humbleble_ws/cooperative_transport_bringup/config/native_preparation_cache/follower_xy_odometry_calibration.json": true,
+    "src/humbleble_ws/cooperative_transport_bringup/config/native_preparation_cache/follower_servo_response.json": true,
+    "src/humbleble_ws/cooperative_transport_bringup/config/native_preparation_cache/manifest.json": true,
+    "src/humbleble_ws/cooperative_transport_bringup/config/native_preparation_cache/qualification_summary.json": true,
+    "src/humbleble_ws/cooperative_transport_bringup/config/native_preparation_cache/leader_servo_response.json": true
+  },
+  "cases": [
+    {
+      "name": "xy_phase3_medium",
+      "state": "failed",
+      "elapsed_s": 718.2325318149999,
+      "previous_state": "failed",
+      "previous_error": "measured XY motion acceptance failed: ['leader_native_left_within_inherited_force_band', 'leader_native_right_within_inherited_force_band', 'follower_native_left_within_inherited_force_band', 'follower_native_right_within_inherited_force_band']",
+      "current_error": "measured XY motion acceptance failed: ['leader_native_left_within_inherited_force_band', 'leader_native_right_within_inherited_force_band', 'follower_native_left_within_inherited_force_band', 'follower_native_right_within_inherited_force_band']",
+      "peak_following_error_m": 0.0007563465351908431,
+      "report_html": "phase3_index.html",
+      "finger_source": {
+        "scope": "raw sensor header timestamps; selected by clock receipt motion range; independent of native force monitor",
+        "receipt_sim_range_s": [
+          233.88,
+          395.712
+        ],
+        "finger": {
+          "leader_left": {
+            "samples": 16183,
+            "nonincreasing_source_stamps": 0,
+            "min_abs_fx_N": 0.3259483964309184,
+            "max_abs_fx_N": 18.626542465842807,
+            "below_8N_samples": 1,
+            "above_26N_samples": 0,
+            "max_source_gap_s": 0.012000000000000455,
+            "low_runs": [
+              {
+                "first_source_s": 261.76,
+                "last_source_s": 261.76,
+                "samples": 1,
+                "observed_low_span_s": 0.0,
+                "neighbor_bounded_span_s": 0.01999999999998181,
+                "touches_window_boundary": false
+              }
+            ],
+            "max_observed_low_span_s": 0.0
+          },
+          "leader_right": {
+            "samples": 16184,
+            "nonincreasing_source_stamps": 0,
+            "min_abs_fx_N": 2.4622813889479462,
+            "max_abs_fx_N": 21.473138347227007,
+            "below_8N_samples": 1,
+            "above_26N_samples": 0,
+            "max_source_gap_s": 0.012000000000000455,
+            "low_runs": [
+              {
+                "first_source_s": 261.76,
+                "last_source_s": 261.76,
+                "samples": 1,
+                "observed_low_span_s": 0.0,
+                "neighbor_bounded_span_s": 0.01999999999998181,
+                "touches_window_boundary": false
+              }
+            ],
+            "max_observed_low_span_s": 0.0
+          },
+          "follower_left": {
+            "samples": 16184,
+            "nonincreasing_source_stamps": 0,
+            "min_abs_fx_N": 0.09971517750274675,
+            "max_abs_fx_N": 17.309180012360155,
+            "below_8N_samples": 1,
+            "above_26N_samples": 0,
+            "max_source_gap_s": 0.012000000000000455,
+            "low_runs": [
+              {
+                "first_source_s": 261.76,
+                "last_source_s": 261.76,
+                "samples": 1,
+                "observed_low_span_s": 0.0,
+                "neighbor_bounded_span_s": 0.01999999999998181,
+                "touches_window_boundary": false
+              }
+            ],
+            "max_observed_low_span_s": 0.0
+          },
+          "follower_right": {
+            "samples": 16184,
+            "nonincreasing_source_stamps": 0,
+            "min_abs_fx_N": 2.3169895711423263,
+            "max_abs_fx_N": 20.259306728819208,
+            "below_8N_samples": 1,
+            "above_26N_samples": 0,
+            "max_source_gap_s": 0.012000000000000455,
+            "low_runs": [
+              {
+                "first_source_s": 261.76,
+                "last_source_s": 261.76,
+                "samples": 1,
+                "observed_low_span_s": 0.0,
+                "neighbor_bounded_span_s": 0.01999999999998181,
+                "touches_window_boundary": false
+              }
+            ],
+            "max_observed_low_span_s": 0.0
+          }
+        }
+      },
+      "passed": false,
+      "safe_stop_verified": true,
+      "grasp_held_after_stop": true,
+      "gripper_hold_verified": true,
+      "remaining_owned_pids": [],
+      "source_hash_differences_vs_previous": {
+        "tools/amir_phase3_xy_report.py": {
+          "previous": "6b5dafef2b1bf262f42c297d121b447ba504a2e5347d97943d1a19148eaa41b4",
+          "current": "cd529f3cba7840c76c5861af32ea62efb955a5a4cd5f229009ca42b10e7fa19e"
+        },
+        "tools/amir_xy_report.py": {
+          "previous": "d3d48b4fcd934b9ad7fc08bfcfdfa47381840b4cfa9fc03bacd16c1e43ce8bf3",
+          "current": "a46097131048026ff522f592073fa2cfe08a06a9ac77fdc63292292557b75f02"
+        }
+      }
+    },
+    {
+      "name": "upper250_gui",
+      "state": "failed",
+      "elapsed_s": 679.7105908749998,
+      "previous_state": "failed",
+      "previous_error": "timeout at HOLD status={'armed': True, 'pending_arm': False, 'fault': '', 'ready': True, 'reason': ''} states={'follower': {'state': 'TRANSPORT', 'reason': '', 'local_ready': True, 'local_reason': '', 'role': 'ARM_ONLY', 'prepared': True, 'homed': True, 'accepted_goals': 0, 'rejected_goals': 0, 'completed_goals': 0, 'last_rejection': '', 'command_vx': 0.0, 'command_vy': 0.0, 'command_wz': 0.0, 'sim_time': 389.428}, 'leader': {'state': 'READY', 'reason': '', 'local_ready': True, 'local_reason': '', 'role': 'leader', 'prepared': True, 'homed': True, 'accepted_goals': 1, 'rejected_goals': 0, 'completed_goals': 1, 'last_rejection': '', 'command_vx': 0.0, 'command_vy': 0.0, 'command_wz': 0.0, 'sim_time': 389.428}}",
+      "current_error": "shared stop: requested stop",
+      "peak_following_error_m": 0.01001735049007939,
+      "report_html": "z_index.html",
+      "finger_source": {
+        "scope": "raw sensor header timestamps; selected by clock receipt motion range; independent of native force monitor",
+        "receipt_sim_range_s": [
+          161.688,
+          344.864
+        ],
+        "finger": {
+          "leader_left": {
+            "samples": 18318,
+            "nonincreasing_source_stamps": 0,
+            "min_abs_fx_N": 15.918901195888454,
+            "max_abs_fx_N": 18.434781620449446,
+            "below_8N_samples": 0,
+            "above_26N_samples": 0,
+            "max_source_gap_s": 0.012000000000000455,
+            "low_runs": [],
+            "max_observed_low_span_s": 0
+          },
+          "leader_right": {
+            "samples": 18318,
+            "nonincreasing_source_stamps": 0,
+            "min_abs_fx_N": 18.68913682813434,
+            "max_abs_fx_N": 21.292436820377347,
+            "below_8N_samples": 0,
+            "above_26N_samples": 0,
+            "max_source_gap_s": 0.012000000000000455,
+            "low_runs": [],
+            "max_observed_low_span_s": 0
+          },
+          "follower_left": {
+            "samples": 18318,
+            "nonincreasing_source_stamps": 0,
+            "min_abs_fx_N": 15.619329909173784,
+            "max_abs_fx_N": 17.288138989725613,
+            "below_8N_samples": 0,
+            "above_26N_samples": 0,
+            "max_source_gap_s": 0.012000000000000455,
+            "low_runs": [],
+            "max_observed_low_span_s": 0
+          },
+          "follower_right": {
+            "samples": 18318,
+            "nonincreasing_source_stamps": 0,
+            "min_abs_fx_N": 19.01475586213886,
+            "max_abs_fx_N": 20.237934598206103,
+            "below_8N_samples": 0,
+            "above_26N_samples": 0,
+            "max_source_gap_s": 0.012000000000000455,
+            "low_runs": [],
+            "max_observed_low_span_s": 0
+          }
+        }
+      },
+      "passed": false,
+      "safe_stop_verified": true,
+      "grasp_held_after_stop": true,
+      "gripper_hold_verified": true,
+      "remaining_owned_pids": [],
+      "source_hash_differences_vs_previous": {}
+    },
+    {
+      "name": "xy_phase3_extended",
+      "state": "failed",
+      "elapsed_s": 3150.68659063,
+      "previous_state": "failed",
+      "previous_error": "requested stop signal: GUI_CLIENT_EXIT",
+      "current_error": "timeout at HOLD status={'armed': True, 'pending_arm': False, 'fault': '', 'ready': True, 'reason': ''} states={'follower': {'state': 'TRANSPORT', 'reason': '', 'local_ready': True, 'local_reason': '', 'role': 'ARM_FIRST_BASE', 'prepared': True, 'homed': True, 'accepted_goals': 0, 'rejected_goals': 0, 'completed_goals': 0, 'last_rejection': '', 'command_vx': 0.0, 'command_vy': 9.929748887510526e-05, 'command_wz': 0.0, 'sim_time': 1331.296}, 'leader': {'state': 'READY', 'reason': '', 'local_ready': True, 'local_reason': '', 'role': 'leader', 'prepared': True, 'homed': True, 'accepted_goals': 1, 'rejected_goals': 0, 'completed_goals': 1, 'last_rejection': '', 'command_vx': 0.0, 'command_vy': 0.0, 'command_wz': 0.0, 'sim_time': 1331.292}}",
+      "peak_following_error_m": 0.0031591315939718885,
+      "report_html": "interrupted_index.html",
+      "finger_source": {
+        "scope": "raw sensor header timestamps; selected by clock receipt motion range; independent of native force monitor",
+        "receipt_sim_range_s": [
+          227.744,
+          1331.996
+        ],
+        "finger": {
+          "leader_left": {
+            "samples": 110425,
+            "nonincreasing_source_stamps": 0,
+            "min_abs_fx_N": 0.36133082909419617,
+            "max_abs_fx_N": 18.597490408559036,
+            "below_8N_samples": 4,
+            "above_26N_samples": 0,
+            "max_source_gap_s": 0.012000000000170985,
+            "low_runs": [
+              {
+                "first_source_s": 307.752,
+                "last_source_s": 307.752,
+                "samples": 1,
+                "observed_low_span_s": 0.0,
+                "neighbor_bounded_span_s": 0.01999999999998181,
+                "touches_window_boundary": false
+              },
+              {
+                "first_source_s": 756.832,
+                "last_source_s": 756.832,
+                "samples": 1,
+                "observed_low_span_s": 0.0,
+                "neighbor_bounded_span_s": 0.01999999999998181,
+                "touches_window_boundary": false
+              },
+              {
+                "first_source_s": 1082.472,
+                "last_source_s": 1082.472,
+                "samples": 1,
+                "observed_low_span_s": 0.0,
+                "neighbor_bounded_span_s": 0.01999999999998181,
+                "touches_window_boundary": false
+              },
+              {
+                "first_source_s": 1152.292,
+                "last_source_s": 1152.292,
+                "samples": 1,
+                "observed_low_span_s": 0.0,
+                "neighbor_bounded_span_s": 0.01999999999998181,
+                "touches_window_boundary": false
+              }
+            ],
+            "max_observed_low_span_s": 0.0
+          },
+          "leader_right": {
+            "samples": 110425,
+            "nonincreasing_source_stamps": 0,
+            "min_abs_fx_N": 2.4619398130893173,
+            "max_abs_fx_N": 21.442638107424482,
+            "below_8N_samples": 4,
+            "above_26N_samples": 0,
+            "max_source_gap_s": 0.012000000000170985,
+            "low_runs": [
+              {
+                "first_source_s": 307.752,
+                "last_source_s": 307.752,
+                "samples": 1,
+                "observed_low_span_s": 0.0,
+                "neighbor_bounded_span_s": 0.01999999999998181,
+                "touches_window_boundary": false
+              },
+              {
+                "first_source_s": 756.832,
+                "last_source_s": 756.832,
+                "samples": 1,
+                "observed_low_span_s": 0.0,
+                "neighbor_bounded_span_s": 0.01999999999998181,
+                "touches_window_boundary": false
+              },
+              {
+                "first_source_s": 1082.472,
+                "last_source_s": 1082.472,
+                "samples": 1,
+                "observed_low_span_s": 0.0,
+                "neighbor_bounded_span_s": 0.01999999999998181,
+                "touches_window_boundary": false
+              },
+              {
+                "first_source_s": 1152.292,
+                "last_source_s": 1152.292,
+                "samples": 1,
+                "observed_low_span_s": 0.0,
+                "neighbor_bounded_span_s": 0.01999999999998181,
+                "touches_window_boundary": false
+              }
+            ],
+            "max_observed_low_span_s": 0.0
+          },
+          "follower_left": {
+            "samples": 110425,
+            "nonincreasing_source_stamps": 0,
+            "min_abs_fx_N": 0.10880362220403697,
+            "max_abs_fx_N": 17.46119165647248,
+            "below_8N_samples": 4,
+            "above_26N_samples": 0,
+            "max_source_gap_s": 0.012000000000170985,
+            "low_runs": [
+              {
+                "first_source_s": 307.752,
+                "last_source_s": 307.752,
+                "samples": 1,
+                "observed_low_span_s": 0.0,
+                "neighbor_bounded_span_s": 0.01999999999998181,
+                "touches_window_boundary": false
+              },
+              {
+                "first_source_s": 756.832,
+                "last_source_s": 756.832,
+                "samples": 1,
+                "observed_low_span_s": 0.0,
+                "neighbor_bounded_span_s": 0.01999999999998181,
+                "touches_window_boundary": false
+              },
+              {
+                "first_source_s": 1082.472,
+                "last_source_s": 1082.472,
+                "samples": 1,
+                "observed_low_span_s": 0.0,
+                "neighbor_bounded_span_s": 0.01999999999998181,
+                "touches_window_boundary": false
+              },
+              {
+                "first_source_s": 1152.292,
+                "last_source_s": 1152.292,
+                "samples": 1,
+                "observed_low_span_s": 0.0,
+                "neighbor_bounded_span_s": 0.01999999999998181,
+                "touches_window_boundary": false
+              }
+            ],
+            "max_observed_low_span_s": 0.0
+          },
+          "follower_right": {
+            "samples": 110425,
+            "nonincreasing_source_stamps": 0,
+            "min_abs_fx_N": 2.312738020581524,
+            "max_abs_fx_N": 20.39336475360953,
+            "below_8N_samples": 4,
+            "above_26N_samples": 0,
+            "max_source_gap_s": 0.012000000000170985,
+            "low_runs": [
+              {
+                "first_source_s": 307.752,
+                "last_source_s": 307.752,
+                "samples": 1,
+                "observed_low_span_s": 0.0,
+                "neighbor_bounded_span_s": 0.01999999999998181,
+                "touches_window_boundary": false
+              },
+              {
+                "first_source_s": 756.832,
+                "last_source_s": 756.832,
+                "samples": 1,
+                "observed_low_span_s": 0.0,
+                "neighbor_bounded_span_s": 0.01999999999998181,
+                "touches_window_boundary": false
+              },
+              {
+                "first_source_s": 1082.472,
+                "last_source_s": 1082.472,
+                "samples": 1,
+                "observed_low_span_s": 0.0,
+                "neighbor_bounded_span_s": 0.01999999999998181,
+                "touches_window_boundary": false
+              },
+              {
+                "first_source_s": 1152.292,
+                "last_source_s": 1152.292,
+                "samples": 1,
+                "observed_low_span_s": 0.0,
+                "neighbor_bounded_span_s": 0.01999999999998181,
+                "touches_window_boundary": false
+              }
+            ],
+            "max_observed_low_span_s": 0.0
+          }
+        }
+      },
+      "passed": false,
+      "safe_stop_verified": true,
+      "grasp_held_after_stop": true,
+      "gripper_hold_verified": true,
+      "remaining_owned_pids": [],
+      "source_hash_differences_vs_previous": {},
+      "measurement_scope": "target distance reached; HOLD settling timeout; not normal completion",
+      "hold_diagnostics": {
+        "scope": "diagnostic replay of saved observer rows; not the native wait loop",
+        "hold_sim_range_s": [
+          1278.048,
+          1331.3
+        ],
+        "samples": 6057,
+        "predicate_false_sample_counts": {
+          "ARM_PRIORITY": 0,
+          "arm_deviation_below_40mm": 0,
+          "base_cmd_x_zero": 0,
+          "base_cmd_y_below_0.1mm_s": 2674,
+          "base_cmd_yaw_zero": 0,
+          "odom_speed_below_0.1mm_s": 2678
+        },
+        "longest_continuous_good_observed_span_s": 0.14000000000010004,
+        "required_good_span_s": 0.2,
+        "last": {
+          "sim_time": 1331.3,
+          "r_arm_m": 0.038167016469622145,
+          "base_cmd": [
+            0.0,
+            -0.00010071971639440678,
+            0.0
+          ],
+          "odom_speed_m_s": 0.00011792299052981342,
+          "predicates": {
+            "ARM_PRIORITY": true,
+            "arm_deviation_below_40mm": true,
+            "base_cmd_x_zero": true,
+            "base_cmd_y_below_0.1mm_s": false,
+            "base_cmd_yaw_zero": true,
+            "odom_speed_below_0.1mm_s": false
+          }
+        },
+        "wait_wall_timeout_s": 120,
+        "limits_changed": false
+      },
+      "final_actual_displacements_m": {
+        "leader": [
+          1.0001057439257033,
+          0.499908760200035,
+          -1.827064793247235e-05
+        ],
+        "follower": [
+          1.0014777867606575,
+          0.4970658791729432,
+          2.5200121304136403e-06
+        ],
+        "object": [
+          1.0017520807505722,
+          0.4985915796213663,
+          -4.637913360838741e-05
+        ]
+      }
+    }
+  ],
+  "note": "Independent read-only F/T recorder and GUI lifecycle watcher added for diagnostics. Launch distance/speed/gains/guards unchanged. No force acceptance substitution."
+}

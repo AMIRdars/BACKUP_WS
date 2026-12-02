@@ -1,0 +1,236 @@
+[INFO] [launch]: All log files can be found below /home/dars5070/.ros/log/2026-12-02-21-33-17-908713-dars5070-Katana-15-HX-B14WGK-882784
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: Z experiment output: /home/dars5070/ros2_humble_ws/audits/z_fast_preparation_20261202/fast_micro
+[INFO] [python3-1]: process started with pid [882785]
+[python3-1] {
+[python3-1]   "passed": false,
+[python3-1]   "stage": "AF-2",
+[python3-1]   "fault": "none",
+[python3-1]   "native_arm_stroke": true,
+[python3-1]   "follower_control_rate_hz": 50.0,
+[python3-1]   "kinematics_cache_enabled": true,
+[python3-1]   "observer_history_format": "shared_schema_values_v1",
+[python3-1]   "dual_arm_only": true,
+[python3-1]   "phase3_extended_travel": false,
+[python3-1]   "xy_phase2": false,
+[python3-1]   "xy_phase3": false,
+[python3-1]   "phase": 1,
+[python3-1]   "leader_base_world_xy_m": [
+[python3-1]     0.0,
+[python3-1]     0.0
+[python3-1]   ],
+[python3-1]   "dual_arm_return": false,
+[python3-1]   "dual_arm_xy": false,
+[python3-1]   "requested_world_xy_m": null,
+[python3-1]   "follower_tracking_tolerance_m": 0.01,
+[python3-1]   "dual_arm_stiffness_n_m": 0.0,
+[python3-1]   "native_contact_cfm": null,
+[python3-1]   "simulation_profile": "lightweight",
+[python3-1]   "leader_push_speed_m_s": 0.0012,
+[python3-1]   "leader_push_distance_m": 0.005,
+[python3-1]   "leader_arm_signed_strokes_m": [
+[python3-1]     0.005
+[python3-1]   ],
+[python3-1]   "grasp_fixture": "native friction contact",
+[python3-1]   "follower_base_fixture": false,
+[python3-1]   "z_experiment": {
+[python3-1]     "phase": "2C",
+[python3-1]     "simulation_profile": "lightweight",
+[python3-1]     "displacement_xyz_m": [
+[python3-1]       0.0,
+[python3-1]       0.0,
+[python3-1]       -0.005
+[python3-1]     ],
+[python3-1]     "speed_m_s": 0.0012,
+[python3-1]     "base_assist": true,
+[python3-1]     "reach_dry_run": true,
+[python3-1]     "reach_limited_upward_reference": false,
+[python3-1]     "early_assist_validation": false,
+[python3-1]     "return_to_start": true,
+[python3-1]     "top_hold_s": 2.0,
+[python3-1]     "return_speed_m_s": 0.0012,
+[python3-1]     "return_step_m": 0.005,
+[python3-1]     "return_continuous": true,
+[python3-1]     "ascent_step_m": 0.0,
+[python3-1]     "ascent_ramp_enabled": true,
+[python3-1]     "grip_position_hold_validation": true,
+[python3-1]     "require_base_assist_observed": false,
+[python3-1]     "x_admittance_profile": {
+[python3-1]       "mass_kg": 2.0,
+[python3-1]       "damping_ns_m": 2.0,
+[python3-1]       "stiffness_n_m": 0.0
+[python3-1]     },
+[python3-1]     "scope": "supervised Gazebo micro-trial; not autonomous hardware operation",
+[python3-1]     "controller_parameters": {
+[python3-1]       "z_mass_kg": 2.0,
+[python3-1]       "z_damping_ns_m": 5.0,
+[python3-1]       "z_force_deadband_n": 0.003,
+[python3-1]       "z_speed_m_s": 0.002,
+[python3-1]       "z_acceleration_m_s2": 0.05,
+[python3-1]       "z_offset_limit_m": 0.03,
+[python3-1]       "z_margin_off_m": 0.02,
+[python3-1]       "z_force_rate_limit_n_s": 0.01,
+[python3-1]       "z_force_direction_confirmation": true
+[python3-1]     },
+[python3-1]     "motion_order": "down_up",
+[python3-1]     "reach_limited_downward_reference": true,
+[python3-1]     "downward_preflight": {
+[python3-1]       "arms": {
+[python3-1]         "leader": {
+[python3-1]           "last_valid_depth_m": 0.396,
+[python3-1]           "limiting_reason": "stroke pose residual outside numerical acceptance",
+[python3-1]           "home_TCP_m": [
+[python3-1]             0.47498745342665516,
+[python3-1]             -1.7447263379971614e-06,
+[python3-1]             0.6569019237499536
+[python3-1]           ]
+[python3-1]         },
+[python3-1]         "follower": {
+[python3-1]           "last_valid_depth_m": 0.396,
+[python3-1]           "limiting_reason": "stroke pose residual outside numerical acceptance",
+[python3-1]           "home_TCP_m": [
+[python3-1]             0.47498745342665516,
+[python3-1]             -1.7447263379971614e-06,
+[python3-1]             0.6569019237499536
+[python3-1]           ]
+[python3-1]         }
+[python3-1]       },
+[python3-1]       "selected_depth_m": 0.376,
+[python3-1]       "endpoint_reserve_m": 0.02,
+[python3-1]       "resolution_m": 0.001,
+[python3-1]       "scope": "native fixed-orientation local IK; physical grasp/collision guards still required"
+[python3-1]     },
+[python3-1]     "preparation_profile": "fast",
+[python3-1]     "preparation_cache_directory": "/home/dars5070/ros2_humble_ws/src/humbleble_ws/cooperative_transport_bringup/config/native_preparation_cache"
+[python3-1]   },
+[python3-1]   "error": "timeout at preparation_cache_readiness status={} states={}",
+[python3-1]   "cancelled": false,
+[python3-1]   "post_stop_controllers": {
+[python3-1]     "leader": {
+[python3-1]       "joint_state_broadcaster": "active",
+[python3-1]       "arm_controller": "active",
+[python3-1]       "gripper_controller": "active",
+[python3-1]       "mecanum_drive_controller": "active"
+[python3-1]     },
+[python3-1]     "follower": {
+[python3-1]       "joint_state_broadcaster": "active",
+[python3-1]       "arm_controller": "active",
+[python3-1]       "gripper_controller": "active",
+[python3-1]       "mecanum_drive_controller": "active"
+[python3-1]     }
+[python3-1]   },
+[python3-1]   "post_stop_joint_span_rad": {
+[python3-1]     "leader": [
+[python3-1]       1.3496232214849177e-18,
+[python3-1]       0.0,
+[python3-1]       0.0,
+[python3-1]       0.0,
+[python3-1]       0.0
+[python3-1]     ],
+[python3-1]     "follower": [
+[python3-1]       1.014607166142182e-18,
+[python3-1]       0.0,
+[python3-1]       0.0,
+[python3-1]       0.0,
+[python3-1]       0.0
+[python3-1]     ]
+[python3-1]   },
+[python3-1]   "post_stop_odom_twist": {
+[python3-1]     "leader": [
+[python3-1]       -8.766605276746426e-18,
+[python3-1]       -1.1656012195026668e-18,
+[python3-1]       -1.5163641656722855e-18
+[python3-1]     ],
+[python3-1]     "follower": [
+[python3-1]       1.057923137260032e-18,
+[python3-1]       -8.497236041259932e-19,
+[python3-1]       8.409435076117789e-18
+[python3-1]     ]
+[python3-1]   },
+[python3-1]   "safe_stop_verified": false,
+[python3-1]   "base_stop_evidence": {
+[python3-1]     "leader": {
+[python3-1]       "odom_fresh": true,
+[python3-1]       "odom_age_sim_s": 1.7208456881689926e-15,
+[python3-1]       "wheel_velocity_peak_rad_s": 1.3615713157865952e-16,
+[python3-1]       "wheel_sample_age_sim_s": 1.7208456881689926e-15,
+[python3-1]       "ground_truth_position_span_m": 0.0,
+[python3-1]       "ground_truth_receipt_age_sim_s": 0.008000000000002672,
+[python3-1]       "base_controller_inactive": false,
+[python3-1]       "ground_truth_span_bound_m": 0.001,
+[python3-1]       "stopped": true
+[python3-1]     },
+[python3-1]     "follower": {
+[python3-1]       "odom_fresh": true,
+[python3-1]       "odom_age_sim_s": 1.7208456881689926e-15,
+[python3-1]       "wheel_velocity_peak_rad_s": 4.706974374555323e-17,
+[python3-1]       "wheel_sample_age_sim_s": 1.7208456881689926e-15,
+[python3-1]       "ground_truth_position_span_m": 0.0,
+[python3-1]       "ground_truth_receipt_age_sim_s": 0.008000000000002672,
+[python3-1]       "base_controller_inactive": false,
+[python3-1]       "ground_truth_span_bound_m": 0.001,
+[python3-1]       "stopped": true
+[python3-1]     }
+[python3-1]   },
+[python3-1]   "grasp_held_after_stop": false,
+[python3-1]   "last_native_monitor": {},
+[python3-1]   "last_native_maintenance": {},
+[python3-1]   "native_stop_grasp_basis": "fresh bilateral finger contact and 8..26N inherited grip band; latched FAULT/detached does not mean physical release",
+[python3-1]   "gripper_hold_verified": true,
+[python3-1]   "final_safety": {},
+[python3-1]   "final_endpoints": {},
+[python3-1]   "final_grasp": {},
+[python3-1]   "rows": 1443,
+[python3-1]   "final_gate_debug": {},
+[python3-1]   "final_interlock_debug": {},
+[python3-1]   "z_observer_alignment": {
+[python3-1]     "source_past_bounds_s": {
+[python3-1]       "leader_joint": 0.05,
+[python3-1]       "leader_wrench": 0.05,
+[python3-1]       "leader_odom": 0.05,
+[python3-1]       "follower_joint": 0.05,
+[python3-1]       "follower_wrench": 0.05,
+[python3-1]       "follower_odom": 0.05,
+[python3-1]       "filtered_wrench": 0.05,
+[python3-1]       "leader_GT_receipt": 0.1,
+[python3-1]       "follower_GT_receipt": 0.1,
+[python3-1]       "cooperative_payload_GT_receipt": 0.1
+[python3-1]     },
+[python3-1]     "source_future_bound_s": 0.02,
+[python3-1]     "max_valid_gap_bound_s": 0.05,
+[python3-1]     "alignment_wall_timeout_s": 0.15,
+[python3-1]     "valid_samples": 0,
+[python3-1]     "alignment_waits": 0,
+[python3-1]     "deferred_raw_snapshots": 0,
+[python3-1]     "max_wait_wall_s": 0.0,
+[python3-1]     "max_wait_sim_s": 0.0,
+[python3-1]     "max_valid_gap_sim_s": 0.0,
+[python3-1]     "deferred_raw_inputs": "z_observer_unaligned.jsonl",
+[python3-1]     "deferred_event_index": "events.jsonl: z_observer_alignment_pending",
+[python3-1]     "scope": "wait for coherent inputs before assembling CSV rows; no timestamp changes/interpolation"
+[python3-1]   },
+[python3-1]   "leader_odom_peak_m_s": 1.8185645973005037e-17,
+[python3-1]   "leader_command_peak_m_s": 0.0,
+[python3-1]   "leader_velocity_cap_m_s": 0.0012,
+[python3-1]   "required_speed_fraction": 0.0,
+[python3-1]   "requested_distance_m": 0.005,
+[python3-1]   "direction": "forward",
+[python3-1]   "signed_leader_goal_m": 0.005,
+[python3-1]   "timeseries_export_wall_s": 0.05307397001888603,
+[python3-1]   "local_trace_export_wall_s": 1.696101389825344e-05,
+[python3-1]   "observer_history_schemas": {
+[python3-1]     "timeseries": 9,
+[python3-1]     "events": 0
+[python3-1]   },
+[python3-1]   "cleanup_escalations": [],
+[python3-1]   "remaining_owned_pids": [],
+[python3-1]   "recorder_executor": {
+[python3-1]     "mode": "persistent_single_threaded_Z_recorder",
+[python3-1]     "node_additions": 1,
+[python3-1]     "node_removals": 1,
+[python3-1]     "spin_calls": 47416,
+[python3-1]     "closed": true
+[python3-1]   }
+[python3-1] }
+[ERROR] [python3-1]: process has died [pid 882785, exit code 1, cmd '/usr/bin/python3 -u /home/dars5070/ros2_humble_ws/tools/amir_af_trial.py --stage AF-2 --native-arm-stroke --dual-arm-only --z-trial-config /home/dars5070/ros2_humble_ws/audits/z_fast_preparation_20261202/fast_micro/z_config.json --profile pose_hold_micro --virtual-mass-kg 2.0 --virtual-damping-ns-m 2.0 --virtual-stiffness-n-m 0 --arm-horizon .08 --control-on-wrench --wrench-on-measurement --wrench-cutoff-hz 8 --follower-control-rate-hz 50 --kinematics-cache-enabled --dual-arm-follow-tolerance .01 --start-delay-s 2 --prefer-smt-cores --output /home/dars5070/ros2_humble_ws/audits/z_fast_preparation_20261202/fast_micro/trial --simulation-profile lightweight'].
+[ERROR] [launch]: Caught exception in launch (see debug for traceback): Z trial failed; /home/dars5070/ros2_humble_ws/audits/z_fast_preparation_20261202/fast_micro/trial/result.json

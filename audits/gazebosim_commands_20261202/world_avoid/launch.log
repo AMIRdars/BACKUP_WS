@@ -1,0 +1,660 @@
+[INFO] [launch]: All log files can be found below /home/dars5070/.ros/log/2026-12-02-22-42-48-950118-dars5070-Katana-15-HX-B14WGK-910593
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: Independent avoid: output=/home/dars5070/ros2_humble_ws/audits/gazebosim_commands_20261202/world_avoid/case; ROS_DOMAIN_ID=230; IGN_PARTITION=amir_validation_avoid_452691ad
+[INFO] [launch.user]: Scene/placement validation only: no automatic grasp or transport commands. Support height and 1 kg grasp require commissioning.
+[INFO] [python3-1]: process started with pid [910595]
+[INFO] [parameter_bridge-2]: process started with pid [910597]
+[INFO] [parameter_bridge-3]: process started with pid [910599]
+[INFO] [finger_contact_aggregator-4]: process started with pid [910601]
+[INFO] [observe_world.py-5]: process started with pid [910603]
+[finger_contact_aggregator-4] [INFO] [1796218969.025367657] [finger_contact_aggregator]: Contact input: gazebo; 4 fingers x 9 segments
+[parameter_bridge-3] [INFO] [1796218969.033389882] [validation_evaluation_bridge]: Creating GZ->ROS Bridge: [/world/avoid/pose/info (gz.msgs.Pose_V) -> /world/avoid/pose/info (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1796218969.034552938] [validation_evaluation_bridge]: Creating GZ->ROS Bridge: [/world/avoid/model/start_support_top/link/link/sensor/support_contact/contact (gz.msgs.Contacts) -> /world/avoid/model/start_support_top/link/link/sensor/support_contact/contact (ros_gz_interfaces/msg/Contacts)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1796218969.034885653] [validation_clock_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1796218969.036385094] [validation_evaluation_bridge]: Creating GZ->ROS Bridge: [/world/avoid/model/goal_support_top/link/link/sensor/support_contact/contact (gz.msgs.Contacts) -> /world/avoid/model/goal_support_top/link/link/sensor/support_contact/contact (ros_gz_interfaces/msg/Contacts)] (Lazy 0)
+[INFO] [robot_state_publisher-6]: process started with pid [910763]
+[INFO] [simulation_startup_gate-7]: process started with pid [910765]
+[INFO] [parameter_bridge-8]: process started with pid [910767]
+[INFO] [parameter_bridge-9]: process started with pid [910769]
+[INFO] [rover_twist_relay_ign.py-10]: process started with pid [910771]
+[parameter_bridge-8] [INFO] [1796218971.572354122] [leader.wrist_ft_bridge]: Creating GZ->ROS Bridge: [/leader/ft_sensor (gz.msgs.Wrench) -> /leader/ft_sensor (geometry_msgs/msg/WrenchStamped)] (Lazy 0)
+[parameter_bridge-9] [INFO] [1796218971.572515344] [leader.finger_ft_bridge]: Creating GZ->ROS Bridge: [/leader/finger_left_wrench (gz.msgs.Wrench) -> /leader/finger_left_wrench (geometry_msgs/msg/WrenchStamped)] (Lazy 0)
+[parameter_bridge-9] [INFO] [1796218971.573453213] [leader.finger_ft_bridge]: Creating GZ->ROS Bridge: [/leader/finger_right_wrench (gz.msgs.Wrench) -> /leader/finger_right_wrench (geometry_msgs/msg/WrenchStamped)] (Lazy 0)
+[robot_state_publisher-6] [INFO] [1796218971.593163543] [leader.robot_state_publisher]: got segment back_left_arm
+[robot_state_publisher-6] [INFO] [1796218971.593229160] [leader.robot_state_publisher]: got segment back_left_wheel_1
+[robot_state_publisher-6] [INFO] [1796218971.593233482] [leader.robot_state_publisher]: got segment back_right_arm
+[robot_state_publisher-6] [INFO] [1796218971.593235812] [leader.robot_state_publisher]: got segment back_right_wheel_1
+[robot_state_publisher-6] [INFO] [1796218971.593237933] [leader.robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-6] [INFO] [1796218971.593240017] [leader.robot_state_publisher]: got segment base_link
+[robot_state_publisher-6] [INFO] [1796218971.593242086] [leader.robot_state_publisher]: got segment finger_left_1
+[robot_state_publisher-6] [INFO] [1796218971.593244128] [leader.robot_state_publisher]: got segment finger_right_1
+[robot_state_publisher-6] [INFO] [1796218971.593246181] [leader.robot_state_publisher]: got segment front_left_arm
+[robot_state_publisher-6] [INFO] [1796218971.593248181] [leader.robot_state_publisher]: got segment front_left_wheel_1
+[robot_state_publisher-6] [INFO] [1796218971.593250162] [leader.robot_state_publisher]: got segment front_lrf_link
+[robot_state_publisher-6] [INFO] [1796218971.593252203] [leader.robot_state_publisher]: got segment front_right_arm
+[robot_state_publisher-6] [INFO] [1796218971.593254382] [leader.robot_state_publisher]: got segment front_right_wheel_1
+[robot_state_publisher-6] [INFO] [1796218971.593258421] [leader.robot_state_publisher]: got segment gripper_base_1
+[robot_state_publisher-6] [INFO] [1796218971.593260613] [leader.robot_state_publisher]: got segment inner_link_left_1
+[robot_state_publisher-6] [INFO] [1796218971.593262955] [leader.robot_state_publisher]: got segment inner_link_right_1
+[robot_state_publisher-6] [INFO] [1796218971.593265215] [leader.robot_state_publisher]: got segment link0_1
+[robot_state_publisher-6] [INFO] [1796218971.593267275] [leader.robot_state_publisher]: got segment link1_1
+[robot_state_publisher-6] [INFO] [1796218971.593269355] [leader.robot_state_publisher]: got segment link2_1
+[robot_state_publisher-6] [INFO] [1796218971.593271353] [leader.robot_state_publisher]: got segment link3_1
+[robot_state_publisher-6] [INFO] [1796218971.593273404] [leader.robot_state_publisher]: got segment link4_1
+[robot_state_publisher-6] [INFO] [1796218971.593275443] [leader.robot_state_publisher]: got segment outer_link_left_1
+[robot_state_publisher-6] [INFO] [1796218971.593277583] [leader.robot_state_publisher]: got segment outer_link_right_1
+[robot_state_publisher-6] [INFO] [1796218971.593279881] [leader.robot_state_publisher]: got segment tcp_link
+[rover_twist_relay_ign.py-10] [INFO] [1796218971.596339440] [leader.rover_twist_relay_ign]: rover_twist_relay_ign: /rover_twist → /mecanum_drive_controller/reference_unstamped
+[simulation_startup_gate-7] [INFO] [1796218971.597337374] [leader.description_ready]: Waiting for description: ['leader']
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] qrc:/qml/StyleDialog.qml:112:3: QML Connections: Implicitly defined onFoo properties in Connections are deprecated. Use this syntax instead: function onFoo(<arguments>) { ... }[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] qrc:/qml/StyleDialog.qml:105:3: QML Connections: Implicitly defined onFoo properties in Connections are deprecated. Use this syntax instead: function onFoo(<arguments>) { ... }[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] qrc:/qml/StyleDialog.qml:98:3: QML Connections: Implicitly defined onFoo properties in Connections are deprecated. Use this syntax instead: function onFoo(<arguments>) { ... }[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] qrc:qml/Main.qml:102:3: QML Connections: Implicitly defined onFoo properties in Connections are deprecated. Use this syntax instead: function onFoo(<arguments>) { ... }[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] qrc:/qml/PluginMenu.qml:27:3: QML Connections: Implicitly defined onFoo properties in Connections are deprecated. Use this syntax instead: function onFoo(<arguments>) { ... }[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] file::/Gazebo/GazeboDrawer.qml:242:3: QML Connections: Implicitly defined onFoo properties in Connections are deprecated. Use this syntax instead: function onFoo(<arguments>) { ... }[0m[1;33m[0m
+[python3-1] [1;33m[Wrn] [Model.hh:69] [0m[1;33mSkipping serialization / deserialization for models [0m[1;33mwith //pose/@relative_to attribute.[0m[1;33m[0m
+[python3-1] [1;33mwith //pose/@relative_to attribute.[Wrn] [Model.hh:69] [0m[1;33mSkipping serialization / deserialization for models [0m[1;33mwith //pose/@relative_to attribute.[0m[1;33m[0m
+[python3-1] [1;33m[Wrn] [Component.hh:127] [0m[1;33mTrying to serialize component with data type [[0m[1;33mSt10shared_ptrIN3sdf3v127ElementEE[0m[1;33m], which doesn't have [0m[1;33mTrying to serialize component with data type [[0m[1;33mN3sdf3v125WorldE[0m[1;33m], which doesn't have [0m[1;33m`operator<<`. Component will not be serialized.[0m[1;33m], which doesn't have [0m[1;33m`operator<<`. Component will not be serialized.[0m[1;33m`operator<<`. Component will not be serialized.[0m[1;33m[0m
+[python3-1] [1;33m[Wrn] [Component.hh:127] [0m[1;33mTrying to serialize component with data type [[0m[1;33mSt10shared_ptrIN3sdf3v127ElementEE[0m[1;33m], which doesn't have [0m[1;33m`operator<<`. Component will not be serialized.[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Model.hh:98] [0m[1;33mUnable to deserialize sdf::Model[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Component.hh:172] [0m[1;33mTrying to deserialize component with data type [[0m[1;33mSt10shared_ptrIN3sdf3v127ElementEE[0m[1;33m], which doesn't have [0m[1;33m`operator>>`. Component will not be deserialized.[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Model.hh:98] [0m[1;33mUnable to deserialize sdf::Model[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Model.hh:98] [0m[1;33mUnable to deserialize sdf::Model[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Model.hh:98] [0m[1;33mUnable to deserialize sdf::Model[0m[1;33m[0m
+[simulation_startup_gate-7] [INFO] [1796218972.589329378] [leader.description_ready]: Ready: leader_description_ready
+[python3-1] [1;33m[GUI] [Wrn] [Model.hh:98] [0m[1;33mUnable to deserialize sdf::Model[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Model.hh:98] [0m[1;33mUnable to deserialize sdf::Model[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Component.hh:189] [0m[1;33mTrying to deserialize component with data type [[0m[1;33mN3sdf3v125WorldE[0m[1;33m], which doesn't have [0m[1;33m`operator>>`. Component will not be deserialized.[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Model.hh:98] [0m[1;33mUnable to deserialize sdf::Model[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Model.hh:98] [0m[1;33mUnable to deserialize sdf::Model[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Model.hh:98] [0m[1;33mUnable to deserialize sdf::Model[0m[1;33m[0m
+[INFO] [simulation_startup_gate-7]: process has finished cleanly [pid 910765]
+[INFO] [create-11]: process started with pid [910880]
+[python3-1] [1;33m[GUI] [Wrn] [Model.hh:98] [0m[1;33mUnable to deserialize sdf::Model[0m[1;33m[0m
+[create-11] [INFO] [1796218972.743771463] [leader.ros_gz_sim]: Requesting list of world names.
+[python3-1] [1;33m[GUI] [Wrn] [Model.hh:98] [0m[1;33mUnable to deserialize sdf::Model[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Model.hh:98] [0m[1;33mUnable to deserialize sdf::Model[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Model.hh:98] [0m[1;33mUnable to deserialize sdf::Model[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Model.hh:98] [0m[1;33mUnable to deserialize sdf::Model[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Model.hh:98] [0m[1;33mUnable to deserialize sdf::Model[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Model.hh:98] [0m[1;33mUnable to deserialize sdf::Model[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Model.hh:98] [0m[1;33mUnable to deserialize sdf::Model[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Model.hh:98] [0m[1;33mUnable to deserialize sdf::Model[0m[1;33m[0m
+[create-11] [INFO] [1796218972.945577111] [leader.ros_gz_sim]: Requested creation of entity.
+[create-11] [INFO] [1796218972.945616986] [leader.ros_gz_sim]: OK creation of entity.
+[python3-1] libEGL warning: egl: failed to create dri2 screen
+[python3-1] libEGL warning: egl: failed to create dri2 screen
+[python3-1] [INFO] [1796218973.025590442] [GazeboSimROS2ControlPlugin]: robot_param_node is robot_state_publisher
+[python3-1] [INFO] [1796218973.025606728] [GazeboSimROS2ControlPlugin]: robot_param_node is robot_description
+[INFO] [create-11]: process has finished cleanly [pid 910880]
+[INFO] [simulation_startup_gate-12]: process started with pid [910983]
+[python3-1] [INFO] [1796218973.414816783] [leader.gz_ros2_control]: connected to service!! /leader/robot_state_publisher asking for robot_description
+[python3-1] [INFO] [1796218973.417090925] [leader.gz_ros2_control]: Received URDF from param server
+[python3-1] [INFO] [1796218973.432520198] [leader.gz_ros2_control]: The position_proportional_gain has been set to: 0.1
+[python3-1] [INFO] [1796218973.432582779] [leader.gz_ros2_control]: Loading joint: front_left_joint
+[python3-1] [INFO] [1796218973.432593669] [leader.gz_ros2_control]: 	State:
+[python3-1] [INFO] [1796218973.432598485] [leader.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218973.432602121] [leader.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218973.432605365] [leader.gz_ros2_control]: 	Command:
+[python3-1] [INFO] [1796218973.432608371] [leader.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218973.432627261] [leader.gz_ros2_control]: Loading joint: front_right_joint
+[python3-1] [INFO] [1796218973.432631173] [leader.gz_ros2_control]: 	State:
+[python3-1] [INFO] [1796218973.432634566] [leader.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218973.432637535] [leader.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218973.432640214] [leader.gz_ros2_control]: 	Command:
+[python3-1] [INFO] [1796218973.432644352] [leader.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218973.432659645] [leader.gz_ros2_control]: Loading joint: back_left_joint
+[python3-1] [INFO] [1796218973.432663000] [leader.gz_ros2_control]: 	State:
+[python3-1] [INFO] [1796218973.432665751] [leader.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218973.432668571] [leader.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218973.432671179] [leader.gz_ros2_control]: 	Command:
+[python3-1] [INFO] [1796218973.432674834] [leader.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218973.432688320] [leader.gz_ros2_control]: Loading joint: back_right_joint
+[python3-1] [INFO] [1796218973.432692914] [leader.gz_ros2_control]: 	State:
+[python3-1] [INFO] [1796218973.432697722] [leader.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218973.432701187] [leader.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218973.432703826] [leader.gz_ros2_control]: 	Command:
+[python3-1] [INFO] [1796218973.432706439] [leader.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218973.432812226] [leader.gz_ros2_control]: Loading sensor: wrist_ft_sensor
+[python3-1] [INFO] [1796218973.432818804] [leader.gz_ros2_control]: 	State:
+[python3-1] [WARN] [1796218973.432822439] [leader.gz_ros2_control]: ForceTorque sensor 'wrist_ft_sensor' not found in hardware_info, skipping.
+[python3-1] [INFO] [1796218973.432826166] [leader.gz_ros2_control]: Loading sensor: finger_right_force_sensor
+[python3-1] [INFO] [1796218973.432829271] [leader.gz_ros2_control]: 	State:
+[python3-1] [WARN] [1796218973.432832187] [leader.gz_ros2_control]: ForceTorque sensor 'finger_right_force_sensor' not found in hardware_info, skipping.
+[python3-1] [INFO] [1796218973.432835343] [leader.gz_ros2_control]: Loading sensor: finger_left_force_sensor
+[python3-1] [INFO] [1796218973.432838203] [leader.gz_ros2_control]: 	State:
+[python3-1] [WARN] [1796218973.432841086] [leader.gz_ros2_control]: ForceTorque sensor 'finger_left_force_sensor' not found in hardware_info, skipping.
+[python3-1] [INFO] [1796218973.432850150] [resource_manager]: Initialize hardware 'MecanumSystem' 
+[python3-1] [INFO] [1796218973.432890116] [resource_manager]: Successful initialization of hardware 'MecanumSystem'
+[python3-1] [INFO] [1796218973.432913222] [resource_manager]: 'configure' hardware 'MecanumSystem' 
+[python3-1] [INFO] [1796218973.432915616] [leader.gz_ros2_control]: System Successfully configured!
+[python3-1] [INFO] [1796218973.432920676] [resource_manager]: Successful 'configure' of hardware 'MecanumSystem'
+[python3-1] [INFO] [1796218973.432924559] [resource_manager]: 'activate' hardware 'MecanumSystem' 
+[python3-1] [INFO] [1796218973.432929156] [resource_manager]: Successful 'activate' of hardware 'MecanumSystem'
+[python3-1] [INFO] [1796218973.432999922] [leader.gz_ros2_control]: The position_proportional_gain has been set to: 0.1
+[python3-1] [INFO] [1796218973.433013532] [leader.gz_ros2_control]: Loading joint: Joint_1
+[python3-1] [INFO] [1796218973.433017063] [leader.gz_ros2_control]: 	State:
+[python3-1] [INFO] [1796218973.433020025] [leader.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218973.433025024] [leader.gz_ros2_control]: 			 found initial value: 0.000000
+[python3-1] [INFO] [1796218973.433029231] [leader.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218973.433032124] [leader.gz_ros2_control]: 	Command:
+[python3-1] [INFO] [1796218973.433048920] [leader.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218973.433064158] [leader.gz_ros2_control]: Loading joint: Joint_2
+[python3-1] [INFO] [1796218973.433067595] [leader.gz_ros2_control]: 	State:
+[python3-1] [INFO] [1796218973.433070561] [leader.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218973.433075003] [leader.gz_ros2_control]: 			 found initial value: 1.400000
+[python3-1] [INFO] [1796218973.433078653] [leader.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218973.433081450] [leader.gz_ros2_control]: 	Command:
+[python3-1] [INFO] [1796218973.433084093] [leader.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218973.433095390] [leader.gz_ros2_control]: Loading joint: Joint_3
+[python3-1] [INFO] [1796218973.433098577] [leader.gz_ros2_control]: 	State:
+[python3-1] [INFO] [1796218973.433101449] [leader.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218973.433104204] [leader.gz_ros2_control]: 			 found initial value: -1.600000
+[python3-1] [INFO] [1796218973.433107621] [leader.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218973.433110220] [leader.gz_ros2_control]: 	Command:
+[python3-1] [INFO] [1796218973.433112984] [leader.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218973.433125347] [leader.gz_ros2_control]: Loading joint: Joint_4
+[python3-1] [INFO] [1796218973.433128521] [leader.gz_ros2_control]: 	State:
+[python3-1] [INFO] [1796218973.433131309] [leader.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218973.433134205] [leader.gz_ros2_control]: 			 found initial value: 0.200000
+[python3-1] [INFO] [1796218973.433137907] [leader.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218973.433140646] [leader.gz_ros2_control]: 	Command:
+[python3-1] [INFO] [1796218973.433143304] [leader.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218973.433153003] [leader.gz_ros2_control]: Loading joint: Joint_5
+[python3-1] [INFO] [1796218973.433156136] [leader.gz_ros2_control]: 	State:
+[python3-1] [INFO] [1796218973.433159019] [leader.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218973.433167181] [leader.gz_ros2_control]: 			 found initial value: 1.570796
+[python3-1] [INFO] [1796218973.433172380] [leader.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218973.433176653] [leader.gz_ros2_control]: 	Command:
+[python3-1] [INFO] [1796218973.433180668] [leader.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218973.433193070] [leader.gz_ros2_control]: Loading joint: Gripper
+[python3-1] [INFO] [1796218973.433198127] [leader.gz_ros2_control]: 	State:
+[python3-1] [INFO] [1796218973.433202325] [leader.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218973.433205219] [leader.gz_ros2_control]: 			 found initial value: -1.000000
+[python3-1] [INFO] [1796218973.433208768] [leader.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218973.433211536] [leader.gz_ros2_control]: 	Command:
+[python3-1] [INFO] [1796218973.433214203] [leader.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218973.433224671] [leader.gz_ros2_control]: Loading joint: left_inner_back_joint
+[python3-1] [INFO] [1796218973.433230238] [leader.gz_ros2_control]: Joint 'left_inner_back_joint'is mimicking joint 'Gripper' with multiplier: 1
+[python3-1] [INFO] [1796218973.433233860] [leader.gz_ros2_control]: 	State:
+[python3-1] [INFO] [1796218973.433236705] [leader.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218973.433239573] [leader.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218973.433242305] [leader.gz_ros2_control]: 	Command:
+[python3-1] [INFO] [1796218973.433245030] [leader.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218973.433255464] [leader.gz_ros2_control]: Loading joint: right_outer_back_joint
+[python3-1] [INFO] [1796218973.433259547] [leader.gz_ros2_control]: Joint 'right_outer_back_joint'is mimicking joint 'Gripper' with multiplier: 1
+[python3-1] [INFO] [1796218973.433263342] [leader.gz_ros2_control]: 	State:
+[python3-1] [INFO] [1796218973.433270012] [leader.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218973.433274874] [leader.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218973.433278613] [leader.gz_ros2_control]: 	Command:
+[python3-1] [INFO] [1796218973.433281964] [leader.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218973.433292516] [leader.gz_ros2_control]: Loading joint: left_outer_back_joint
+[python3-1] [INFO] [1796218973.433296860] [leader.gz_ros2_control]: Joint 'left_outer_back_joint'is mimicking joint 'Gripper' with multiplier: 1
+[python3-1] [INFO] [1796218973.433299919] [leader.gz_ros2_control]: 	State:
+[python3-1] [INFO] [1796218973.433302674] [leader.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218973.433310468] [leader.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218973.433320370] [leader.gz_ros2_control]: 	Command:
+[python3-1] [INFO] [1796218973.433324707] [leader.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218973.433349720] [leader.gz_ros2_control]: Loading joint: right_inner_front_joint
+[python3-1] [INFO] [1796218973.433360578] [leader.gz_ros2_control]: Joint 'right_inner_front_joint'is mimicking joint 'Gripper' with multiplier: 1
+[python3-1] [INFO] [1796218973.433365559] [leader.gz_ros2_control]: 	State:
+[python3-1] [INFO] [1796218973.433370086] [leader.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218973.433375276] [leader.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218973.433379773] [leader.gz_ros2_control]: 	Command:
+[python3-1] [INFO] [1796218973.433383807] [leader.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218973.433398692] [leader.gz_ros2_control]: Loading joint: left_inner_front_joint
+[python3-1] [INFO] [1796218973.433404455] [leader.gz_ros2_control]: Joint 'left_inner_front_joint'is mimicking joint 'Gripper' with multiplier: 1
+[python3-1] [INFO] [1796218973.433410200] [leader.gz_ros2_control]: 	State:
+[python3-1] [INFO] [1796218973.433414845] [leader.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218973.433419717] [leader.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218973.433424298] [leader.gz_ros2_control]: 	Command:
+[python3-1] [INFO] [1796218973.433429025] [leader.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218973.433438908] [leader.gz_ros2_control]: Loading sensor: wrist_ft_sensor
+[python3-1] [INFO] [1796218973.433442645] [leader.gz_ros2_control]: 	State:
+[python3-1] [WARN] [1796218973.433447596] [leader.gz_ros2_control]: ForceTorque sensor 'wrist_ft_sensor' not found in hardware_info, skipping.
+[python3-1] [INFO] [1796218973.433452403] [leader.gz_ros2_control]: Loading sensor: finger_right_force_sensor
+[python3-1] [INFO] [1796218973.433456867] [leader.gz_ros2_control]: 	State:
+[python3-1] [WARN] [1796218973.433461378] [leader.gz_ros2_control]: ForceTorque sensor 'finger_right_force_sensor' not found in hardware_info, skipping.
+[python3-1] [INFO] [1796218973.433469568] [leader.gz_ros2_control]: Loading sensor: finger_left_force_sensor
+[python3-1] [INFO] [1796218973.433474353] [leader.gz_ros2_control]: 	State:
+[python3-1] [WARN] [1796218973.433483957] [leader.gz_ros2_control]: ForceTorque sensor 'finger_left_force_sensor' not found in hardware_info, skipping.
+[python3-1] [INFO] [1796218973.433487747] [resource_manager]: Initialize hardware 'AmirGazeboSystem' 
+[python3-1] [INFO] [1796218973.433500347] [resource_manager]: Successful initialization of hardware 'AmirGazeboSystem'
+[python3-1] [INFO] [1796218973.433521478] [resource_manager]: 'configure' hardware 'AmirGazeboSystem' 
+[python3-1] [INFO] [1796218973.433523901] [leader.gz_ros2_control]: System Successfully configured!
+[python3-1] [INFO] [1796218973.433528882] [resource_manager]: Successful 'configure' of hardware 'AmirGazeboSystem'
+[python3-1] [INFO] [1796218973.433536582] [resource_manager]: 'activate' hardware 'AmirGazeboSystem' 
+[python3-1] [INFO] [1796218973.433539356] [resource_manager]: Successful 'activate' of hardware 'AmirGazeboSystem'
+[python3-1] [INFO] [1796218973.433541920] [leader.gz_ros2_control]: Loading controller_manager
+[simulation_startup_gate-12] [INFO] [1796218973.479528231] [leader.manager_ready]: Waiting for manager: ['leader']
+[python3-1] [WARN] [1796218973.479879117] [leader.gz_ros2_control]:  Desired controller update period (0.004 s) is slower than the gazebo simulation period (0.001 s).
+[simulation_startup_gate-12] [INFO] [1796218975.270232103] [leader.manager_ready]: Ready: leader_manager_ready
+[INFO] [robot_state_publisher-13]: process started with pid [911090]
+[INFO] [simulation_startup_gate-14]: process started with pid [911092]
+[INFO] [parameter_bridge-15]: process started with pid [911094]
+[INFO] [parameter_bridge-16]: process started with pid [911096]
+[INFO] [rover_twist_relay_ign.py-17]: process started with pid [911098]
+[parameter_bridge-16] [INFO] [1796218975.349984152] [follower.finger_ft_bridge]: Creating GZ->ROS Bridge: [/follower/finger_left_wrench (gz.msgs.Wrench) -> /follower/finger_left_wrench (geometry_msgs/msg/WrenchStamped)] (Lazy 0)
+[parameter_bridge-16] [INFO] [1796218975.352003536] [follower.finger_ft_bridge]: Creating GZ->ROS Bridge: [/follower/finger_right_wrench (gz.msgs.Wrench) -> /follower/finger_right_wrench (geometry_msgs/msg/WrenchStamped)] (Lazy 0)
+[parameter_bridge-15] [INFO] [1796218975.352112479] [follower.wrist_ft_bridge]: Creating GZ->ROS Bridge: [/follower/ft_sensor (gz.msgs.Wrench) -> /follower/ft_sensor (geometry_msgs/msg/WrenchStamped)] (Lazy 0)
+[robot_state_publisher-13] [INFO] [1796218975.352609368] [follower.robot_state_publisher]: got segment back_left_arm
+[robot_state_publisher-13] [INFO] [1796218975.352698453] [follower.robot_state_publisher]: got segment back_left_wheel_1
+[robot_state_publisher-13] [INFO] [1796218975.352704525] [follower.robot_state_publisher]: got segment back_right_arm
+[robot_state_publisher-13] [INFO] [1796218975.352708607] [follower.robot_state_publisher]: got segment back_right_wheel_1
+[robot_state_publisher-13] [INFO] [1796218975.352712893] [follower.robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-13] [INFO] [1796218975.352715806] [follower.robot_state_publisher]: got segment base_link
+[robot_state_publisher-13] [INFO] [1796218975.352718279] [follower.robot_state_publisher]: got segment finger_left_1
+[robot_state_publisher-13] [INFO] [1796218975.352720914] [follower.robot_state_publisher]: got segment finger_right_1
+[robot_state_publisher-13] [INFO] [1796218975.352723450] [follower.robot_state_publisher]: got segment front_left_arm
+[robot_state_publisher-13] [INFO] [1796218975.352726119] [follower.robot_state_publisher]: got segment front_left_wheel_1
+[robot_state_publisher-13] [INFO] [1796218975.352728684] [follower.robot_state_publisher]: got segment front_lrf_link
+[robot_state_publisher-13] [INFO] [1796218975.352731291] [follower.robot_state_publisher]: got segment front_right_arm
+[robot_state_publisher-13] [INFO] [1796218975.352733713] [follower.robot_state_publisher]: got segment front_right_wheel_1
+[robot_state_publisher-13] [INFO] [1796218975.352736225] [follower.robot_state_publisher]: got segment gripper_base_1
+[robot_state_publisher-13] [INFO] [1796218975.352738791] [follower.robot_state_publisher]: got segment inner_link_left_1
+[robot_state_publisher-13] [INFO] [1796218975.352743148] [follower.robot_state_publisher]: got segment inner_link_right_1
+[robot_state_publisher-13] [INFO] [1796218975.352746847] [follower.robot_state_publisher]: got segment link0_1
+[robot_state_publisher-13] [INFO] [1796218975.352751056] [follower.robot_state_publisher]: got segment link1_1
+[robot_state_publisher-13] [INFO] [1796218975.352754967] [follower.robot_state_publisher]: got segment link2_1
+[robot_state_publisher-13] [INFO] [1796218975.352758743] [follower.robot_state_publisher]: got segment link3_1
+[robot_state_publisher-13] [INFO] [1796218975.352762225] [follower.robot_state_publisher]: got segment link4_1
+[robot_state_publisher-13] [INFO] [1796218975.352766052] [follower.robot_state_publisher]: got segment outer_link_left_1
+[robot_state_publisher-13] [INFO] [1796218975.352769837] [follower.robot_state_publisher]: got segment outer_link_right_1
+[robot_state_publisher-13] [INFO] [1796218975.352773777] [follower.robot_state_publisher]: got segment tcp_link
+[INFO] [simulation_startup_gate-12]: process has finished cleanly [pid 910983]
+[INFO] [spawner-18]: process started with pid [911148]
+[rover_twist_relay_ign.py-17] [INFO] [1796218975.515015068] [follower.rover_twist_relay_ign]: rover_twist_relay_ign: /rover_twist → /mecanum_drive_controller/reference_unstamped
+[simulation_startup_gate-14] [INFO] [1796218975.616999032] [follower.description_ready]: Waiting for description: ['follower']
+[python3-1] [INFO] [1796218975.651646740] [leader.controller_manager]: Loading controller 'joint_state_broadcaster'
+[spawner-18] [INFO] [1796218975.674659881] [leader.spawner_joint_state_broadcaster]: [94mLoaded [1mjoint_state_broadcaster[0m
+[python3-1] [INFO] [1796218975.675392321] [leader.controller_manager]: Configuring controller 'joint_state_broadcaster'
+[python3-1] [INFO] [1796218975.675506971] [leader.joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[spawner-18] [INFO] [1796218975.691643065] [leader.spawner_joint_state_broadcaster]: [92mConfigured and activated [1mjoint_state_broadcaster[0m
+[INFO] [spawner-18]: process has finished cleanly [pid 911148]
+[INFO] [spawner-19]: process started with pid [911189]
+[spawner-19] [INFO] [1796218976.081183014] [leader.spawner_arm_controller]: waiting for service /leader/controller_manager/list_controllers to become available...
+[spawner-19] [INFO] [1796218976.584299348] [leader.spawner_arm_controller]: [96mSetting controller param "type" to "joint_trajectory_controller/JointTrajectoryController" for [1marm_controller[0m
+[spawner-19] [INFO] [1796218976.591385156] [leader.spawner_arm_controller]: [96mSetting controller param "params_file" to "['/home/dars5070/ros2_humble_ws/install/amir_gazebo/share/amir_gazebo/config/arm_controllers.yaml']" for [1marm_controller[0m
+[python3-1] [INFO] [1796218976.598556223] [leader.controller_manager]: Loading controller 'arm_controller'
+[simulation_startup_gate-14] [INFO] [1796218976.605561921] [follower.description_ready]: Ready: follower_description_ready
+[python3-1] [WARN] [1796218976.615822149] [leader.arm_controller]: [Deprecated]: "allow_nonzero_velocity_at_trajectory_end" is set to true. The default behavior will change to false.
+[spawner-19] [INFO] [1796218976.620196147] [leader.spawner_arm_controller]: [94mLoaded [1marm_controller[0m
+[python3-1] [INFO] [1796218976.621916045] [leader.controller_manager]: Configuring controller 'arm_controller'
+[python3-1] [INFO] [1796218976.622223965] [leader.arm_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[python3-1] [INFO] [1796218976.622551445] [leader.arm_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[python3-1] [INFO] [1796218976.622738762] [leader.arm_controller]: Using 'splines' interpolation method.
+[python3-1] [INFO] [1796218976.626140418] [leader.arm_controller]: Controller state will be published at 100.00 Hz.
+[python3-1] [INFO] [1796218976.628263970] [leader.arm_controller]: Goals with partial set of joints are allowed
+[python3-1] [INFO] [1796218976.628291047] [leader.arm_controller]: Action status changes will be monitored at 20.00 Hz.
+[spawner-19] [INFO] [1796218976.648347093] [leader.spawner_arm_controller]: [92mConfigured and activated [1marm_controller[0m
+[INFO] [simulation_startup_gate-14]: process has finished cleanly [pid 911092]
+[INFO] [create-20]: process started with pid [911205]
+[INFO] [spawner-19]: process has finished cleanly [pid 911189]
+[INFO] [spawner-21]: process started with pid [911217]
+[create-20] [INFO] [1796218976.807730520] [follower.ros_gz_sim]: Requesting list of world names.
+[create-20] [INFO] [1796218977.010407836] [follower.ros_gz_sim]: Requested creation of entity.
+[create-20] [INFO] [1796218977.010486126] [follower.ros_gz_sim]: OK creation of entity.
+[spawner-21] [INFO] [1796218977.056610109] [leader.spawner_mecanum_drive_controller]: [96mSetting controller param "params_file" to "['/home/dars5070/ros2_humble_ws/audits/gazebosim_commands_20261202/world_avoid/case/leader_base_controllers.yaml']" for [1mmecanum_drive_controller[0m
+[python3-1] [INFO] [1796218977.059763657] [leader.controller_manager]: Loading controller 'mecanum_drive_controller'
+[python3-1] [INFO] [1796218977.110956132] [GazeboSimROS2ControlPlugin]: robot_param_node is robot_state_publisher
+[python3-1] [INFO] [1796218977.110977953] [GazeboSimROS2ControlPlugin]: robot_param_node is robot_description
+[python3-1] [INFO] [1796218977.118045668] [follower.gz_ros2_control]: connected to service!! /follower/robot_state_publisher asking for robot_description
+[python3-1] [INFO] [1796218977.118306840] [follower.gz_ros2_control]: Received URDF from param server
+[python3-1] [INFO] [1796218977.121782722] [follower.gz_ros2_control]: The position_proportional_gain has been set to: 0.1
+[python3-1] [INFO] [1796218977.121840314] [follower.gz_ros2_control]: Loading joint: front_left_joint
+[python3-1] [INFO] [1796218977.121847893] [follower.gz_ros2_control]: 	State:
+[python3-1] [INFO] [1796218977.121852408] [follower.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218977.121864190] [follower.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218977.121867337] [follower.gz_ros2_control]: 	Command:
+[python3-1] [INFO] [1796218977.121870519] [follower.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218977.121896077] [follower.gz_ros2_control]: Loading joint: front_right_joint
+[python3-1] [INFO] [1796218977.121901246] [follower.gz_ros2_control]: 	State:
+[python3-1] [INFO] [1796218977.121904182] [follower.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218977.121907062] [follower.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218977.121912765] [follower.gz_ros2_control]: 	Command:
+[python3-1] [INFO] [1796218977.121922386] [follower.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218977.121941678] [follower.gz_ros2_control]: Loading joint: back_left_joint
+[python3-1] [INFO] [1796218977.121945430] [follower.gz_ros2_control]: 	State:
+[python3-1] [INFO] [1796218977.121948307] [follower.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218977.121951463] [follower.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218977.121955154] [follower.gz_ros2_control]: 	Command:
+[python3-1] [INFO] [1796218977.121959418] [follower.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218977.121973589] [follower.gz_ros2_control]: Loading joint: back_right_joint
+[python3-1] [INFO] [1796218977.121977789] [follower.gz_ros2_control]: 	State:
+[python3-1] [INFO] [1796218977.121980608] [follower.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218977.121983463] [follower.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218977.121986357] [follower.gz_ros2_control]: 	Command:
+[python3-1] [INFO] [1796218977.121990248] [follower.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218977.122006661] [follower.gz_ros2_control]: Loading sensor: wrist_ft_sensor
+[python3-1] [INFO] [1796218977.122013233] [follower.gz_ros2_control]: Topic name: /leader/ft_sensor
+[python3-1] [INFO] [1796218977.122016323] [follower.gz_ros2_control]: 	State:
+[python3-1] [WARN] [1796218977.122020335] [follower.gz_ros2_control]: ForceTorque sensor 'wrist_ft_sensor' not found in hardware_info, skipping.
+[python3-1] [INFO] [1796218977.122024743] [follower.gz_ros2_control]: Loading sensor: finger_right_force_sensor
+[python3-1] [INFO] [1796218977.122029662] [follower.gz_ros2_control]: Topic name: /leader/finger_right_wrench
+[python3-1] [INFO] [1796218977.122032554] [follower.gz_ros2_control]: 	State:
+[python3-1] [WARN] [1796218977.122035885] [follower.gz_ros2_control]: ForceTorque sensor 'finger_right_force_sensor' not found in hardware_info, skipping.
+[python3-1] [INFO] [1796218977.122040292] [follower.gz_ros2_control]: Loading sensor: finger_left_force_sensor
+[python3-1] [INFO] [1796218977.122044928] [follower.gz_ros2_control]: Topic name: /leader/finger_left_wrench
+[python3-1] [INFO] [1796218977.122048176] [follower.gz_ros2_control]: 	State:
+[python3-1] [WARN] [1796218977.122051295] [follower.gz_ros2_control]: ForceTorque sensor 'finger_left_force_sensor' not found in hardware_info, skipping.
+[python3-1] [INFO] [1796218977.122054663] [follower.gz_ros2_control]: Loading sensor: wrist_ft_sensor
+[python3-1] [INFO] [1796218977.122057800] [follower.gz_ros2_control]: 	State:
+[python3-1] [WARN] [1796218977.122081897] [follower.gz_ros2_control]: ForceTorque sensor 'wrist_ft_sensor' not found in hardware_info, skipping.
+[python3-1] [INFO] [1796218977.122087045] [follower.gz_ros2_control]: Loading sensor: finger_right_force_sensor
+[python3-1] [INFO] [1796218977.122090706] [follower.gz_ros2_control]: 	State:
+[python3-1] [WARN] [1796218977.122093835] [follower.gz_ros2_control]: ForceTorque sensor 'finger_right_force_sensor' not found in hardware_info, skipping.
+[python3-1] [INFO] [1796218977.122097184] [follower.gz_ros2_control]: Loading sensor: finger_left_force_sensor
+[python3-1] [INFO] [1796218977.122099949] [follower.gz_ros2_control]: 	State:
+[python3-1] [WARN] [1796218977.122103799] [follower.gz_ros2_control]: ForceTorque sensor 'finger_left_force_sensor' not found in hardware_info, skipping.
+[python3-1] [INFO] [1796218977.122109662] [resource_manager]: Initialize hardware 'MecanumSystem' 
+[python3-1] [INFO] [1796218977.122125966] [resource_manager]: Successful initialization of hardware 'MecanumSystem'
+[python3-1] [INFO] [1796218977.122139777] [resource_manager]: 'configure' hardware 'MecanumSystem' 
+[python3-1] [INFO] [1796218977.122142222] [follower.gz_ros2_control]: System Successfully configured!
+[python3-1] [INFO] [1796218977.122148020] [resource_manager]: Successful 'configure' of hardware 'MecanumSystem'
+[python3-1] [INFO] [1796218977.122151901] [resource_manager]: 'activate' hardware 'MecanumSystem' 
+[python3-1] [INFO] [1796218977.122155089] [resource_manager]: Successful 'activate' of hardware 'MecanumSystem'
+[python3-1] [INFO] [1796218977.122199633] [follower.gz_ros2_control]: The position_proportional_gain has been set to: 0.1
+[python3-1] [INFO] [1796218977.122215516] [follower.gz_ros2_control]: Loading joint: Joint_1
+[python3-1] [INFO] [1796218977.122219913] [follower.gz_ros2_control]: 	State:
+[python3-1] [INFO] [1796218977.122223891] [follower.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218977.122228812] [follower.gz_ros2_control]: 			 found initial value: 0.000000
+[python3-1] [INFO] [1796218977.122236883] [follower.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218977.122242170] [follower.gz_ros2_control]: 	Command:
+[python3-1] [INFO] [1796218977.122247250] [follower.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218977.122265361] [follower.gz_ros2_control]: Loading joint: Joint_2
+[python3-1] [INFO] [1796218977.122271076] [follower.gz_ros2_control]: 	State:
+[python3-1] [INFO] [1796218977.122275919] [follower.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218977.122281779] [follower.gz_ros2_control]: 			 found initial value: 1.400000
+[python3-1] [INFO] [1796218977.122288449] [follower.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218977.122293782] [follower.gz_ros2_control]: 	Command:
+[python3-1] [INFO] [1796218977.122298880] [follower.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218977.122320341] [follower.gz_ros2_control]: Loading joint: Joint_3
+[python3-1] [INFO] [1796218977.122325995] [follower.gz_ros2_control]: 	State:
+[python3-1] [INFO] [1796218977.122330931] [follower.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218977.122336185] [follower.gz_ros2_control]: 			 found initial value: -1.600000
+[python3-1] [INFO] [1796218977.122342112] [follower.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218977.122347054] [follower.gz_ros2_control]: 	Command:
+[python3-1] [INFO] [1796218977.122351801] [follower.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218977.122372766] [follower.gz_ros2_control]: Loading joint: Joint_4
+[python3-1] [INFO] [1796218977.122377859] [follower.gz_ros2_control]: 	State:
+[python3-1] [INFO] [1796218977.122382884] [follower.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218977.122391961] [follower.gz_ros2_control]: 			 found initial value: 0.200000
+[python3-1] [INFO] [1796218977.122398199] [follower.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218977.122403032] [follower.gz_ros2_control]: 	Command:
+[python3-1] [INFO] [1796218977.122407961] [follower.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218977.122425659] [follower.gz_ros2_control]: Loading joint: Joint_5
+[python3-1] [INFO] [1796218977.122431092] [follower.gz_ros2_control]: 	State:
+[python3-1] [INFO] [1796218977.122436219] [follower.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218977.122444211] [follower.gz_ros2_control]: 			 found initial value: 1.570796
+[python3-1] [INFO] [1796218977.122450405] [follower.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218977.122455712] [follower.gz_ros2_control]: 	Command:
+[python3-1] [INFO] [1796218977.122460710] [follower.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218977.122494451] [follower.gz_ros2_control]: Loading joint: Gripper
+[python3-1] [INFO] [1796218977.122500397] [follower.gz_ros2_control]: 	State:
+[python3-1] [INFO] [1796218977.122505411] [follower.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218977.122510436] [follower.gz_ros2_control]: 			 found initial value: -1.000000
+[python3-1] [INFO] [1796218977.122515713] [follower.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218977.122520389] [follower.gz_ros2_control]: 	Command:
+[python3-1] [INFO] [1796218977.122525173] [follower.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218977.122543734] [follower.gz_ros2_control]: Loading joint: left_inner_back_joint
+[python3-1] [INFO] [1796218977.122552971] [follower.gz_ros2_control]: Joint 'left_inner_back_joint'is mimicking joint 'Gripper' with multiplier: 1
+[python3-1] [INFO] [1796218977.122559197] [follower.gz_ros2_control]: 	State:
+[python3-1] [INFO] [1796218977.122564077] [follower.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218977.122569022] [follower.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218977.122574043] [follower.gz_ros2_control]: 	Command:
+[python3-1] [INFO] [1796218977.122578540] [follower.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218977.122598438] [follower.gz_ros2_control]: Loading joint: right_outer_back_joint
+[python3-1] [INFO] [1796218977.122605901] [follower.gz_ros2_control]: Joint 'right_outer_back_joint'is mimicking joint 'Gripper' with multiplier: 1
+[python3-1] [INFO] [1796218977.122612147] [follower.gz_ros2_control]: 	State:
+[python3-1] [INFO] [1796218977.122620176] [follower.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218977.122625174] [follower.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218977.122630199] [follower.gz_ros2_control]: 	Command:
+[python3-1] [INFO] [1796218977.122635150] [follower.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218977.122653252] [follower.gz_ros2_control]: Loading joint: left_outer_back_joint
+[python3-1] [INFO] [1796218977.122660220] [follower.gz_ros2_control]: Joint 'left_outer_back_joint'is mimicking joint 'Gripper' with multiplier: 1
+[python3-1] [INFO] [1796218977.122665203] [follower.gz_ros2_control]: 	State:
+[python3-1] [INFO] [1796218977.122669640] [follower.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218977.122675047] [follower.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218977.122679919] [follower.gz_ros2_control]: 	Command:
+[python3-1] [INFO] [1796218977.122684437] [follower.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218977.122708071] [follower.gz_ros2_control]: Loading joint: right_inner_front_joint
+[python3-1] [INFO] [1796218977.122715093] [follower.gz_ros2_control]: Joint 'right_inner_front_joint'is mimicking joint 'Gripper' with multiplier: 1
+[python3-1] [INFO] [1796218977.122720310] [follower.gz_ros2_control]: 	State:
+[python3-1] [INFO] [1796218977.122724587] [follower.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218977.122729097] [follower.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218977.122733921] [follower.gz_ros2_control]: 	Command:
+[python3-1] [INFO] [1796218977.122739808] [follower.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218977.122772049] [follower.gz_ros2_control]: Loading joint: left_inner_front_joint
+[python3-1] [INFO] [1796218977.122778962] [follower.gz_ros2_control]: Joint 'left_inner_front_joint'is mimicking joint 'Gripper' with multiplier: 1
+[python3-1] [INFO] [1796218977.122784441] [follower.gz_ros2_control]: 	State:
+[python3-1] [INFO] [1796218977.122795177] [follower.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218977.122799251] [follower.gz_ros2_control]: 		 velocity
+[python3-1] [INFO] [1796218977.122803324] [follower.gz_ros2_control]: 	Command:
+[python3-1] [INFO] [1796218977.122807659] [follower.gz_ros2_control]: 		 position
+[python3-1] [INFO] [1796218977.122822831] [follower.gz_ros2_control]: Loading sensor: wrist_ft_sensor
+[python3-1] [INFO] [1796218977.122829125] [follower.gz_ros2_control]: Topic name: /leader/ft_sensor
+[python3-1] [INFO] [1796218977.122834099] [follower.gz_ros2_control]: 	State:
+[python3-1] [WARN] [1796218977.122839668] [follower.gz_ros2_control]: ForceTorque sensor 'wrist_ft_sensor' not found in hardware_info, skipping.
+[python3-1] [INFO] [1796218977.122845702] [follower.gz_ros2_control]: Loading sensor: finger_right_force_sensor
+[python3-1] [INFO] [1796218977.122851566] [follower.gz_ros2_control]: Topic name: /leader/finger_right_wrench
+[python3-1] [INFO] [1796218977.122856741] [follower.gz_ros2_control]: 	State:
+[python3-1] [WARN] [1796218977.122867149] [follower.gz_ros2_control]: ForceTorque sensor 'finger_right_force_sensor' not found in hardware_info, skipping.
+[python3-1] [INFO] [1796218977.122872974] [follower.gz_ros2_control]: Loading sensor: finger_left_force_sensor
+[python3-1] [INFO] [1796218977.122878663] [follower.gz_ros2_control]: Topic name: /leader/finger_left_wrench
+[python3-1] [INFO] [1796218977.122883796] [follower.gz_ros2_control]: 	State:
+[python3-1] [WARN] [1796218977.122888933] [follower.gz_ros2_control]: ForceTorque sensor 'finger_left_force_sensor' not found in hardware_info, skipping.
+[python3-1] [INFO] [1796218977.122894289] [follower.gz_ros2_control]: Loading sensor: wrist_ft_sensor
+[python3-1] [INFO] [1796218977.122899424] [follower.gz_ros2_control]: 	State:
+[python3-1] [WARN] [1796218977.122904573] [follower.gz_ros2_control]: ForceTorque sensor 'wrist_ft_sensor' not found in hardware_info, skipping.
+[python3-1] [INFO] [1796218977.122909806] [follower.gz_ros2_control]: Loading sensor: finger_right_force_sensor
+[python3-1] [INFO] [1796218977.122914690] [follower.gz_ros2_control]: 	State:
+[python3-1] [WARN] [1796218977.122919807] [follower.gz_ros2_control]: ForceTorque sensor 'finger_right_force_sensor' not found in hardware_info, skipping.
+[python3-1] [INFO] [1796218977.122925234] [follower.gz_ros2_control]: Loading sensor: finger_left_force_sensor
+[python3-1] [INFO] [1796218977.122943019] [follower.gz_ros2_control]: 	State:
+[python3-1] [WARN] [1796218977.122949989] [follower.gz_ros2_control]: ForceTorque sensor 'finger_left_force_sensor' not found in hardware_info, skipping.
+[python3-1] [INFO] [1796218977.122955747] [resource_manager]: Initialize hardware 'AmirGazeboSystem' 
+[python3-1] [INFO] [1796218977.122971992] [resource_manager]: Successful initialization of hardware 'AmirGazeboSystem'
+[python3-1] [INFO] [1796218977.122999168] [resource_manager]: 'configure' hardware 'AmirGazeboSystem' 
+[python3-1] [INFO] [1796218977.123003280] [follower.gz_ros2_control]: System Successfully configured!
+[python3-1] [INFO] [1796218977.123011258] [resource_manager]: Successful 'configure' of hardware 'AmirGazeboSystem'
+[python3-1] [INFO] [1796218977.123022187] [resource_manager]: 'activate' hardware 'AmirGazeboSystem' 
+[python3-1] [INFO] [1796218977.123027335] [resource_manager]: Successful 'activate' of hardware 'AmirGazeboSystem'
+[python3-1] [INFO] [1796218977.123031317] [follower.gz_ros2_control]: Loading controller_manager
+[INFO] [create-20]: process has finished cleanly [pid 911205]
+[INFO] [simulation_startup_gate-22]: process started with pid [911266]
+[python3-1] [WARN] [1796218977.167418984] [follower.gz_ros2_control]:  Desired controller update period (0.004 s) is slower than the gazebo simulation period (0.001 s).
+[spawner-21] [INFO] [1796218977.169506840] [leader.spawner_mecanum_drive_controller]: [94mLoaded [1mmecanum_drive_controller[0m
+[python3-1] [INFO] [1796218977.170629957] [leader.controller_manager]: Configuring controller 'mecanum_drive_controller'
+[python3-1] [INFO] [1796218977.174640457] [leader.mecanum_drive_controller]: MecanumDriveController configured successfully
+[spawner-21] [INFO] [1796218977.187661771] [leader.spawner_mecanum_drive_controller]: [92mConfigured and activated [1mmecanum_drive_controller[0m
+[INFO] [spawner-21]: process has finished cleanly [pid 911217]
+[INFO] [spawner-23]: process started with pid [911289]
+[simulation_startup_gate-22] [INFO] [1796218977.762804850] [follower.manager_ready]: Waiting for manager: ['follower']
+[spawner-23] [INFO] [1796218978.800988904] [leader.spawner_gripper_controller]: [96mSetting controller param "type" to "position_controllers/GripperActionController" for [1mgripper_controller[0m
+[spawner-23] [INFO] [1796218978.806434271] [leader.spawner_gripper_controller]: [96mSetting controller param "params_file" to "['/home/dars5070/ros2_humble_ws/install/amir_gazebo/share/amir_gazebo/config/arm_controllers.yaml']" for [1mgripper_controller[0m
+[python3-1] [INFO] [1796218978.811448596] [leader.controller_manager]: Loading controller 'gripper_controller'
+[spawner-23] [INFO] [1796218978.822393001] [leader.spawner_gripper_controller]: [94mLoaded [1mgripper_controller[0m
+[python3-1] [INFO] [1796218978.823216464] [leader.controller_manager]: Configuring controller 'gripper_controller'
+[python3-1] [INFO] [1796218978.823286841] [leader.gripper_controller]: Action status changes will be monitored at 20.000000 Hz.
+[spawner-23] [INFO] [1796218978.841338394] [leader.spawner_gripper_controller]: [92mConfigured and activated [1mgripper_controller[0m
+[INFO] [spawner-23]: process has finished cleanly [pid 911289]
+[simulation_startup_gate-22] [INFO] [1796218979.148735454] [follower.manager_ready]: Ready: follower_manager_ready
+[INFO] [simulation_startup_gate-22]: process has finished cleanly [pid 911266]
+[INFO] [spawner-24]: process started with pid [911328]
+[spawner-24] [INFO] [1796218979.847871594] [follower.spawner_joint_state_broadcaster]: waiting for service /follower/controller_manager/list_controllers to become available...
+[python3-1] [INFO] [1796218980.893898291] [follower.controller_manager]: Loading controller 'joint_state_broadcaster'
+[spawner-24] [INFO] [1796218980.905746522] [follower.spawner_joint_state_broadcaster]: [94mLoaded [1mjoint_state_broadcaster[0m
+[python3-1] [INFO] [1796218980.906561030] [follower.controller_manager]: Configuring controller 'joint_state_broadcaster'
+[python3-1] [INFO] [1796218980.906619781] [follower.joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[spawner-24] [INFO] [1796218980.921767196] [follower.spawner_joint_state_broadcaster]: [92mConfigured and activated [1mjoint_state_broadcaster[0m
+[INFO] [spawner-24]: process has finished cleanly [pid 911328]
+[INFO] [spawner-25]: process started with pid [911347]
+[spawner-25] [INFO] [1796218981.303329950] [follower.spawner_arm_controller]: [96mSetting controller param "type" to "joint_trajectory_controller/JointTrajectoryController" for [1marm_controller[0m
+[spawner-25] [INFO] [1796218981.308586343] [follower.spawner_arm_controller]: [96mSetting controller param "params_file" to "['/home/dars5070/ros2_humble_ws/install/amir_gazebo/share/amir_gazebo/config/arm_controllers.yaml']" for [1marm_controller[0m
+[python3-1] [INFO] [1796218981.313003674] [follower.controller_manager]: Loading controller 'arm_controller'
+[python3-1] [WARN] [1796218981.324585804] [follower.arm_controller]: [Deprecated]: "allow_nonzero_velocity_at_trajectory_end" is set to true. The default behavior will change to false.
+[spawner-25] [INFO] [1796218981.327406107] [follower.spawner_arm_controller]: [94mLoaded [1marm_controller[0m
+[python3-1] [INFO] [1796218981.328451834] [follower.controller_manager]: Configuring controller 'arm_controller'
+[python3-1] [INFO] [1796218981.328643224] [follower.arm_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[python3-1] [INFO] [1796218981.328671070] [follower.arm_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[python3-1] [INFO] [1796218981.328689696] [follower.arm_controller]: Using 'splines' interpolation method.
+[python3-1] [INFO] [1796218981.329151590] [follower.arm_controller]: Controller state will be published at 100.00 Hz.
+[python3-1] [INFO] [1796218981.330365795] [follower.arm_controller]: Goals with partial set of joints are allowed
+[python3-1] [INFO] [1796218981.330390966] [follower.arm_controller]: Action status changes will be monitored at 20.00 Hz.
+[spawner-25] [INFO] [1796218981.342947259] [follower.spawner_arm_controller]: [92mConfigured and activated [1marm_controller[0m
+[INFO] [spawner-25]: process has finished cleanly [pid 911347]
+[INFO] [spawner-26]: process started with pid [911377]
+[spawner-26] [INFO] [1796218981.707787138] [follower.spawner_mecanum_drive_controller]: waiting for service /follower/controller_manager/list_controllers to become available...
+[spawner-26] [INFO] [1796218981.962896925] [follower.spawner_mecanum_drive_controller]: [96mSetting controller param "params_file" to "['/home/dars5070/ros2_humble_ws/audits/gazebosim_commands_20261202/world_avoid/case/follower_base_controllers.yaml']" for [1mmecanum_drive_controller[0m
+[python3-1] [INFO] [1796218981.965600936] [follower.controller_manager]: Loading controller 'mecanum_drive_controller'
+[spawner-26] [INFO] [1796218981.977360920] [follower.spawner_mecanum_drive_controller]: [94mLoaded [1mmecanum_drive_controller[0m
+[python3-1] [INFO] [1796218981.978376043] [follower.controller_manager]: Configuring controller 'mecanum_drive_controller'
+[python3-1] [INFO] [1796218981.980225703] [follower.mecanum_drive_controller]: MecanumDriveController configured successfully
+[spawner-26] [INFO] [1796218981.989769932] [follower.spawner_mecanum_drive_controller]: [92mConfigured and activated [1mmecanum_drive_controller[0m
+[INFO] [spawner-26]: process has finished cleanly [pid 911377]
+[INFO] [spawner-27]: process started with pid [911394]
+[spawner-27] [INFO] [1796218982.349691361] [follower.spawner_gripper_controller]: waiting for service /follower/controller_manager/list_controllers to become available...
+[spawner-27] [INFO] [1796218983.389914169] [follower.spawner_gripper_controller]: [96mSetting controller param "type" to "position_controllers/GripperActionController" for [1mgripper_controller[0m
+[spawner-27] [INFO] [1796218983.395372141] [follower.spawner_gripper_controller]: [96mSetting controller param "params_file" to "['/home/dars5070/ros2_humble_ws/install/amir_gazebo/share/amir_gazebo/config/arm_controllers.yaml']" for [1mgripper_controller[0m
+[python3-1] [INFO] [1796218983.399656545] [follower.controller_manager]: Loading controller 'gripper_controller'
+[spawner-27] [INFO] [1796218983.409653788] [follower.spawner_gripper_controller]: [94mLoaded [1mgripper_controller[0m
+[python3-1] [INFO] [1796218983.410688660] [follower.controller_manager]: Configuring controller 'gripper_controller'
+[python3-1] [INFO] [1796218983.410761131] [follower.gripper_controller]: Action status changes will be monitored at 20.000000 Hz.
+[spawner-27] [INFO] [1796218983.425948577] [follower.spawner_gripper_controller]: [92mConfigured and activated [1mgripper_controller[0m
+[INFO] [spawner-27]: process has finished cleanly [pid 911394]
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [rover_twist_relay_ign.py-17]: sending signal 'SIGINT' to process[rover_twist_relay_ign.py-17]
+[INFO] [parameter_bridge-16]: sending signal 'SIGINT' to process[parameter_bridge-16]
+[INFO] [parameter_bridge-15]: sending signal 'SIGINT' to process[parameter_bridge-15]
+[INFO] [robot_state_publisher-13]: sending signal 'SIGINT' to process[robot_state_publisher-13]
+[INFO] [rover_twist_relay_ign.py-10]: sending signal 'SIGINT' to process[rover_twist_relay_ign.py-10]
+[INFO] [parameter_bridge-9]: sending signal 'SIGINT' to process[parameter_bridge-9]
+[INFO] [parameter_bridge-8]: sending signal 'SIGINT' to process[parameter_bridge-8]
+[INFO] [robot_state_publisher-6]: sending signal 'SIGINT' to process[robot_state_publisher-6]
+[INFO] [observe_world.py-5]: sending signal 'SIGINT' to process[observe_world.py-5]
+[INFO] [finger_contact_aggregator-4]: sending signal 'SIGINT' to process[finger_contact_aggregator-4]
+[INFO] [parameter_bridge-3]: sending signal 'SIGINT' to process[parameter_bridge-3]
+[INFO] [parameter_bridge-2]: sending signal 'SIGINT' to process[parameter_bridge-2]
+[ERROR] [rover_twist_relay_ign.py-17]: process has died [pid 911098, exit code -2, cmd '/home/dars5070/ros2_humble_ws/install/mecanumrover_description/lib/mecanumrover_description/rover_twist_relay_ign.py --ros-args -r __node:=rover_twist_relay_ign -r __ns:=/follower -p use_sim_time:=True -p use_sim_time:=True --params-file /tmp/launch_params_795pufrb'].
+[INFO] [python3-1]: sending signal 'SIGINT' to process[python3-1]
+[rover_twist_relay_ign.py-17] Traceback (most recent call last):
+[rover_twist_relay_ign.py-17]   File "/home/dars5070/ros2_humble_ws/install/mecanumrover_description/lib/mecanumrover_description/rover_twist_relay_ign.py", line 36, in <module>
+[rover_twist_relay_ign.py-17]     main()
+[rover_twist_relay_ign.py-17]   File "/home/dars5070/ros2_humble_ws/install/mecanumrover_description/lib/mecanumrover_description/rover_twist_relay_ign.py", line 31, in main
+[rover_twist_relay_ign.py-17]     rclpy.spin(RoverTwistRelayIgn())
+[rover_twist_relay_ign.py-17]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[rover_twist_relay_ign.py-17]     executor.spin_once()
+[rover_twist_relay_ign.py-17]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 776, in spin_once
+[rover_twist_relay_ign.py-17]     self._spin_once_impl(timeout_sec)
+[rover_twist_relay_ign.py-17]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 765, in _spin_once_impl
+[rover_twist_relay_ign.py-17]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[rover_twist_relay_ign.py-17]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 748, in wait_for_ready_callbacks
+[rover_twist_relay_ign.py-17]     return next(self._cb_iter)
+[rover_twist_relay_ign.py-17]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 645, in _wait_for_ready_callbacks
+[rover_twist_relay_ign.py-17]     wait_set.wait(timeout_nsec)
+[rover_twist_relay_ign.py-17] KeyboardInterrupt
+[ERROR] [rover_twist_relay_ign.py-10]: process has died [pid 910771, exit code -2, cmd '/home/dars5070/ros2_humble_ws/install/mecanumrover_description/lib/mecanumrover_description/rover_twist_relay_ign.py --ros-args -r __node:=rover_twist_relay_ign -r __ns:=/leader -p use_sim_time:=True --params-file /tmp/launch_params_1g5zrnj1'].
+[parameter_bridge-16] [INFO] [1796218996.004491386] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-15] [INFO] [1796218996.006843039] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-13] [INFO] [1796218996.009323347] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[rover_twist_relay_ign.py-10] Traceback (most recent call last):
+[rover_twist_relay_ign.py-10]   File "/home/dars5070/ros2_humble_ws/install/mecanumrover_description/lib/mecanumrover_description/rover_twist_relay_ign.py", line 36, in <module>
+[rover_twist_relay_ign.py-10]     main()
+[rover_twist_relay_ign.py-10]   File "/home/dars5070/ros2_humble_ws/install/mecanumrover_description/lib/mecanumrover_description/rover_twist_relay_ign.py", line 31, in main
+[rover_twist_relay_ign.py-10]     rclpy.spin(RoverTwistRelayIgn())
+[rover_twist_relay_ign.py-10]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[rover_twist_relay_ign.py-10]     executor.spin_once()
+[rover_twist_relay_ign.py-10]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 776, in spin_once
+[rover_twist_relay_ign.py-10]     self._spin_once_impl(timeout_sec)
+[rover_twist_relay_ign.py-10]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 765, in _spin_once_impl
+[rover_twist_relay_ign.py-10]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[rover_twist_relay_ign.py-10]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 748, in wait_for_ready_callbacks
+[rover_twist_relay_ign.py-10]     return next(self._cb_iter)
+[rover_twist_relay_ign.py-10]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 645, in _wait_for_ready_callbacks
+[rover_twist_relay_ign.py-10]     wait_set.wait(timeout_nsec)
+[rover_twist_relay_ign.py-10] KeyboardInterrupt
+[parameter_bridge-9] [INFO] [1796218996.015971790] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-8] [INFO] [1796218996.019812352] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-6] [INFO] [1796218996.023745999] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[finger_contact_aggregator-4] [INFO] [1796218996.029505142] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-3] [INFO] [1796218996.034096668] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-2] [INFO] [1796218996.036973587] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] qrc:qml/Main.qml:52: TypeError: Cannot read property 'dialogOnExitText' of null[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] qrc:qml/Main.qml:54: TypeError: Cannot read property 'exitDialogShowCloseGui' of null[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] qrc:qml/Main.qml:53: TypeError: Cannot read property 'exitDialogShowShutdown' of null[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] qrc:qml/Main.qml:251: TypeError: Cannot read property 'showDrawer' of null[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] qrc:/qml/SideDrawer.qml:93: TypeError: Cannot read property 'showDefaultDrawerOpts' of null[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] qrc:/qml/IgnSplit.qml:56: TypeError: Cannot read property 'pluginCount' of null[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] qrc:qml/Main.qml:41: TypeError: Cannot read property 'toolBarColorLight' of null[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] qrc:qml/Main.qml:42: TypeError: Cannot read property 'toolBarTextColorLight' of null[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] qrc:qml/Main.qml:43: TypeError: Cannot read property 'toolBarColorDark' of null[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] qrc:qml/Main.qml:44: TypeError: Cannot read property 'toolBarTextColorDark' of null[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] qrc:qml/Main.qml:45: TypeError: Cannot read property 'pluginToolBarColorLight' of null[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] qrc:qml/Main.qml:46: TypeError: Cannot read property 'pluginToolBarTextColorLight' of null[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] qrc:qml/Main.qml:47: TypeError: Cannot read property 'pluginToolBarColorDark' of null[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] qrc:qml/Main.qml:48: TypeError: Cannot read property 'pluginToolBarTextColorDark' of null[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] qrc:qml/Main.qml:50: TypeError: Cannot read property 'defaultExitAction' of null[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] qrc:qml/Main.qml:51: TypeError: Cannot read property 'showDialogOnExit' of null[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] qrc:qml/Main.qml:55: TypeError: Cannot read property 'exitDialogShutdownText' of null[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] qrc:qml/Main.qml:56: TypeError: Cannot read property 'exitDialogCloseGuiText' of null[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] qrc:qml/Main.qml:66: TypeError: Cannot read property 'toolBarColorLight' of null[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] qrc:qml/Main.qml:76: TypeError: Cannot read property 'toolBarTextColorLight' of null[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] qrc:qml/Main.qml:219: TypeError: Cannot read property 'showPluginMenu' of null[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] qrc:qml/Main.qml:202: TypeError: Cannot read property 'showDrawer' of null[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] qrc:qml/Main.qml:188: TypeError: Cannot read property 'showDrawer' of null[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] file::qml/IgnCard.qml:128: TypeError: Cannot read property 'pluginToolBarColorLight' of null[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] file::qml/IgnCard.qml:139: TypeError: Cannot read property 'pluginToolBarTextColorLight' of null[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] file::qml/IgnCard.qml:128: TypeError: Cannot read property 'pluginToolBarColorLight' of null[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] file::qml/IgnCard.qml:139: TypeError: Cannot read property 'pluginToolBarTextColorLight' of null[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] file::qml/IgnCard.qml:128: TypeError: Cannot read property 'pluginToolBarColorLight' of null[0m[1;33m[0m
+[python3-1] [1;33m[GUI] [Wrn] [Application.cc:797] [0m[1;33m[QT] file::qml/IgnCard.qml:139: TypeError: Cannot read property 'pluginToolBarTextColorLight' of null[0m[1;33m[0m
+[INFO] [parameter_bridge-16]: process has finished cleanly [pid 911096]
+[INFO] [parameter_bridge-15]: process has finished cleanly [pid 911094]
+[INFO] [robot_state_publisher-13]: process has finished cleanly [pid 911090]
+[INFO] [parameter_bridge-9]: process has finished cleanly [pid 910769]
+[INFO] [parameter_bridge-8]: process has finished cleanly [pid 910767]
+[INFO] [robot_state_publisher-6]: process has finished cleanly [pid 910763]
+[INFO] [finger_contact_aggregator-4]: process has finished cleanly [pid 910601]
+[INFO] [parameter_bridge-3]: process has finished cleanly [pid 910599]
+[INFO] [parameter_bridge-2]: process has finished cleanly [pid 910597]
+[INFO] [observe_world.py-5]: process has finished cleanly [pid 910603]
+[python3-1] [INFO] [1796218996.239285803] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[python3-1] [INFO] [1796218996.239371175] [follower.controller_manager]: Shutdown request received....
+[python3-1] [INFO] [1796218996.239431933] [follower.controller_manager]: Shutting down all controllers in the controller manager.
+[python3-1] [INFO] [1796218996.239455102] [follower.controller_manager]: Deactivating controller 'joint_state_broadcaster'
+[python3-1] [INFO] [1796218996.239508835] [follower.controller_manager]: Shutting down controller 'joint_state_broadcaster'
+[python3-1] [INFO] [1796218996.239544443] [follower.controller_manager]: Deactivating controller 'arm_controller'
+[python3-1] [INFO] [1796218996.239730693] [follower.controller_manager]: Shutting down controller 'arm_controller'
+[python3-1] [INFO] [1796218996.239752847] [follower.controller_manager]: Deactivating controller 'gripper_controller'
+[python3-1] [INFO] [1796218996.239790006] [follower.controller_manager]: Shutting down controller 'gripper_controller'
+[python3-1] [INFO] [1796218996.239809589] [follower.controller_manager]: Deactivating controller 'mecanum_drive_controller'
+[python3-1] [INFO] [1796218996.239844240] [follower.controller_manager]: Shutting down controller 'mecanum_drive_controller'
+[python3-1] [INFO] [1796218996.239911617] [resource_manager]: 'deactivate' hardware 'AmirGazeboSystem' 
+[python3-1] [INFO] [1796218996.239937153] [resource_manager]: Successful 'deactivate' of hardware 'AmirGazeboSystem'
+[python3-1] [INFO] [1796218996.239945064] [resource_manager]: 'shutdown' hardware 'AmirGazeboSystem' 
+[python3-1] [INFO] [1796218996.239954380] [resource_manager]: Successful 'shutdown' of hardware 'AmirGazeboSystem'
+[python3-1] [INFO] [1796218996.239962387] [resource_manager]: 'deactivate' hardware 'MecanumSystem' 
+[python3-1] [INFO] [1796218996.239971367] [resource_manager]: Successful 'deactivate' of hardware 'MecanumSystem'
+[python3-1] [INFO] [1796218996.239976609] [resource_manager]: 'shutdown' hardware 'MecanumSystem' 
+[python3-1] [INFO] [1796218996.239985092] [resource_manager]: Successful 'shutdown' of hardware 'MecanumSystem'
+[python3-1] [INFO] [1796218996.239991915] [follower.controller_manager]: Shutting down the controller manager.
+[python3-1] [INFO] [1796218996.240003737] [leader.controller_manager]: Shutdown request received....
+[python3-1] [INFO] [1796218996.240024007] [leader.controller_manager]: Shutting down all controllers in the controller manager.
+[python3-1] [INFO] [1796218996.240041904] [leader.controller_manager]: Deactivating controller 'joint_state_broadcaster'
+[python3-1] [INFO] [1796218996.240067819] [leader.controller_manager]: Shutting down controller 'joint_state_broadcaster'
+[python3-1] [INFO] [1796218996.240086847] [leader.controller_manager]: Deactivating controller 'arm_controller'
+[python3-1] [INFO] [1796218996.240115081] [leader.controller_manager]: Shutting down controller 'arm_controller'
+[python3-1] [INFO] [1796218996.240134157] [leader.controller_manager]: Deactivating controller 'gripper_controller'
+[python3-1] [INFO] [1796218996.240186734] [leader.controller_manager]: Shutting down controller 'gripper_controller'
+[python3-1] [INFO] [1796218996.240205061] [leader.controller_manager]: Deactivating controller 'mecanum_drive_controller'
+[python3-1] [INFO] [1796218996.240225848] [leader.controller_manager]: Shutting down controller 'mecanum_drive_controller'
+[python3-1] [INFO] [1796218996.240245976] [resource_manager]: 'deactivate' hardware 'AmirGazeboSystem' 
+[python3-1] [INFO] [1796218996.240252210] [resource_manager]: Successful 'deactivate' of hardware 'AmirGazeboSystem'
+[python3-1] [INFO] [1796218996.240256237] [resource_manager]: 'shutdown' hardware 'AmirGazeboSystem' 
+[python3-1] [INFO] [1796218996.240260672] [resource_manager]: Successful 'shutdown' of hardware 'AmirGazeboSystem'
+[python3-1] [INFO] [1796218996.240265292] [resource_manager]: 'deactivate' hardware 'MecanumSystem' 
+[python3-1] [INFO] [1796218996.240269705] [resource_manager]: Successful 'deactivate' of hardware 'MecanumSystem'
+[python3-1] [INFO] [1796218996.240273158] [resource_manager]: 'shutdown' hardware 'MecanumSystem' 
+[python3-1] [INFO] [1796218996.240277232] [resource_manager]: Successful 'shutdown' of hardware 'MecanumSystem'
+[python3-1] [INFO] [1796218996.240281027] [leader.controller_manager]: Shutting down the controller manager.
+[INFO] [python3-1]: process has finished cleanly [pid 910595]

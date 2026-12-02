@@ -1,0 +1,230 @@
+{
+  "passed": false,
+  "stage": "AF-2",
+  "fault": "none",
+  "native_arm_stroke": true,
+  "follower_control_rate_hz": 50.0,
+  "kinematics_cache_enabled": true,
+  "observer_history_format": "shared_schema_values_v1",
+  "dual_arm_only": true,
+  "phase3_extended_travel": false,
+  "xy_phase2": false,
+  "xy_phase3": false,
+  "phase": 1,
+  "leader_base_world_xy_m": [
+    0.0,
+    0.0
+  ],
+  "dual_arm_return": false,
+  "dual_arm_xy": false,
+  "requested_world_xy_m": null,
+  "follower_tracking_tolerance_m": 0.01,
+  "dual_arm_stiffness_n_m": 0.0,
+  "native_contact_cfm": null,
+  "simulation_profile": "lightweight",
+  "leader_push_speed_m_s": 0.0012,
+  "leader_push_distance_m": 0.005,
+  "leader_arm_signed_strokes_m": [
+    0.005
+  ],
+  "grasp_fixture": "native friction contact",
+  "follower_base_fixture": false,
+  "z_experiment": {
+    "phase": "2C",
+    "simulation_profile": "lightweight",
+    "displacement_xyz_m": [
+      0.0,
+      0.0,
+      -0.005
+    ],
+    "speed_m_s": 0.0012,
+    "base_assist": true,
+    "reach_dry_run": true,
+    "reach_limited_upward_reference": false,
+    "early_assist_validation": false,
+    "return_to_start": true,
+    "top_hold_s": 2.0,
+    "return_speed_m_s": 0.0012,
+    "return_step_m": 0.005,
+    "return_continuous": true,
+    "ascent_step_m": 0.0,
+    "ascent_ramp_enabled": true,
+    "grip_position_hold_validation": true,
+    "require_base_assist_observed": false,
+    "x_admittance_profile": {
+      "mass_kg": 2.0,
+      "damping_ns_m": 2.0,
+      "stiffness_n_m": 0.0
+    },
+    "scope": "supervised Gazebo micro-trial; not autonomous hardware operation",
+    "controller_parameters": {
+      "z_mass_kg": 2.0,
+      "z_damping_ns_m": 5.0,
+      "z_force_deadband_n": 0.003,
+      "z_speed_m_s": 0.002,
+      "z_acceleration_m_s2": 0.05,
+      "z_offset_limit_m": 0.03,
+      "z_margin_off_m": 0.02,
+      "z_force_rate_limit_n_s": 0.01,
+      "z_force_direction_confirmation": true
+    },
+    "motion_order": "down_up",
+    "reach_limited_downward_reference": true,
+    "downward_preflight": {
+      "arms": {
+        "leader": {
+          "last_valid_depth_m": 0.396,
+          "limiting_reason": "stroke pose residual outside numerical acceptance",
+          "home_TCP_m": [
+            0.47498745342665516,
+            -1.7447263379971614e-06,
+            0.6569019237499536
+          ]
+        },
+        "follower": {
+          "last_valid_depth_m": 0.396,
+          "limiting_reason": "stroke pose residual outside numerical acceptance",
+          "home_TCP_m": [
+            0.47498745342665516,
+            -1.7447263379971614e-06,
+            0.6569019237499536
+          ]
+        }
+      },
+      "selected_depth_m": 0.376,
+      "endpoint_reserve_m": 0.02,
+      "resolution_m": 0.001,
+      "scope": "native fixed-orientation local IK; physical grasp/collision guards still required"
+    },
+    "preparation_profile": "fast",
+    "preparation_cache_directory": "/home/dars5070/ros2_humble_ws/src/humbleble_ws/cooperative_transport_bringup/config/native_preparation_cache"
+  },
+  "error": "timeout at preparation_cache_readiness status={} states={}",
+  "cancelled": false,
+  "post_stop_controllers": {
+    "leader": {
+      "joint_state_broadcaster": "active",
+      "arm_controller": "active",
+      "gripper_controller": "active",
+      "mecanum_drive_controller": "active"
+    },
+    "follower": {
+      "joint_state_broadcaster": "active",
+      "arm_controller": "active",
+      "gripper_controller": "active",
+      "mecanum_drive_controller": "active"
+    }
+  },
+  "post_stop_joint_span_rad": {
+    "leader": [
+      1.3496232214849177e-18,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "follower": [
+      1.014607166142182e-18,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "post_stop_odom_twist": {
+    "leader": [
+      -8.766605276746426e-18,
+      -1.1656012195026668e-18,
+      -1.5163641656722855e-18
+    ],
+    "follower": [
+      1.057923137260032e-18,
+      -8.497236041259932e-19,
+      8.409435076117789e-18
+    ]
+  },
+  "safe_stop_verified": false,
+  "base_stop_evidence": {
+    "leader": {
+      "odom_fresh": true,
+      "odom_age_sim_s": 1.7208456881689926e-15,
+      "wheel_velocity_peak_rad_s": 1.3615713157865952e-16,
+      "wheel_sample_age_sim_s": 1.7208456881689926e-15,
+      "ground_truth_position_span_m": 0.0,
+      "ground_truth_receipt_age_sim_s": 0.008000000000002672,
+      "base_controller_inactive": false,
+      "ground_truth_span_bound_m": 0.001,
+      "stopped": true
+    },
+    "follower": {
+      "odom_fresh": true,
+      "odom_age_sim_s": 1.7208456881689926e-15,
+      "wheel_velocity_peak_rad_s": 4.706974374555323e-17,
+      "wheel_sample_age_sim_s": 1.7208456881689926e-15,
+      "ground_truth_position_span_m": 0.0,
+      "ground_truth_receipt_age_sim_s": 0.008000000000002672,
+      "base_controller_inactive": false,
+      "ground_truth_span_bound_m": 0.001,
+      "stopped": true
+    }
+  },
+  "grasp_held_after_stop": false,
+  "last_native_monitor": {},
+  "last_native_maintenance": {},
+  "native_stop_grasp_basis": "fresh bilateral finger contact and 8..26N inherited grip band; latched FAULT/detached does not mean physical release",
+  "gripper_hold_verified": true,
+  "final_safety": {},
+  "final_endpoints": {},
+  "final_grasp": {},
+  "rows": 1443,
+  "final_gate_debug": {},
+  "final_interlock_debug": {},
+  "z_observer_alignment": {
+    "source_past_bounds_s": {
+      "leader_joint": 0.05,
+      "leader_wrench": 0.05,
+      "leader_odom": 0.05,
+      "follower_joint": 0.05,
+      "follower_wrench": 0.05,
+      "follower_odom": 0.05,
+      "filtered_wrench": 0.05,
+      "leader_GT_receipt": 0.1,
+      "follower_GT_receipt": 0.1,
+      "cooperative_payload_GT_receipt": 0.1
+    },
+    "source_future_bound_s": 0.02,
+    "max_valid_gap_bound_s": 0.05,
+    "alignment_wall_timeout_s": 0.15,
+    "valid_samples": 0,
+    "alignment_waits": 0,
+    "deferred_raw_snapshots": 0,
+    "max_wait_wall_s": 0.0,
+    "max_wait_sim_s": 0.0,
+    "max_valid_gap_sim_s": 0.0,
+    "deferred_raw_inputs": "z_observer_unaligned.jsonl",
+    "deferred_event_index": "events.jsonl: z_observer_alignment_pending",
+    "scope": "wait for coherent inputs before assembling CSV rows; no timestamp changes/interpolation"
+  },
+  "leader_odom_peak_m_s": 1.8185645973005037e-17,
+  "leader_command_peak_m_s": 0.0,
+  "leader_velocity_cap_m_s": 0.0012,
+  "required_speed_fraction": 0.0,
+  "requested_distance_m": 0.005,
+  "direction": "forward",
+  "signed_leader_goal_m": 0.005,
+  "timeseries_export_wall_s": 0.05307397001888603,
+  "local_trace_export_wall_s": 1.696101389825344e-05,
+  "observer_history_schemas": {
+    "timeseries": 9,
+    "events": 0
+  },
+  "cleanup_escalations": [],
+  "remaining_owned_pids": [],
+  "recorder_executor": {
+    "mode": "persistent_single_threaded_Z_recorder",
+    "node_additions": 1,
+    "node_removals": 1,
+    "spin_calls": 47416,
+    "closed": true
+  }
+}

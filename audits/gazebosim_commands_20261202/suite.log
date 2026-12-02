@@ -1,0 +1,32 @@
+START lower_micro_gui
+DONE lower_micro_gui passed 
+START world_avoid
+DONE world_avoid passed 
+START world_over
+DONE world_over passed 
+START world_regrasp
+DONE world_regrasp passed 
+START world_scene_only
+DONE world_scene_only passed 
+START z_arm_only_micro
+DONE z_arm_only_micro passed 
+START x_arm_pull_push
+DONE x_arm_pull_push passed 
+START xy_phase1
+DONE xy_phase1 passed 
+START xy_phase2
+DONE xy_phase2 passed 
+START leader_base_micro
+DONE leader_base_micro passed 
+START xy_phase3_medium
+DONE xy_phase3_medium failed measured XY motion acceptance failed: ['leader_native_left_within_inherited_force_band', 'leader_native_right_within_inherited_force_band', 'follower_native_left_within_inherited_force_band', 'follower_native_right_within_inherited_force_band']
+START lower_full_fast_gui
+DONE lower_full_fast_gui passed 
+START upper250_gui
+DONE upper250_gui failed timeout at HOLD status={'armed': True, 'pending_arm': False, 'fault': '', 'ready': True, 'reason': ''} states={'follower': {'state': 'TRANSPORT', 'reason': '', 'local_ready': True, 'local_reason': '', 'role': 'ARM_ONLY', 'prepared': True, 'homed': True, 'accepted_goals': 0, 'rejected_goals': 0, 'completed_goals': 0, 'last_rejection': '', 'command_vx': 0.0, 'command_vy': 0.0, 'command_wz': 0.0, 'sim_time': 389.428}, 'leader': {'state': 'READY', 'reason': '', 'local_ready': True, 'local_reason': '', 'role': 'leader', 'prepared': True, 'homed': True, 'accepted_goals': 1, 'rejected_goals': 0, 'completed_goals': 1, 'last_rejection': '', 'command_vx': 0.0, 'command_vy': 0.0, 'command_wz': 0.0, 'sim_time': 389.428}}
+START lower_full_calibration_gui
+DONE lower_full_calibration_gui passed 
+START lower_full_headless
+DONE lower_full_headless passed 
+START xy_phase3_extended
+DONE xy_phase3_extended failed requested stop signal: GUI_CLIENT_EXIT

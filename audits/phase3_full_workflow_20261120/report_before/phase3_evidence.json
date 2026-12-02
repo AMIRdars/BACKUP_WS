@@ -1,0 +1,409 @@
+{
+  "passed": true,
+  "checks": {
+    "measured_motion_and_hold": true,
+    "leader_compensation_diagnostics_present": true,
+    "leader_diagnostics_cover_base_motion_within_existing_watchdog": true,
+    "leader_compensation_uses_fresh_own_encoder": true,
+    "leader_debug_coverage_within_existing_command_window": true,
+    "leader_endpoint_within_position_tolerance": true,
+    "leader_same_direction_and_substantial_actual_progress": true,
+    "leader_cross_track_within_position_tolerance": true,
+    "leader_actual_X_progress_80_to_120_percent": true,
+    "leader_actual_Y_progress_80_to_120_percent": true,
+    "follower_endpoint_within_position_tolerance": true,
+    "follower_same_direction_and_substantial_actual_progress": true,
+    "follower_cross_track_within_position_tolerance": true,
+    "follower_actual_X_progress_80_to_120_percent": true,
+    "follower_actual_Y_progress_80_to_120_percent": true,
+    "object_endpoint_within_position_tolerance": true,
+    "object_same_direction_and_substantial_actual_progress": true,
+    "object_cross_track_within_position_tolerance": true,
+    "object_actual_X_progress_80_to_120_percent": true,
+    "object_actual_Y_progress_80_to_120_percent": true,
+    "leader_evaluation_receipt_age_valid": true,
+    "follower_evaluation_receipt_age_valid": true,
+    "object_evaluation_receipt_age_valid": true,
+    "leader_local_FK_endpoint_within_position_tolerance": true,
+    "leader_world_endpoint_within_position_tolerance": true,
+    "measured_3D_following_within_user_tolerance": true,
+    "leader_grasp_translation_within_position_tolerance": true,
+    "leader_base_actual_yaw_below_existing_2mrad": true,
+    "leader_base_actual_endpoint_within_position_tolerance": true,
+    "leader_base_actual_moves_in_requested_direction": true,
+    "leader_base_cmd_bounded_translation_zero_yaw": true,
+    "leader_rover_twist_bounded_translation_zero_yaw": true,
+    "leader_base_final_reference_bounded_translation_zero_yaw": true,
+    "leader_measured_metric_speed_below_0_006": true,
+    "leader_base_path_tracking_within_position_tolerance": true,
+    "leader_velocity_residual_matches_measured_compensation": true,
+    "leader_native_left_contact_continuous": true,
+    "leader_native_right_contact_continuous": true,
+    "follower_grasp_translation_within_position_tolerance": true,
+    "follower_base_actual_yaw_below_existing_2mrad": true,
+    "follower_base_travel_bounded": true,
+    "follower_base_measured_speed_bounded": true,
+    "follower_base_cmd_bounded_translation_zero_yaw": true,
+    "follower_rover_twist_bounded_translation_zero_yaw": true,
+    "follower_base_final_reference_bounded_translation_zero_yaw": true,
+    "follower_native_left_contact_continuous": true,
+    "follower_native_right_contact_continuous": true,
+    "object_rotation_below_existing_0_01rad": true,
+    "leader_confirmed_grip_observed": true,
+    "leader_confirmed_grip_trace_coverage": true,
+    "leader_confirmed_grip_archived_monitor_source": true,
+    "leader_confirmed_grip_healthy_holding_maintenance": true,
+    "leader_confirmed_grip_fresh_observer_clock": true,
+    "leader_confirmed_grip_continuous_bilateral_contact": true,
+    "leader_confirmed_grip_finite_force_no_overforce": true,
+    "leader_confirmed_grip_no_0_3s_confirmed_low_force": true,
+    "follower_confirmed_grip_observed": true,
+    "follower_confirmed_grip_trace_coverage": true,
+    "follower_confirmed_grip_archived_monitor_source": true,
+    "follower_confirmed_grip_healthy_holding_maintenance": true,
+    "follower_confirmed_grip_fresh_observer_clock": true,
+    "follower_confirmed_grip_continuous_bilateral_contact": true,
+    "follower_confirmed_grip_finite_force_no_overforce": true,
+    "follower_confirmed_grip_no_0_3s_confirmed_low_force": true,
+    "confirmed_grip_trace_passed": true,
+    "follower_own_base_compensation_diagnostics_present": true,
+    "arm_moves_before_first_base_assist": true,
+    "X_base_command_zero_in_X_ARM_PRIORITY": true,
+    "base_assistance_actually_activated": true,
+    "measured_arm_deviation_precedes_base_assistance": true,
+    "follower_arm_keeps_moving_during_assistance": true,
+    "actual_base_moves_and_arm_recenters": true,
+    "final_arm_inside_activation_threshold": true,
+    "final_X_ARM_PRIORITY_with_zero_X_base_request": true,
+    "final_Y_settled_below_existing_home_stationary_speed": true,
+    "Y_base_command_within_1mm_s": true,
+    "Y_local_arm_home_error_within_position_tolerance": true,
+    "Y_measured_base_supplies_at_least_80_percent_of_hand_motion": true,
+    "Y_base_task_velocity_uses_own_reference_and_measured_tracking_error": true,
+    "no_short_repeated_switches": true,
+    "admittance_reference_and_measured_base_frames_consistent": true,
+    "arm_velocity_subtracts_own_measured_base_velocity": true,
+    "local_reference_latched_once": true,
+    "local_e_arm_is_measured_FK_minus_latched_home": true,
+    "local_e_track_is_current_frame_reference_minus_FK": true,
+    "measured_joint_margin_and_singularity_guards": true,
+    "runtime_passed": true,
+    "safe_stop_verified": true,
+    "grasp_held_after_stop": true,
+    "gripper_hold_verified": true,
+    "unloaded_own_follower_XY_calibration_passed": true,
+    "leader_single_writer_base_cmd": true,
+    "leader_single_writer_rover_twist": true,
+    "leader_single_writer_mecanum_drive_controller/reference_unstamped": true,
+    "leader_single_writer_arm_controller/joint_trajectory": true,
+    "leader_safety_gate_mobile_permission_explicit": true,
+    "leader_actuator_interlock_mobile_permission_explicit": true,
+    "follower_single_writer_base_cmd": true,
+    "follower_single_writer_rover_twist": true,
+    "follower_single_writer_mecanum_drive_controller/reference_unstamped": true,
+    "follower_single_writer_arm_controller/joint_trajectory": true,
+    "follower_safety_gate_mobile_permission_explicit": true,
+    "follower_actuator_interlock_mobile_permission_explicit": true,
+    "follower_arm_only_own_local_inputs_only": true,
+    "wrench_preprocessor_own_local_inputs_only": true,
+    "height_and_orientation_inside_existing_guards": true,
+    "source_dt_inside_existing_guard": true,
+    "leader_JTC_state_diagnostics_present": true,
+    "leader_actual_joint_states_present": true,
+    "leader_actual_joint_velocity_within_unchanged_URDF": true,
+    "leader_actual_joint_margin_above_0_01rad": true,
+    "follower_JTC_state_diagnostics_present": true,
+    "follower_actual_joint_states_present": true,
+    "follower_actual_joint_velocity_within_unchanged_URDF": true,
+    "follower_actual_joint_margin_above_0_01rad": true,
+    "frozen_control_sources_match_recorded_hashes": true
+  },
+  "phase": 3,
+  "samples": 5799,
+  "t0_sim_s": 226.876,
+  "end_sim_s": 288.208,
+  "requested_world_xy_m": [
+    0.06,
+    0.01
+  ],
+  "metrics": {
+    "leader": {
+      "world_displacement_xyz_m": [
+        0.06001748837954779,
+        0.009999299925864909,
+        -2.418296077610904e-06
+      ],
+      "projected_progress_m": 0.060844760642826956,
+      "endpoint_error_m": 1.7668663755961938e-05,
+      "local_FK_endpoint_error_m": 9.567970665484609e-07,
+      "world_endpoint_limit_m": 0.01,
+      "legacy_world_offset_change_peak_m": 0.0006138373933243764,
+      "grasp_translation_residual_peak_m": 0.0006134939941394728,
+      "base_GT_drift_peak_m": 0.03163866767258462,
+      "base_GT_yaw_drift_peak_rad": 3.464719632497211e-06,
+      "base_world_displacement_xy_m": [
+        0.03001637615887942,
+        0.01000112265622748
+      ],
+      "left_force_range_N": [
+        0.34182795528882315,
+        18.454483285258707
+      ],
+      "right_force_range_N": [
+        2.424438339788537,
+        21.341337483104684
+      ],
+      "observer_latched_debug_age_peak_s": 0.016000000000019554,
+      "encoder_age_at_control_source_peak_s": 0.008000000000038199
+    },
+    "follower": {
+      "world_displacement_xyz_m": [
+        0.06121668552963422,
+        0.009931719348376708,
+        1.851767733596077e-06
+      ],
+      "projected_progress_m": 0.06201653124664846,
+      "endpoint_error_m": 0.0012186013927659627,
+      "legacy_world_offset_change_peak_m": 0.0006008969840642172,
+      "grasp_translation_residual_peak_m": 0.000599503540088384,
+      "base_GT_drift_peak_m": 0.034729702686644943,
+      "base_GT_yaw_drift_peak_rad": 3.2449346138996304e-06,
+      "left_force_range_N": [
+        0.35476207364103224,
+        18.44858964228224
+      ],
+      "right_force_range_N": [
+        2.4238056165412507,
+        21.325918956323896
+      ]
+    },
+    "object": {
+      "world_displacement_xyz_m": [
+        0.060626632446755035,
+        0.009973566027191825,
+        -5.683749295526397e-05
+      ],
+      "projected_progress_m": 0.0614413860225773,
+      "endpoint_error_m": 0.0006297598580808943,
+      "rotation_peak_rad": 0.00033122885972103913
+    }
+  },
+  "peak_3D_following_error_m": 0.0012082931360125728,
+  "position_tracking_tolerance_m": 0.01,
+  "follower_tolerance_m": 0.01,
+  "GT_usage": "evaluation only, asynchronous observer rows; receipt ages retained, no invented source timestamps",
+  "instantaneous_force_band_checks": {
+    "leader_native_left_within_inherited_force_band": false,
+    "leader_native_right_within_inherited_force_band": false,
+    "follower_native_left_within_inherited_force_band": false,
+    "follower_native_right_within_inherited_force_band": false
+  },
+  "confirmed_grip_evidence": {
+    "passed": true,
+    "checks": {
+      "leader_confirmed_grip_observed": true,
+      "leader_confirmed_grip_trace_coverage": true,
+      "leader_confirmed_grip_archived_monitor_source": true,
+      "leader_confirmed_grip_healthy_holding_maintenance": true,
+      "leader_confirmed_grip_fresh_observer_clock": true,
+      "leader_confirmed_grip_continuous_bilateral_contact": true,
+      "leader_confirmed_grip_finite_force_no_overforce": true,
+      "leader_confirmed_grip_no_0_3s_confirmed_low_force": true,
+      "follower_confirmed_grip_observed": true,
+      "follower_confirmed_grip_trace_coverage": true,
+      "follower_confirmed_grip_archived_monitor_source": true,
+      "follower_confirmed_grip_healthy_holding_maintenance": true,
+      "follower_confirmed_grip_fresh_observer_clock": true,
+      "follower_confirmed_grip_continuous_bilateral_contact": true,
+      "follower_confirmed_grip_finite_force_no_overforce": true,
+      "follower_confirmed_grip_no_0_3s_confirmed_low_force": true
+    },
+    "metrics": {
+      "leader": {
+        "observer_clock_skew_range_s": [
+          -0.004000000000019099,
+          0.004000000000019099
+        ],
+        "monitor_samples": 5952,
+        "force_ranges_N": {
+          "left": [
+            0.34182795528882315,
+            18.454483285258707
+          ],
+          "right": [
+            2.424438339788537,
+            21.341337483104684
+          ]
+        },
+        "instantaneous_8_to_26N_all_samples": false,
+        "max_low_force_episode_s": 0.007999999999981355,
+        "low_force_episodes_sim_s": [
+          [
+            243.42800000000003,
+            243.436
+          ]
+        ],
+        "existing_loss_confirmation_s": 0.3
+      },
+      "follower": {
+        "observer_clock_skew_range_s": [
+          -0.004000000000019099,
+          0.004000000000019099
+        ],
+        "monitor_samples": 5953,
+        "force_ranges_N": {
+          "left": [
+            0.35476207364103224,
+            18.44858964228224
+          ],
+          "right": [
+            2.4238056165412507,
+            21.325918956323896
+          ]
+        },
+        "instantaneous_8_to_26N_all_samples": false,
+        "max_low_force_episode_s": 0.012000000000000455,
+        "low_force_episodes_sim_s": [
+          [
+            243.424,
+            243.436
+          ]
+        ],
+        "existing_loss_confirmation_s": 0.3
+      }
+    },
+    "scope": "existing native monitor 8N/0.3sim-s loss policy; immediate26N overforce; stricter continuous contact; no raw sample filtered"
+  },
+  "assist_events": [
+    {
+      "sim_time_s": 260.88,
+      "state": "BASE_ASSIST",
+      "e_arm_m": 0.04037669584338306
+    },
+    {
+      "sim_time_s": 268.02,
+      "state": "ARM_PRIORITY",
+      "e_arm_m": 0.01868084652233227
+    }
+  ],
+  "peak_e_arm_m": 0.04056179990899394,
+  "final_e_arm_m": 0.02796152395337346,
+  "assist_samples": 357,
+  "hysteresis": {
+    "on_m": 0.04,
+    "off_m": 0.02,
+    "lateral_on_m": 0.0005,
+    "lateral_off_m": 0.0001
+  },
+  "lateral_base_primary": true,
+  "control_reference_frame": "latched initial follower base; current arm target uses own measured odom",
+  "case": "/home/dars5070/ros2_humble_ws/audits/phase3_full_workflow_20261120/report_before",
+  "result_source": "result.json",
+  "current_control_matches_snapshot": {
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/arm_only_dls.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/local_yaw.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/transport.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/force_deadband.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/sensor_coherence.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/rotation_recentering.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/whole_body_node.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/admittance.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/arm_first_base.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/arm_xy.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/arm_base.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/whole_body.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/base_odometry_calibration.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/grasp_priority_leader.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/arm_only_leader.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/phase3_envelope.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/arm_translation.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/strict_arm_only.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/arm_reach.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/grip_maintenance.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/native_grasp.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/allocation_budget.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/stroke_kinematics.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/safety.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/grasp_geometry.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/servo_streaming_gate.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/interlock.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/rotation_compensation_probe.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/planar_leader.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/rotation_observer.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/yaw_whole_body.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/arm_first_follower.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/__init__.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/tracking_tolerance.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/leader_xy_split.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/grasp_reserve.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/wrench.py": false,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/control_schedule.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/compensating_leader.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/xy_base_split.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/arm_servo_response.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/yaw_arm_base.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/recentering.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/wrench_preprocessor.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/arm_trajectory_bounds.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/object_rotation_leader.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/object_center_rotation_trajectory.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/arm_admittance.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/rotation_follow.py": true
+  },
+  "archived_control_integrity": {
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/arm_only_dls.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/local_yaw.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/transport.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/force_deadband.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/sensor_coherence.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/rotation_recentering.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/whole_body_node.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/admittance.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/arm_first_base.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/arm_xy.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/arm_base.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/whole_body.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/base_odometry_calibration.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/grasp_priority_leader.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/arm_only_leader.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/phase3_envelope.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/arm_translation.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/strict_arm_only.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/arm_reach.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/grip_maintenance.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/native_grasp.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/allocation_budget.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/stroke_kinematics.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/safety.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/grasp_geometry.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/servo_streaming_gate.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/interlock.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/rotation_compensation_probe.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/planar_leader.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/rotation_observer.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/yaw_whole_body.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/arm_first_follower.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/__init__.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/tracking_tolerance.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/leader_xy_split.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/grasp_reserve.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/wrench.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/control_schedule.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/compensating_leader.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/xy_base_split.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/arm_servo_response.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/yaw_arm_base.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/recentering.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/wrench_preprocessor.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/arm_trajectory_bounds.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/object_rotation_leader.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/object_center_rotation_trajectory.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/arm_admittance.py": true,
+    "src/humbleble_ws/amir_compliance_control/amir_compliance_control/rotation_follow.py": true
+  },
+  "analysis_source_sha256": {
+    "tools/amir_phase3_xy_report.py": "2d023a2bd9165ac3e3b6c7fc4ae4a7c1bc17221ecef792b36e03353f949e6c25",
+    "tools/phase3_xy_evidence.py": "eec4fb7e9e34d6f75f1e7f38016bdac227b4152efef4f353827f396fe330543f",
+    "tools/phase2_xy_evidence.py": "fc68dd96d5811e536ac69064aaeaca0cfeaea4a9776b6a59eaa9eb388f10ebf6"
+  }
+}

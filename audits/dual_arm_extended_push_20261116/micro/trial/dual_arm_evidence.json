@@ -1,0 +1,282 @@
+{
+  "folder": "/home/dars5070/ros2_humble_ws/audits/dual_arm_extended_push_20261116/micro/trial",
+  "result_source": "result.json",
+  "passed": true,
+  "checks": {
+    "result_passed": true,
+    "safe_stop_verified": true,
+    "base_cmd_all_zero": true,
+    "home_latched_once": true,
+    "e_arm_is_actual_minus_home": true,
+    "e_track_is_reference_minus_actual": true,
+    "adm_is_reference_minus_home": true,
+    "base_odom_drift_below_existing_1mm_guard": true,
+    "all_active_ARM_ONLY": true,
+    "all_active_rotation_tracking_disabled": true,
+    "single_writer:base_cmd": true,
+    "single_writer:rover_twist": true,
+    "single_writer:mecanum_drive_controller/reference_unstamped": true,
+    "single_writer:arm_controller/joint_trajectory": true,
+    "local_only:follower_arm_only": true,
+    "local_only:wrench_preprocessor": true,
+    "actual_final_reference_all_zero": true,
+    "grasp_held_after_stop": true,
+    "gripper_hold_verified": true,
+    "source_dt_inside_existing_guard": true,
+    "body_world_drift_below_existing_1mm_guard": true,
+    "leader_world_base_drift_below_1mm": true,
+    "native_contact:leader/left": true,
+    "native_force_band:leader/left": true,
+    "native_contact:leader/right": true,
+    "native_force_band:leader/right": true,
+    "native_contact:follower/left": true,
+    "native_force_band:follower/left": true,
+    "native_contact:follower/right": true,
+    "native_force_band:follower/right": true,
+    "physical_approach_stop_before_grasp": true,
+    "no_pose_service_placement": true,
+    "no_world_base_fixture": true,
+    "velocity_admittance_K_zero": true,
+    "base_assist_disabled": true,
+    "leader_base_cmd_zero_after_BASE_STOP": true,
+    "leader_rover_twist_zero_after_BASE_STOP": true,
+    "leader_base_final_reference_zero_after_BASE_STOP": true,
+    "leader_grasp_translation_residual_below_existing_2mm": true,
+    "leader_single_writer_base_cmd": true,
+    "leader_single_writer_rover_twist": true,
+    "leader_single_writer_mecanum_drive_controller/reference_unstamped": true,
+    "leader_single_writer_arm_controller/joint_trajectory": true,
+    "leader_body_drift_from_BASE_STOP_below_spec_10mm": true,
+    "leader_body_drift_from_ARM_ONLY_below_existing_1mm_guard": true,
+    "leader_body_yaw_drift_below_existing_2mrad_guard": true,
+    "leader_actual_arm_translation_matches_requested": true,
+    "leader_actual_odom_speed_below_existing_guard": true,
+    "leader_final_base_zero_only": true,
+    "leader_left_contact_through_motion": true,
+    "leader_right_contact_through_motion": true,
+    "follower_base_cmd_zero_after_BASE_STOP": true,
+    "follower_rover_twist_zero_after_BASE_STOP": true,
+    "follower_base_final_reference_zero_after_BASE_STOP": true,
+    "follower_grasp_translation_residual_below_existing_2mm": true,
+    "follower_single_writer_base_cmd": true,
+    "follower_single_writer_rover_twist": true,
+    "follower_single_writer_mecanum_drive_controller/reference_unstamped": true,
+    "follower_single_writer_arm_controller/joint_trajectory": true,
+    "follower_body_drift_from_BASE_STOP_below_spec_10mm": true,
+    "follower_body_drift_from_ARM_ONLY_below_existing_1mm_guard": true,
+    "follower_body_yaw_drift_below_existing_2mrad_guard": true,
+    "follower_actual_arm_translation_matches_requested": true,
+    "follower_actual_odom_speed_below_existing_guard": true,
+    "follower_final_base_zero_only": true,
+    "follower_left_contact_through_motion": true,
+    "follower_right_contact_through_motion": true,
+    "opposed_local_arm_directions": true,
+    "matching_world_TCP_direction": true,
+    "leader_goal_reached": true,
+    "object_orientation_change_below_existing_0_01rad": true,
+    "pull_measured_samples": true,
+    "pull_leader_signed_arm_travel": true,
+    "pull_follower_signed_arm_travel": true,
+    "pull_signed_payload_travel": true,
+    "pull_fresh_payload_evaluation": true,
+    "push_measured_samples": true,
+    "push_leader_signed_arm_travel": true,
+    "push_follower_signed_arm_travel": true,
+    "push_signed_payload_travel": true,
+    "push_fresh_payload_evaluation": true,
+    "pull_completed_before_push": true,
+    "leader_final_position_error_below_2mm": true,
+    "follower_final_position_error_within_tolerance": true,
+    "follower_measured_displacement_error_within_tolerance": true,
+    "both_leader_goals_completed": true
+  },
+  "stage": "AF-2",
+  "error": null,
+  "fault": "none",
+  "endpoint_stop_reasons": {
+    "leader": "shared emergency stop",
+    "follower": "shared emergency stop"
+  },
+  "leader_distance_m": -2.1123380822274385e-13,
+  "leader_peak_speed_m_s": 0.014999999995358842,
+  "arm_actual_displacement_peak_m": 0.010005414913350219,
+  "track_error_peak_m": 5.492989611499688e-06,
+  "base_odom_drift_peak_m": 5.764837369756862e-13,
+  "base_odom_speed_peak_m_s": 2.3592500568077123e-12,
+  "force_increment_peak_N": 0.16717222405560847,
+  "dt_control_range_s": [
+    0.007999999999995566,
+    0.012000000000000455
+  ],
+  "stop_latency_wall_s": null,
+  "scope": "native friction grasp; both bases stopped; leader arm drives payload; no base restraint fixture",
+  "leader_arm_actual_retraction_m": 0.009999991337446945,
+  "leader_world_base_displacement_xyz_m": [
+    7.211126865636075e-06,
+    1.4991881172455387e-07,
+    7.050414808413389e-08
+  ],
+  "leader_world_base_distance_xy_m": 7.212685097965061e-06,
+  "follower_world_base_drift_peak_m": 1.2146400927963399e-05,
+  "object_world_displacement_xyz_m": [
+    0.00997639484321936,
+    1.4607045202862928e-06,
+    -4.290338917467551e-08
+  ],
+  "follower_base_fixture": false,
+  "follower_joint_actual_change_rad": [
+    7.449418115773937e-08,
+    -0.031206327490903574,
+    0.03710343851867526,
+    -0.0058971102031722955,
+    1.5543122344752192e-15
+  ],
+  "minimum_joint_margin_rad": 0.9245408602418361,
+  "minimum_task_singular_value_m": 0.25112460933581265,
+  "maximum_height_error_m": 1.3262492770671486e-08,
+  "maximum_orientation_error_rad": 1.5701416176016748e-07,
+  "leader_left_normal_force_range_N": [
+    17.298754011755005,
+    17.332826247951974
+  ],
+  "leader_right_normal_force_range_N": [
+    20.24758919464442,
+    20.281411947862647
+  ],
+  "follower_left_normal_force_range_N": [
+    17.1219809346208,
+    18.452329053581394
+  ],
+  "follower_right_normal_force_range_N": [
+    19.96875093696063,
+    21.314299937844087
+  ],
+  "dual_arm_metrics": {
+    "leader": {
+      "body_drift_from_stop_peak_m": 0.0007103271039083205,
+      "body_yaw_drift_peak_rad": 6.457906099800546e-06,
+      "body_drift_during_ARM_ONLY_peak_m": 1.324532420097986e-05,
+      "odom_speed_peak": 1.850042411963553e-12,
+      "local_arm_displacement_m": [
+        0.009999287722521288,
+        -1.4911739360370142e-09,
+        -1.3277080546103548e-09
+      ],
+      "world_TCP_displacement_m": [
+        0.009991590465008637,
+        5.664633360514831e-07,
+        -7.674530211332353e-07
+      ],
+      "TCP_object_translation_residual_peak_m": 0.00010345901479510874
+    },
+    "follower": {
+      "body_drift_from_stop_peak_m": 0.0007101853904065608,
+      "body_yaw_drift_peak_rad": 5.863141824935525e-06,
+      "body_drift_during_ARM_ONLY_peak_m": 1.2146400927963399e-05,
+      "odom_speed_peak": 2.3592500141542995e-12,
+      "local_arm_displacement_m": [
+        -0.009978152921310324,
+        -8.900141116209971e-14,
+        -1.0886613832639114e-10
+      ],
+      "world_TCP_displacement_m": [
+        0.009987096938078865,
+        -2.302807593209102e-06,
+        6.91862995894077e-07
+      ],
+      "TCP_object_translation_residual_peak_m": 0.00010666981681809757
+    }
+  },
+  "base_fixture": false,
+  "physical_approach": {
+    "passed": true,
+    "sim_start_s": 45.9,
+    "sim_stopped_s": 62.288,
+    "stop_before_grasp": true,
+    "peak_command_m_s": {
+      "leader": 0.015,
+      "follower": 0.015
+    },
+    "final_world_x_m": {
+      "leader": -1.0648426039001424,
+      "follower": 1.0648425122861056
+    },
+    "position_input_scope": "own base world pose during preparation only; publishers retired before ARM_ONLY",
+    "pose_service_calls": 0,
+    "sample_count": 7936
+  },
+  "object_rotation_peak_rad": 0.00026740485819374117,
+  "pull_push_evidence": {
+    "passed": true,
+    "checks": {
+      "pull_measured_samples": true,
+      "pull_leader_signed_arm_travel": true,
+      "pull_follower_signed_arm_travel": true,
+      "pull_signed_payload_travel": true,
+      "pull_fresh_payload_evaluation": true,
+      "push_measured_samples": true,
+      "push_leader_signed_arm_travel": true,
+      "push_follower_signed_arm_travel": true,
+      "push_signed_payload_travel": true,
+      "push_fresh_payload_evaluation": true,
+      "pull_completed_before_push": true,
+      "leader_final_position_error_below_2mm": true,
+      "follower_final_position_error_within_tolerance": true,
+      "follower_measured_displacement_error_within_tolerance": true
+    },
+    "legs": {
+      "pull": {
+        "leader_local_x_displacement_m": 0.009999287722521288,
+        "follower_local_x_displacement_m": -0.009978152921310324,
+        "payload_displacement_xyz_m": [
+          0.00997639484321936,
+          1.4607045202862928e-06,
+          -4.290338917467551e-08
+        ],
+        "payload_receipt_age_sim_s": 0.0,
+        "first_sim_s": 100.392,
+        "last_sim_s": 109.42,
+        "samples": 932
+      },
+      "push": {
+        "leader_local_x_displacement_m": -0.019999279244727275,
+        "follower_local_x_displacement_m": 0.01983977622999583,
+        "payload_displacement_xyz_m": [
+          -0.019923954475251686,
+          4.606955708498327e-07,
+          8.506429027832496e-08
+        ],
+        "payload_receipt_age_sim_s": 0.0,
+        "first_sim_s": 112.42,
+        "last_sim_s": 124.288,
+        "samples": 1209
+      },
+      "final_position": {
+        "leader_net_local_TCP_xyz_m": [
+          -0.009999991337446612,
+          1.6746997132429684e-09,
+          -5.238098177429151e-09
+        ],
+        "leader_final_position_error_m": 1.026070771674284e-08,
+        "follower_net_local_TCP_xyz_m": [
+          0.009863905414303598,
+          -8.810888725162194e-14,
+          -1.558971840509571e-10
+        ],
+        "follower_final_position_error_m": 0.00013609458569649192,
+        "requested_leader_final_offset_m": -0.01,
+        "measurement_sim_s": 126.3,
+        "measurement_phase": "HOLD",
+        "settling_after_push_s": 2.0120000000000005
+      }
+    },
+    "follower_tolerance_m": 0.01,
+    "following": {
+      "samples": 2644,
+      "tolerance_m": 0.01,
+      "enforced": true,
+      "peak_error_m": 0.00017997851747065413,
+      "peak_sim_s": 120.072
+    }
+  }
+}

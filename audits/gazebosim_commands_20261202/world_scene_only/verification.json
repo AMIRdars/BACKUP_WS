@@ -1,0 +1,49 @@
+{
+  "name": "world_scene_only",
+  "block": 17,
+  "kind": "scene",
+  "domain": 230,
+  "documented_command": "ros2 launch amir_transport_world validation_world.launch.py    scenario:=avoid spawn_robots:=false headless:=false gui_nvidia_offload:=true",
+  "executed_argv": [
+    "ros2",
+    "launch",
+    "amir_transport_world",
+    "validation_world.launch.py",
+    "scenario:=avoid",
+    "spawn_robots:=false",
+    "headless:=false",
+    "gui_nvidia_offload:=true",
+    "output_directory:=/home/dars5070/ros2_humble_ws/audits/gazebosim_commands_20261202/world_scene_only/case"
+  ],
+  "state": "passed",
+  "launch_pid": 913502,
+  "elapsed_s": 12.602716427994892,
+  "scene_checks": {
+    "payload_height_matches": true,
+    "payload_bottom_matches": true,
+    "supported_by_start_table": true,
+    "pose_fresh": true,
+    "automatic_transport_disabled": true
+  },
+  "returncode": 0,
+  "gui_window_seen": true,
+  "timed_out": false,
+  "cleanup": {
+    "command": [
+      "/usr/bin/ign",
+      "gazebo",
+      "-r",
+      "-v",
+      "2",
+      "/home/dars5070/ros2_humble_ws/audits/gazebosim_commands_20261202/world_scene_only/case/worlds/avoid.sdf",
+      "--force-version",
+      "6"
+    ],
+    "group": 913570,
+    "owned_signals": [
+      "SIGINT"
+    ],
+    "exit_code": 0,
+    "remaining_group_pids": []
+  }
+}

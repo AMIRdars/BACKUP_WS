@@ -1,0 +1,700 @@
+{
+  "cases": {
+    "micro": {
+      "passed": true,
+      "error": null,
+      "safe_stop_verified": true,
+      "grasp_held_after_stop": true,
+      "sequence": {
+        "passed": true,
+        "checks": {
+          "pull_measured_samples": true,
+          "pull_leader_signed_arm_travel": true,
+          "pull_follower_signed_arm_travel": true,
+          "pull_signed_payload_travel": true,
+          "pull_fresh_payload_evaluation": true,
+          "push_measured_samples": true,
+          "push_leader_signed_arm_travel": true,
+          "push_follower_signed_arm_travel": true,
+          "push_signed_payload_travel": true,
+          "push_fresh_payload_evaluation": true,
+          "pull_completed_before_push": true,
+          "leader_final_position_error_below_2mm": true,
+          "follower_final_position_error_within_tolerance": true,
+          "follower_measured_displacement_error_within_tolerance": true
+        },
+        "legs": {
+          "pull": {
+            "leader_local_x_displacement_m": 0.009999287722521288,
+            "follower_local_x_displacement_m": -0.009978152921310324,
+            "payload_displacement_xyz_m": [
+              0.00997639484321936,
+              1.4607045202862928e-06,
+              -4.290338917467551e-08
+            ],
+            "payload_receipt_age_sim_s": 0.0,
+            "first_sim_s": 100.392,
+            "last_sim_s": 109.42,
+            "samples": 932
+          },
+          "push": {
+            "leader_local_x_displacement_m": -0.019999279244727275,
+            "follower_local_x_displacement_m": 0.01983977622999583,
+            "payload_displacement_xyz_m": [
+              -0.019923954475251686,
+              4.606955708498327e-07,
+              8.506429027832496e-08
+            ],
+            "payload_receipt_age_sim_s": 0.0,
+            "first_sim_s": 112.42,
+            "last_sim_s": 124.288,
+            "samples": 1209
+          },
+          "final_position": {
+            "leader_net_local_TCP_xyz_m": [
+              -0.009999991337843794,
+              1.6746997319920427e-09,
+              -5.2320408006067964e-09
+            ],
+            "leader_final_position_error_m": 1.0257281329195989e-08,
+            "follower_net_local_TCP_xyz_m": [
+              0.009863015571887623,
+              7.187650539856871e-15,
+              -1.501879731691247e-10
+            ],
+            "follower_final_position_error_m": 0.0001369844281124592,
+            "requested_leader_final_offset_m": -0.01,
+            "measurement_sim_s": 126.288,
+            "measurement_phase": "HOLD",
+            "settling_after_push_s": 2.0
+          }
+        },
+        "follower_tolerance_m": 0.01,
+        "following": {
+          "samples": 2642,
+          "tolerance_m": 0.01,
+          "enforced": true,
+          "peak_error_m": 0.00017997851747065413,
+          "peak_sim_s": 120.072
+        }
+      },
+      "strict_passed": true,
+      "checks_passed": 86,
+      "checks_total": 86,
+      "failed_checks": [],
+      "metrics": {
+        "leader": {
+          "body_drift_from_stop_peak_m": 0.0007103271039083205,
+          "body_yaw_drift_peak_rad": 6.457906099800546e-06,
+          "body_drift_during_ARM_ONLY_peak_m": 1.324532420097986e-05,
+          "odom_speed_peak": 1.850042411963553e-12,
+          "local_arm_displacement_m": [
+            0.009999287722521288,
+            -1.4911739360370142e-09,
+            -1.3277080546103548e-09
+          ],
+          "world_TCP_displacement_m": [
+            0.009991590465008637,
+            5.664633360514831e-07,
+            -7.674530211332353e-07
+          ],
+          "TCP_object_translation_residual_peak_m": 0.00010345901479510874
+        },
+        "follower": {
+          "body_drift_from_stop_peak_m": 0.0007101853904065608,
+          "body_yaw_drift_peak_rad": 5.863141824935525e-06,
+          "body_drift_during_ARM_ONLY_peak_m": 1.2146400927963399e-05,
+          "odom_speed_peak": 2.3592500141542995e-12,
+          "local_arm_displacement_m": [
+            -0.009978152921310324,
+            -8.900141116209971e-14,
+            -1.0886613832639114e-10
+          ],
+          "world_TCP_displacement_m": [
+            0.009987096938078865,
+            -2.302807593209102e-06,
+            6.91862995894077e-07
+          ],
+          "TCP_object_translation_residual_peak_m": 0.00010666981681809757
+        }
+      }
+    },
+    "gui": {
+      "passed": false,
+      "error": "shared stop: requested stop",
+      "safe_stop_verified": true,
+      "grasp_held_after_stop": true,
+      "sequence": null,
+      "strict_passed": false,
+      "checks_passed": 76,
+      "checks_total": 86,
+      "failed_checks": [
+        "result_passed",
+        "base_cmd_all_zero",
+        "follower_grasp_translation_residual_below_existing_2mm",
+        "leader_goal_reached",
+        "push_leader_signed_arm_travel",
+        "push_follower_signed_arm_travel",
+        "push_signed_payload_travel",
+        "leader_final_position_error_below_2mm",
+        "follower_final_position_error_within_tolerance",
+        "both_leader_goals_completed"
+      ],
+      "metrics": {
+        "leader": {
+          "body_drift_from_stop_peak_m": 0.0009073562497230412,
+          "body_yaw_drift_peak_rad": 1.6482717540774098e-05,
+          "body_drift_during_ARM_ONLY_peak_m": 0.00020645633062909858,
+          "odom_speed_peak": 1.4520577951843139e-11,
+          "local_arm_displacement_m": [
+            0.21300045469566598,
+            -1.611950144298897e-08,
+            -5.6438520301682615e-08
+          ],
+          "world_TCP_displacement_m": [
+            0.2128463052516173,
+            -7.928703326940922e-06,
+            -1.882338732905886e-05
+          ],
+          "TCP_object_translation_residual_peak_m": 0.0018676511330472823
+        },
+        "follower": {
+          "body_drift_from_stop_peak_m": 0.0009076469555364348,
+          "body_yaw_drift_peak_rad": 1.0994500808880758e-05,
+          "body_drift_during_ARM_ONLY_peak_m": 0.00020678325755983825,
+          "odom_speed_peak": 2.0486516013121237e-11,
+          "local_arm_displacement_m": [
+            -0.21213066039904444,
+            -2.6870408978546527e-06,
+            -3.878105170329604e-09
+          ],
+          "world_TCP_displacement_m": [
+            0.21231232178142856,
+            -1.6189426351459553e-07,
+            9.545166840041475e-06
+          ],
+          "TCP_object_translation_residual_peak_m": 0.0020030177344424883
+        }
+      }
+    },
+    "gui_slow": {
+      "passed": false,
+      "error": "shared stop: requested stop",
+      "safe_stop_verified": true,
+      "grasp_held_after_stop": true,
+      "sequence": null,
+      "strict_passed": false,
+      "checks_passed": 76,
+      "checks_total": 86,
+      "failed_checks": [
+        "result_passed",
+        "base_cmd_all_zero",
+        "follower_grasp_translation_residual_below_existing_2mm",
+        "leader_goal_reached",
+        "push_leader_signed_arm_travel",
+        "push_follower_signed_arm_travel",
+        "push_signed_payload_travel",
+        "leader_final_position_error_below_2mm",
+        "follower_final_position_error_within_tolerance",
+        "both_leader_goals_completed"
+      ],
+      "metrics": {
+        "leader": {
+          "body_drift_from_stop_peak_m": 0.001080379232262803,
+          "body_yaw_drift_peak_rad": 4.7005399858476416e-05,
+          "body_drift_during_ARM_ONLY_peak_m": 0.00037609995437144815,
+          "odom_speed_peak": 1.5986892155581135e-11,
+          "local_arm_displacement_m": [
+            0.21299989693090676,
+            -1.6119447695886556e-08,
+            -5.1190478189688804e-08
+          ],
+          "world_TCP_displacement_m": [
+            0.21281786442800377,
+            -1.4414117061652971e-05,
+            -1.877811755268688e-05
+          ],
+          "TCP_object_translation_residual_peak_m": 0.0013670308693495778
+        },
+        "follower": {
+          "body_drift_from_stop_peak_m": 0.0010791629022034667,
+          "body_yaw_drift_peak_rad": 6.984808343046822e-05,
+          "body_drift_during_ARM_ONLY_peak_m": 0.0003759362854425072,
+          "odom_speed_peak": 1.8443498919946953e-11,
+          "local_arm_displacement_m": [
+            -0.21193376138582604,
+            -9.731883515688193e-06,
+            -3.860413433365295e-09
+          ],
+          "world_TCP_displacement_m": [
+            0.2121438917998022,
+            1.1832134998081464e-05,
+            9.517424038540945e-06
+          ],
+          "TCP_object_translation_residual_peak_m": 0.0020010844189779064
+        }
+      }
+    },
+    "gui_fast": {
+      "passed": false,
+      "error": "shared stop: requested stop",
+      "safe_stop_verified": true,
+      "grasp_held_after_stop": true,
+      "sequence": null,
+      "strict_passed": false,
+      "checks_passed": 72,
+      "checks_total": 86,
+      "failed_checks": [
+        "result_passed",
+        "base_cmd_all_zero",
+        "native_force_band:leader/left",
+        "native_force_band:leader/right",
+        "native_force_band:follower/left",
+        "native_force_band:follower/right",
+        "follower_grasp_translation_residual_below_existing_2mm",
+        "leader_goal_reached",
+        "push_leader_signed_arm_travel",
+        "push_follower_signed_arm_travel",
+        "push_signed_payload_travel",
+        "leader_final_position_error_below_2mm",
+        "follower_final_position_error_within_tolerance",
+        "both_leader_goals_completed"
+      ],
+      "metrics": {
+        "leader": {
+          "body_drift_from_stop_peak_m": 0.0008714843884802804,
+          "body_yaw_drift_peak_rad": 1.5234071102773546e-05,
+          "body_drift_during_ARM_ONLY_peak_m": 0.00020877620016672888,
+          "odom_speed_peak": 2.724601269453125e-06,
+          "local_arm_displacement_m": [
+            0.21299995763610102,
+            -1.6119493951779187e-08,
+            -6.681345765535696e-08
+          ],
+          "world_TCP_displacement_m": [
+            0.2128964993758491,
+            -6.60722519627927e-06,
+            -1.9562589914090545e-05
+          ],
+          "TCP_object_translation_residual_peak_m": 0.0018334455546454799
+        },
+        "follower": {
+          "body_drift_from_stop_peak_m": 0.0008456892121933817,
+          "body_yaw_drift_peak_rad": 9.732767734416115e-06,
+          "body_drift_during_ARM_ONLY_peak_m": 0.00018444467777953277,
+          "odom_speed_peak": 2.5694815264203085e-11,
+          "local_arm_displacement_m": [
+            -0.21258452512547987,
+            2.6516388079985616e-06,
+            -3.993827268899963e-09
+          ],
+          "world_TCP_displacement_m": [
+            0.21271541448831832,
+            -5.4485328824011904e-06,
+            9.308913399674879e-06
+          ],
+          "TCP_object_translation_residual_peak_m": 0.0020071250666700065
+        }
+      }
+    },
+    "micro_inertia": {
+      "passed": true,
+      "error": null,
+      "safe_stop_verified": true,
+      "grasp_held_after_stop": true,
+      "sequence": {
+        "passed": true,
+        "checks": {
+          "pull_measured_samples": true,
+          "pull_leader_signed_arm_travel": true,
+          "pull_follower_signed_arm_travel": true,
+          "pull_signed_payload_travel": true,
+          "pull_fresh_payload_evaluation": true,
+          "push_measured_samples": true,
+          "push_leader_signed_arm_travel": true,
+          "push_follower_signed_arm_travel": true,
+          "push_signed_payload_travel": true,
+          "push_fresh_payload_evaluation": true,
+          "pull_completed_before_push": true,
+          "leader_final_position_error_below_2mm": true,
+          "follower_final_position_error_within_tolerance": true,
+          "follower_measured_displacement_error_within_tolerance": true
+        },
+        "legs": {
+          "pull": {
+            "leader_local_x_displacement_m": 0.009999380886437148,
+            "follower_local_x_displacement_m": -0.009975248569083495,
+            "payload_displacement_xyz_m": [
+              0.009999343619160111,
+              3.375169691946035e-07,
+              -9.408877010841366e-09
+            ],
+            "payload_receipt_age_sim_s": 0.0,
+            "first_sim_s": 93.788,
+            "last_sim_s": 102.828,
+            "samples": 913
+          },
+          "push": {
+            "leader_local_x_displacement_m": -0.01999917352067332,
+            "follower_local_x_displacement_m": 0.019903341376346195,
+            "payload_displacement_xyz_m": [
+              -0.01995034730859608,
+              3.9710548475389274e-07,
+              7.105671717688722e-09
+            ],
+            "payload_receipt_age_sim_s": 0.003999999999990678,
+            "first_sim_s": 105.832,
+            "last_sim_s": 117.704,
+            "samples": 1187
+          },
+          "final_position": {
+            "leader_net_local_TCP_xyz_m": [
+              -0.009999792453792011,
+              1.6749089123431618e-09,
+              -4.568627032242034e-09
+            ],
+            "leader_final_position_error_m": 2.076032420830493e-07,
+            "follower_net_local_TCP_xyz_m": [
+              0.009928041130713494,
+              4.715866521750158e-15,
+              4.935385433668671e-12
+            ],
+            "follower_final_position_error_m": 7.195886928650623e-05,
+            "requested_leader_final_offset_m": -0.01,
+            "measurement_sim_s": 119.708,
+            "measurement_phase": "HOLD",
+            "settling_after_push_s": 2.004000000000005
+          }
+        },
+        "follower_tolerance_m": 0.01,
+        "following": {
+          "samples": 2595,
+          "tolerance_m": 0.01,
+          "enforced": true,
+          "peak_error_m": 8.642207727900338e-05,
+          "peak_sim_s": 112.988
+        }
+      },
+      "strict_passed": true,
+      "checks_passed": 86,
+      "checks_total": 86,
+      "failed_checks": [],
+      "metrics": {
+        "leader": {
+          "body_drift_from_stop_peak_m": 0.000709203818964302,
+          "body_yaw_drift_peak_rad": 2.9516470360173472e-05,
+          "body_drift_during_ARM_ONLY_peak_m": 8.080669489753988e-06,
+          "odom_speed_peak": 1.3672719652432427e-12,
+          "local_arm_displacement_m": [
+            0.009999380886437148,
+            -1.4909482931579904e-09,
+            -1.148186212773794e-09
+          ],
+          "world_TCP_displacement_m": [
+            0.009993936042736684,
+            -2.9894743286181528e-06,
+            -6.790851999616265e-07
+          ],
+          "TCP_object_translation_residual_peak_m": 9.034471075263943e-05
+        },
+        "follower": {
+          "body_drift_from_stop_peak_m": 0.0007077198520999156,
+          "body_yaw_drift_peak_rad": 1.7893340916064204e-05,
+          "body_drift_during_ARM_ONLY_peak_m": 6.020601951679831e-06,
+          "odom_speed_peak": 1.8514715589119067e-12,
+          "local_arm_displacement_m": [
+            -0.009975248569083495,
+            -3.5930955933960234e-14,
+            7.379097333171103e-12
+          ],
+          "world_TCP_displacement_m": [
+            0.009981771247586924,
+            6.014484929103156e-07,
+            5.528185512693184e-07
+          ],
+          "TCP_object_translation_residual_peak_m": 4.5109041581369286e-05
+        }
+      }
+    },
+    "gui_inertia": {
+      "passed": true,
+      "error": null,
+      "safe_stop_verified": true,
+      "grasp_held_after_stop": true,
+      "sequence": {
+        "passed": true,
+        "checks": {
+          "pull_measured_samples": true,
+          "pull_leader_signed_arm_travel": true,
+          "pull_follower_signed_arm_travel": true,
+          "pull_signed_payload_travel": true,
+          "pull_fresh_payload_evaluation": true,
+          "push_measured_samples": true,
+          "push_leader_signed_arm_travel": true,
+          "push_follower_signed_arm_travel": true,
+          "push_signed_payload_travel": true,
+          "push_fresh_payload_evaluation": true,
+          "pull_completed_before_push": true,
+          "leader_final_position_error_below_2mm": true,
+          "follower_final_position_error_within_tolerance": true,
+          "follower_measured_displacement_error_within_tolerance": true
+        },
+        "legs": {
+          "pull": {
+            "leader_local_x_displacement_m": 0.2130000417651482,
+            "follower_local_x_displacement_m": -0.21270612322504617,
+            "payload_displacement_xyz_m": [
+              0.21277584310730233,
+              2.7278496890507647e-05,
+              4.264920199337219e-06
+            ],
+            "payload_receipt_age_sim_s": 0.0,
+            "first_sim_s": 97.268,
+            "last_sim_s": 106.856,
+            "samples": 981
+          },
+          "push": {
+            "leader_local_x_displacement_m": -0.42599923870107803,
+            "follower_local_x_displacement_m": 0.42351856250425557,
+            "payload_displacement_xyz_m": [
+              -0.4246887714388832,
+              -8.064413600075511e-05,
+              0.0003744797305913483
+            ],
+            "payload_receipt_age_sim_s": 0.0,
+            "first_sim_s": 109.864,
+            "last_sim_s": 138.6,
+            "samples": 2988
+          },
+          "final_position": {
+            "leader_net_local_TCP_xyz_m": [
+              -0.21299919636037729,
+              1.212584293769471e-07,
+              -6.555808762520599e-08
+            ],
+            "leader_final_position_error_m": 8.153760560237365e-07,
+            "follower_net_local_TCP_xyz_m": [
+              0.21079075688615273,
+              0.0001296144083162457,
+              -0.00029429624808330335
+            ],
+            "follower_final_position_error_m": 0.0022325244259717826,
+            "requested_leader_final_offset_m": -0.213,
+            "measurement_sim_s": 140.6,
+            "measurement_phase": "HOLD",
+            "settling_after_push_s": 2.0
+          }
+        },
+        "follower_tolerance_m": 0.01,
+        "following": {
+          "samples": 4457,
+          "tolerance_m": 0.01,
+          "enforced": true,
+          "peak_error_m": 0.0025108928394326777,
+          "peak_sim_s": 138.908
+        }
+      },
+      "strict_passed": true,
+      "checks_passed": 86,
+      "checks_total": 86,
+      "failed_checks": [],
+      "metrics": {
+        "leader": {
+          "body_drift_from_stop_peak_m": 0.0008139190781242528,
+          "body_yaw_drift_peak_rad": 3.620119611011594e-05,
+          "body_drift_during_ARM_ONLY_peak_m": 0.00011107181880930441,
+          "odom_speed_peak": 2.0324326458799614e-11,
+          "local_arm_displacement_m": [
+            0.2130000417651482,
+            -1.6119510178976352e-08,
+            -6.115447215293557e-08
+          ],
+          "world_TCP_displacement_m": [
+            0.21293208829670474,
+            -1.214437100610541e-05,
+            -1.931795347887011e-05
+          ],
+          "TCP_object_translation_residual_peak_m": 0.0012818309806118592
+        },
+        "follower": {
+          "body_drift_from_stop_peak_m": 0.000783971288699154,
+          "body_yaw_drift_peak_rad": 6.178537427459219e-05,
+          "body_drift_during_ARM_ONLY_peak_m": 8.145489079377968e-05,
+          "odom_speed_peak": 2.0414607043023335e-11,
+          "local_arm_displacement_m": [
+            -0.21270612322504617,
+            -7.30603320296277e-05,
+            2.1256552074078172e-11
+          ],
+          "world_TCP_displacement_m": [
+            0.21280116876097588,
+            7.439582683795906e-05,
+            9.33420784599015e-06
+          ],
+          "TCP_object_translation_residual_peak_m": 0.0012122950285384255
+        }
+      }
+    },
+    "repeat": {
+      "passed": true,
+      "error": null,
+      "safe_stop_verified": true,
+      "grasp_held_after_stop": true,
+      "sequence": {
+        "passed": true,
+        "checks": {
+          "pull_measured_samples": true,
+          "pull_leader_signed_arm_travel": true,
+          "pull_follower_signed_arm_travel": true,
+          "pull_signed_payload_travel": true,
+          "pull_fresh_payload_evaluation": true,
+          "push_measured_samples": true,
+          "push_leader_signed_arm_travel": true,
+          "push_follower_signed_arm_travel": true,
+          "push_signed_payload_travel": true,
+          "push_fresh_payload_evaluation": true,
+          "pull_completed_before_push": true,
+          "leader_final_position_error_below_2mm": true,
+          "follower_final_position_error_within_tolerance": true,
+          "follower_measured_displacement_error_within_tolerance": true
+        },
+        "legs": {
+          "pull": {
+            "leader_local_x_displacement_m": 0.21300011397242308,
+            "follower_local_x_displacement_m": -0.21404174458862557,
+            "payload_displacement_xyz_m": [
+              0.21359789921480432,
+              -6.604696971378687e-06,
+              -8.171729165717956e-05
+            ],
+            "payload_receipt_age_sim_s": 0.007999999999995566,
+            "first_sim_s": 94.252,
+            "last_sim_s": 103.844,
+            "samples": 2075
+          },
+          "push": {
+            "leader_local_x_displacement_m": -0.42599939879960513,
+            "follower_local_x_displacement_m": 0.42422812264442994,
+            "payload_displacement_xyz_m": [
+              -0.42516266873485975,
+              4.960132721669306e-05,
+              -6.947915768251711e-05
+            ],
+            "payload_receipt_age_sim_s": 0.008000000000009777,
+            "first_sim_s": 106.844,
+            "last_sim_s": 135.62,
+            "samples": 5274
+          },
+          "final_position": {
+            "leader_net_local_TCP_xyz_m": [
+              -0.21299928424874032,
+              1.2125941556568445e-07,
+              -7.545187030721934e-08
+            ],
+            "leader_final_position_error_m": 7.298607376250465e-07,
+            "follower_net_local_TCP_xyz_m": [
+              0.21008458789904472,
+              -5.055972148870587e-05,
+              0.00030542644159614607
+            ],
+            "follower_final_position_error_m": 0.0029318030825857947,
+            "requested_leader_final_offset_m": -0.213,
+            "measurement_sim_s": 137.616,
+            "measurement_phase": "HOLD",
+            "settling_after_push_s": 1.9960000000000093
+          }
+        },
+        "follower_tolerance_m": 0.01,
+        "following": {
+          "samples": 8192,
+          "tolerance_m": 0.01,
+          "enforced": true,
+          "peak_error_m": 0.0028617311895886193,
+          "peak_sim_s": 137.16
+        }
+      },
+      "strict_passed": true,
+      "checks_passed": 86,
+      "checks_total": 86,
+      "failed_checks": [],
+      "metrics": {
+        "leader": {
+          "body_drift_from_stop_peak_m": 0.0010735202403089315,
+          "body_yaw_drift_peak_rad": 1.6170704953378786e-05,
+          "body_drift_during_ARM_ONLY_peak_m": 0.00014338738382833704,
+          "odom_speed_peak": 2.911906728849528e-11,
+          "local_arm_displacement_m": [
+            0.21300011397242308,
+            -1.6119661528648935e-08,
+            -7.099134891053183e-08
+          ],
+          "world_TCP_displacement_m": [
+            0.21295220347724209,
+            -5.237688002506629e-06,
+            -1.969846780680573e-05
+          ],
+          "TCP_object_translation_residual_peak_m": 0.0019453391098877676
+        },
+        "follower": {
+          "body_drift_from_stop_peak_m": 0.0010291197818370445,
+          "body_yaw_drift_peak_rad": 2.0404428592080137e-05,
+          "body_drift_during_ARM_ONLY_peak_m": 0.00010732366034171675,
+          "odom_speed_peak": 3.281530206594718e-11,
+          "local_arm_displacement_m": [
+            -0.21404174458862557,
+            3.7294219164809143e-05,
+            -7.87463538820532e-10
+          ],
+          "world_TCP_displacement_m": [
+            0.21411783816532326,
+            -4.01932907666305e-05,
+            9.21876236636976e-06
+          ],
+          "TCP_object_translation_residual_peak_m": 0.001533440265056001
+        }
+      }
+    }
+  },
+  "metrics": {
+    "leader": {
+      "body_drift_from_stop_peak_m": 0.0008139190781242528,
+      "body_yaw_drift_peak_rad": 3.620119611011594e-05,
+      "body_drift_during_ARM_ONLY_peak_m": 0.00011107181880930441,
+      "odom_speed_peak": 2.0324326458799614e-11,
+      "local_arm_displacement_m": [
+        0.2130000417651482,
+        -1.6119510178976352e-08,
+        -6.115447215293557e-08
+      ],
+      "world_TCP_displacement_m": [
+        0.21293208829670474,
+        -1.214437100610541e-05,
+        -1.931795347887011e-05
+      ],
+      "TCP_object_translation_residual_peak_m": 0.0012818309806118592
+    },
+    "follower": {
+      "body_drift_from_stop_peak_m": 0.000783971288699154,
+      "body_yaw_drift_peak_rad": 6.178537427459219e-05,
+      "body_drift_during_ARM_ONLY_peak_m": 8.145489079377968e-05,
+      "odom_speed_peak": 2.0414607043023335e-11,
+      "local_arm_displacement_m": [
+        -0.21270612322504617,
+        -7.30603320296277e-05,
+        2.1256552074078172e-11
+      ],
+      "world_TCP_displacement_m": [
+        0.21280116876097588,
+        7.439582683795906e-05,
+        9.33420784599015e-06
+      ],
+      "TCP_object_translation_residual_peak_m": 0.0012122950285384255
+    }
+  },
+  "tests": {
+    "tests": 104,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

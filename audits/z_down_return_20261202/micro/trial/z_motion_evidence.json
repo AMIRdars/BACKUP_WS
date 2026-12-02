@@ -1,0 +1,150 @@
+{
+  "passed": true,
+  "checks": {
+    "descent_measured_passed": true,
+    "finite_complete_measured_paths": true,
+    "following_3D_inside_budget_entire_round_trip": true,
+    "positive_measured_force_during_upward_return": true,
+    "leader_returned_to_initial_height": true,
+    "leader_actual_upward_return": true,
+    "follower_returned_to_initial_height": true,
+    "follower_actual_upward_return": true,
+    "object_returned_to_initial_height": true,
+    "object_actual_upward_return": true,
+    "same_Fz_reference_through_reversal": true,
+    "height_retained_after_return": true
+  },
+  "ascent": {
+    "passed": true,
+    "checks": {
+      "finite_measured_paths": true,
+      "leader_actual_arrival": true,
+      "follower_actual_arrival": true,
+      "object_actual_arrival": true,
+      "following_3D_inside_position_budget": true,
+      "follower_uses_measured_sensor": true,
+      "actual_Z_following_not_just_goal": true,
+      "measured_Fz_exceeds_configured_deadband": true,
+      "height_retained_during_hold": true,
+      "unused_assist_downward_margin_always_above_on": true,
+      "unused_assist_commands_recorded_zero": true
+    },
+    "end_displacements_m": {
+      "leader": [
+        -5.006575454991058e-06,
+        5.761914686507513e-07,
+        -0.004999317150110483
+      ],
+      "follower": [
+        5.777705284648604e-06,
+        -1.8582304570760217e-06,
+        -0.006178836368322171
+      ],
+      "object": [
+        -5.816574811920162e-06,
+        -6.680450800779074e-07,
+        -0.005598827569144427
+      ]
+    },
+    "max_following_error_m": 0.0011795710293373168,
+    "assist_validation_profile": "normal",
+    "assist_observation_required": false,
+    "assist_observed": false,
+    "assist_qualification_checks": {
+      "base_assistance_actually_triggered": false,
+      "base_motion_measured_in_own_odometry": false,
+      "arm_moved_before_first_base_assist": false,
+      "first_assist_only_after_low_margin": false,
+      "assistance_recovered_and_stopped": true,
+      "measured_margin_recovered_above_off": false
+    },
+    "normal_15mm_assist_policy_qualified": false,
+    "scope": "measured Z transport; base-assist qualification requires observed activation, recovery and stop"
+  },
+  "descent": {
+    "passed": true,
+    "checks": {
+      "finite_measured_paths": true,
+      "leader_actual_arrival": true,
+      "follower_actual_arrival": true,
+      "object_actual_arrival": true,
+      "following_3D_inside_position_budget": true,
+      "follower_uses_measured_sensor": true,
+      "actual_Z_following_not_just_goal": true,
+      "measured_Fz_exceeds_configured_deadband": true,
+      "height_retained_during_hold": true,
+      "unused_assist_downward_margin_always_above_on": true,
+      "unused_assist_commands_recorded_zero": true
+    },
+    "end_displacements_m": {
+      "leader": [
+        -5.006575454991058e-06,
+        5.761914686507513e-07,
+        -0.004999317150110483
+      ],
+      "follower": [
+        5.777705284648604e-06,
+        -1.8582304570760217e-06,
+        -0.006178836368322171
+      ],
+      "object": [
+        -5.816574811920162e-06,
+        -6.680450800779074e-07,
+        -0.005598827569144427
+      ]
+    },
+    "max_following_error_m": 0.0011795710293373168,
+    "assist_validation_profile": "normal",
+    "assist_observation_required": false,
+    "assist_observed": false,
+    "assist_qualification_checks": {
+      "base_assistance_actually_triggered": false,
+      "base_motion_measured_in_own_odometry": false,
+      "arm_moved_before_first_base_assist": false,
+      "first_assist_only_after_low_margin": false,
+      "assistance_recovered_and_stopped": true,
+      "measured_margin_recovered_above_off": false
+    },
+    "normal_15mm_assist_policy_qualified": false,
+    "scope": "measured Z transport; base-assist qualification requires observed activation, recovery and stop"
+  },
+  "motion_order": "down_up",
+  "assist_validation_profile": "normal",
+  "normal_15mm_assist_policy_qualified": false,
+  "upward_return_displacements_m": {
+    "leader": [
+      -1.4099218606400399e-05,
+      9.539914941120527e-07,
+      0.004999252414210176
+    ],
+    "follower": [
+      1.4082020162620168e-05,
+      -3.079298007202898e-06,
+      0.006340589987547163
+    ],
+    "object": [
+      -6.6653059392139495e-06,
+      -1.353386588043131e-06,
+      0.005680841682372262
+    ]
+  },
+  "end_displacements_m": {
+    "leader": [
+      -1.910579380459687e-05,
+      1.5301829627674364e-06,
+      -6.473986735588966e-08
+    ],
+    "follower": [
+      1.9859725718385235e-05,
+      -4.937528464252944e-06,
+      0.00016174415762149064
+    ],
+    "object": [
+      -1.2481880751134112e-05,
+      -2.0214316681210384e-06,
+      8.201411322783514e-05
+    ]
+  },
+  "max_following_error_m": 0.003362845628344219,
+  "scope": "measured descent below initial grasp height and upward return; reserved local IK limit, not hard-stop contact"
+}

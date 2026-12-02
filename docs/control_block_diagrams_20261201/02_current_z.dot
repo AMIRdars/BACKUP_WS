@@ -1,0 +1,43 @@
+digraph vertical {
+
+  graph [rankdir=TB, bgcolor="white", fontname="Noto Sans CJK JP", fontsize=19,
+         labelloc=t, pad=.3, nodesep=.35, ranksep=.4, splines=polyline];
+  node [shape=box, style="rounded,filled", fillcolor="#eaf2ff", color="#42638b",
+        fontname="Noto Sans CJK JP", fontsize=12, margin=".14,.10"];
+  edge [fontname="Noto Sans CJK JP", fontsize=10, color="#42638b", arrowsize=.7];
+
+  graph [label="現在の上下追従：Fzアドミッタンス＋XYZ位置DLS＋水平台車補助\nO = follower/odom、B = follower/base_footprint（自機の座標系）", size="11.7,16.5"];
+  ft [label="自分の手首F/T ＋ 関節角でのセンサ変換\n静止時の基準取得・8 Hz LPF\nF/T／軽量アドミッタンス更新：計測周期（約100 Hz）"];
+  force [label="凍結した静止Fz基準との差\nΔFz = Fz_filtered − Fz_ref\n力変化率制限・反転確認・不感帯"];
+  adm [label="Zアドミッタンス（Kz = 0）\nMz・v_dot + Dz・v = Fz_drive\n速度・加速度制限 → 積分 Δz\n力が消えると速度が減衰し、到達高さを保持"];
+  home [label="静止把持後に一度だけラッチ\np_home^O、初期姿勢、Fz_ref\n移動中に再ラッチ・再tareしない", fillcolor="#f4f4f4"];
+  reference [label="手先位置目標（現在の純Z設定）\np_ref^O = p_home^O + [0, 0, Δz]^T\nX/Yは開始時の把持位置を保持"];
+  error [label="位置誤差の負帰還\ne_track = p_ref^O − p_actual^O"];
+  velocity [label="50 Hzで手先速度を生成\nv_ff^O = (δp_adm[k] − δp_adm[k−1]) / Δt\nv_des^O = v_ff^O + Kp・e_track\nXY/Zごとの速度上限を適用"];
+  compensation [label="実測台車運動を補償\nv_arm^B = R_OB^T・v_des^O − v_base_at_TCP^B\nv_base_at_TCP^B = [vx − wz・py, vy + wz・px, 0]^T"];
+  dls [label="3×5位置ヤコビアンのDLS\nq_dot_primary = J^T (J J^T + λ² I)^−1 v_arm^B\n残り2自由度で姿勢残差を低減\n5DoFのため任意の6DoF姿勢追従は保証しない"];
+  stream [label="関節速度・加速度・位置範囲を制限\n実測サーボ応答を用いた位置軌道ストリーミング\n既存JointTrajectory APIへ（新規指令先を追加しない）"];
+  gate [label="安全ゲート → actuator_interlock\n各アーム／台車の最終指令先は単一writer\n異常時は両機停止・現在の把持を保持", fillcolor="#fdecec"];
+  jtc [label="arm_controller（既存の位置API）\nros2_control：250 Hz"];
+  arm [label="フォロワ実アーム・把持点\n共通搬送物から局所相互作用力を受ける", fillcolor="#fff0d7"];
+  feedback [label="実測 q_actual ＋ 自分の台車odom\nURDFのFK：p_actual^B = FK(q_actual)\np_actual^O = t_OB + R_OB・p_actual^B"];
+  reach [label="別ワーカでIK余裕を推定（約0.5秒ごと）\n現在位置／水平X候補 ±5 mmを比較\n同じ把持点・姿勢を保持して h_up、h_down を推定\n結果の陳腐化・候補無効も監視", fillcolor="#e7f6ec"];
+  assist [label="水平台車補助（Zモード）\n必要方向の h < 15 mmが0.3秒継続で始動\nh > 20 mmで制動・回復後に停止\n余裕が改善する候補だけ採択\n最大1 mm/s、加速度5 mm/s²、移動上限20 mm", fillcolor="#e7f6ec"];
+  drive [label="mecanum_drive_controller\nZモードの要求値：(vx, 0, 0)\n動作中もアーム追従を継続", fillcolor="#e7f6ec"];
+  axis_note [shape=note, label="直前のlaunchの軸選択\nz_x_follow_enabled = false\nFyのアドミッタンス入力もゼロ\nXYZを位置タスクとして制御するが、\nFx/Fy/Fzすべてを力覚追従する設定ではない。", fillcolor="#f4f4f4"];
+  ft -> force -> adm -> reference -> error -> velocity -> compensation -> dls -> stream -> gate -> jtc -> arm;
+  home -> force [label="Fz_ref", constraint=false];
+  home -> reference [label="p_home^O"];
+  arm -> feedback [label="計測値"];
+  arm -> ft [constraint=false, label="力覚フィードバック", color="#b17b22"];
+  feedback -> error [constraint=false];
+  feedback -> compensation [constraint=false, label="実測odom速度"];
+  feedback -> reach [constraint=false];
+  reference -> reach [label="把持点目標"];
+  reach -> assist [label="IK候補・可動余裕", color="#43845a"];
+  assist -> gate [label="base_cmd", color="#43845a"];
+  gate -> drive -> feedback [constraint=false, color="#43845a"];
+  {rank=same; home; force; axis_note;}
+  {rank=same; dls; assist;}
+  {rank=same; jtc; drive;}
+}

@@ -1,0 +1,99 @@
+{
+  "scope": "simulation_native_stroke_only_not_hardware_ratings",
+  "force_source": "/home/dars5070/ros2_humble_ws/audits/whole_body_compliance_20261019/cp9_transport/metrology_02/calibration/calibration.json",
+  "leader_goal_tolerance_m": 0.01,
+  "controller_parameters": {
+    "force_increment_stop_N": 50.0,
+    "torque_increment_stop_Nm": 15.0,
+    "enable_base_assist": true,
+    "wrench_source_mode": "sensor",
+    "position_tracking_tolerance_m": 0.01,
+    "height_error_stop_m": 0.01,
+    "virtual_mass": [
+      0.5,
+      0.5
+    ],
+    "virtual_damping": [
+      2.0,
+      0.5
+    ],
+    "virtual_stiffness": [
+      0.0,
+      0.0
+    ],
+    "arm_nullspace_pose_hold": true,
+    "arm_command_horizon_s": 0.08,
+    "control_on_wrench": true,
+    "follower_control_rate_hz": 50.0,
+    "kinematics_cache_enabled": true,
+    "simulation_source_watchdog": true,
+    "arm_servo_response_file": "/home/dars5070/ros2_humble_ws/audits/gazebosim_revalidation_20261203/xy_phase3_medium/case/trial/follower_servo_response.json",
+    "arm_command_reference": "servo_trajectory",
+    "arm_displacement_stop_m": 0.26,
+    "displacement_limit_m": [
+      0.55,
+      0.012
+    ],
+    "calibrate_stationary_deadband": true,
+    "force_deadband_N": 0.003,
+    "arm_trajectory_start_delay_s": 0.0,
+    "joint_request_speed_rad_s": 0.03,
+    "joint_request_acceleration_rad_s2": 0.15,
+    "velocity_limit_m_s": [
+      0.01,
+      0.01
+    ],
+    "acceleration_limit_m_s2": [
+      0.02,
+      0.02
+    ],
+    "follower_xy_odometry_calibration_file": "/home/dars5070/ros2_humble_ws/audits/gazebosim_revalidation_20261203/xy_phase3_medium/case/trial/follower_xy_odometry_calibration.json",
+    "phase3_extended_travel": false,
+    "base_travel_stop_m": 0.55
+  },
+  "position_tracking_tolerance_m": 0.01,
+  "native_grasp_translation_guard_m": 0.01,
+  "leader_acceleration_m_s2": 0.01,
+  "leader_reference_acceleration_m_s2": 0.005,
+  "kinematics_cache_enabled": true,
+  "wrench_cutoff_hz": 8.0,
+  "audited_ft_rate_hz": 100.0,
+  "wrench_process_on_measurement": true,
+  "grip_safe_force_imbalance_hold": true,
+  "leader_arm_compensation": true,
+  "leader_servo_response_file": "/home/dars5070/ros2_humble_ws/audits/gazebosim_revalidation_20261203/xy_phase3_medium/case/trial/leader_servo_response.json",
+  "native_arm_stroke": true,
+  "native_wrench_limits_source": "cooperative_transport_control/config/friction_transport.yaml",
+  "native_absolute_wrench_limits": {
+    "planar_force_stop": 50.0,
+    "vertical_force_stop": 100.0,
+    "torque_stop": 15.0,
+    "fault_duration": 0.1
+  },
+  "dual_arm_only": true,
+  "dual_arm_xy": true,
+  "xy_phase2": true,
+  "xy_phase3": true,
+  "phase3_extended_travel": false,
+  "leader_base_world_xy_m": [
+    0.05,
+    0.01
+  ],
+  "leader_xy_odometry_calibration_file": "/home/dars5070/ros2_humble_ws/audits/gazebosim_revalidation_20261203/xy_phase3_medium/case/trial/leader_xy_odometry_calibration.json",
+  "dual_arm_return": false,
+  "dual_arm_speed_policy": {
+    "joint_speed_rad_s": 0.03,
+    "joint_acceleration_rad_s2": 0.15,
+    "tcp_acceleration_m_s2": 0.0012,
+    "selected_speed_m_s": 0.003,
+    "requested_speed_m_s": 0.003,
+    "return_speed_m_s": 0.003,
+    "reverse_distance_limit_m": 0.2501999200639361,
+    "trajectory_start_delay_s": 0.0,
+    "follower_acceleration_limit_m_s2": [
+      0.02,
+      0.02
+    ],
+    "servo_streaming_model_enabled": false
+  }
+}

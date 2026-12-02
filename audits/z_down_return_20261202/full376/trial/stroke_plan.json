@@ -1,0 +1,103 @@
+{
+  "scope": "unchanged native URDF, numeric fixed-orientation XYZ preflight; not physical force qualification",
+  "displacement_xyz_m": [
+    0.0,
+    0.0,
+    -0.376
+  ],
+  "duration_s": 315.20833333333337,
+  "arms": {
+    "leader": {
+      "peak_joint_speed_rad_s": 0.003823123535895069,
+      "peak_joint_acceleration_rad_s2": 0.0038098561627532787,
+      "end_q": [
+        -3.148127827348646e-22,
+        0.5558188002410784,
+        -1.8213301089837866,
+        1.2655113083799385,
+        1.570796
+      ],
+      "return": {
+        "peak_joint_speed_rad_s": 0.0038231235355491275,
+        "peak_joint_acceleration_rad_s2": 0.003809856165185648,
+        "end_q": [
+          -2.2045726599943947e-22,
+          1.399999895886224,
+          -1.6000004124922371,
+          0.2000005171347698,
+          1.570796
+        ],
+        "end_position_error_m": 1.6237784753091827e-07
+      }
+    },
+    "follower": {
+      "peak_joint_speed_rad_s": 0.003823123535895069,
+      "peak_joint_acceleration_rad_s2": 0.0038098561627532787,
+      "end_q": [
+        -3.148127827348646e-22,
+        0.5558188002410784,
+        -1.8213301089837866,
+        1.2655113083799385,
+        1.570796
+      ],
+      "return": {
+        "peak_joint_speed_rad_s": 0.0038231235355491275,
+        "peak_joint_acceleration_rad_s2": 0.003809856165185648,
+        "end_q": [
+          -2.2045726599943947e-22,
+          1.399999895886224,
+          -1.6000004124922371,
+          0.2000005171347698,
+          1.570796
+        ],
+        "end_position_error_m": 1.6237784753091827e-07
+      }
+    }
+  },
+  "return_duration_s": 315.20833333333337,
+  "return_profile": "continuous quintic velocity ramps and cruise, local follower settling at endpoint",
+  "return_segments": 1,
+  "return_local_settling_max_s": 30.0,
+  "round_trip_nominal_s_excluding_follower_settling": 636.4166666666667,
+  "ascent_profile": "quintic velocity ramps and cruise",
+  "motion_order": "down_up",
+  "downward_preflight": {
+    "arms": {
+      "leader": {
+        "last_valid_depth_m": 0.396,
+        "limiting_reason": "stroke pose residual outside numerical acceptance",
+        "home_TCP_m": [
+          0.47498745342665516,
+          -1.7447263379971614e-06,
+          0.6569019237499536
+        ]
+      },
+      "follower": {
+        "last_valid_depth_m": 0.396,
+        "limiting_reason": "stroke pose residual outside numerical acceptance",
+        "home_TCP_m": [
+          0.47498745342665516,
+          -1.7447263379971614e-06,
+          0.6569019237499536
+        ]
+      }
+    },
+    "selected_depth_m": 0.376,
+    "endpoint_reserve_m": 0.02,
+    "resolution_m": 0.001,
+    "scope": "native fixed-orientation local IK; physical grasp/collision guards still required"
+  },
+  "speed_policy": {
+    "joint_speed_rad_s": 0.03,
+    "joint_acceleration_rad_s2": 0.15,
+    "tcp_acceleration_m_s2": 0.0012,
+    "selected_speed_m_s": 0.0012,
+    "return_speed_m_s": 0.0012,
+    "reverse_distance_limit_m": 0.376,
+    "trajectory_start_delay_s": 0.0,
+    "follower_acceleration_limit_m_s2": [
+      0.02,
+      0.02
+    ]
+  }
+}

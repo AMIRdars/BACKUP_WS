@@ -1,0 +1,210 @@
+% Formula sources for the report; same order as PDF equation numbers.
+% (1)
+\[
+{}^B T_G(q)=\prod_j \left(T_{\mathrm{origin},j}\,T_{\mathrm{joint},j}(q_j)\right)
+\]
+
+% (2)
+\[
+p^O_{\mathrm{actual}}=o+R\,p^B(q)
+\]
+
+% (3)
+\[
+e_{\mathrm{track}}^O=p_{\mathrm{ref}}^O-p_{\mathrm{actual}}^O,\qquad e_{\mathrm{arm}}^B=p^B(q)-p_{\mathrm{home}}^B
+\]
+
+% (4)
+\[
+f_G^B=\sigma R_{BS}f_S,\qquad \tau_G^B=\sigma R_{BS}\tau_S+(r_S^B-r_G^B)\times f_G^B
+\]
+
+% (5)
+\[
+\alpha_k=1-e^{-2\pi f_c\Delta t_k},\quad \bar w_k=\bar w_{k-1}+\alpha_k(w_k-\bar w_{k-1}),\quad w_{\mathrm{out},k}=\bar w_k-b_0
+\]
+
+% (6)
+\[
+b_Z=\frac{1}{100}\sum_{i=1}^{100} f_{\mathrm{out},i}^{B},\qquad \Delta F_{z,k}=e_z^T R_k\left(f_{\mathrm{out},k}^{B}-b_Z\right)
+\]
+
+% (7)
+\[
+M_z\dot v_z+D_zv_z=F_{\mathrm{eff}},\qquad K_z=0,\qquad \dot{\delta z}=v_z
+\]
+
+% (8)
+\[
+N=\left\lceil\frac{\Delta t}{0.005}\right\rceil,\quad h=\frac{\Delta t}{N},\quad v^*=\frac{M_zv_n+hF_{\mathrm{eff}}}{M_z+hD_z}
+\]
+
+% (9)
+\[
+l_n=\max(-v_{\max},v_n-a_{\max}h),\qquad u_n=\min(v_{\max},v_n+a_{\max}h)
+\]
+
+% (10)
+\[
+\tilde v_{n+1}=\mathrm{clip}(v^*,l_n,u_n),\qquad \delta z_{n+1}=\mathrm{clip}(\delta z_n+h v_{n+1},z_{\min},z_{\max})
+\]
+
+% (11)
+\[
+v^*=\frac{2\cdot0+0.005\cdot0.0075}{2+0.005\cdot5}=1.85185\times10^{-5}\ \mathrm{m/s}
+\]
+
+% (12)
+\[
+F_{\mathrm{cap}}=F_{\mathrm{db}}+D_zv_{\max}=0.003+5\cdot0.002=0.013\ \mathrm{N}
+\]
+
+% (13)
+\[
+F^*_k=\mathrm{clip}(\Delta F_{z,k},-F_{\mathrm{cap}},F_{\mathrm{cap}})
+\]
+
+% (14)
+\[
+F_{\mathrm{drive},k}=\mathrm{clip}(F^*_k,F_{\mathrm{drive},k-1}-R_F\Delta t,F_{\mathrm{drive},k-1}+R_F\Delta t)
+\]
+
+% (15)
+\[
+F_{\mathrm{eff}}=\mathrm{sgn}(F_{\mathrm{drive}})\max(0,|F_{\mathrm{drive}}|-F_{\mathrm{db}}),\quad T_{\mathrm{confirm}}=\frac{5M_z}{D_z}=2\ \mathrm{s}
+\]
+
+% (16)
+\[
+v_{n+1}=0\ \mathrm{if}\ d\tilde v_{n+1}<0,\qquad L_c=v_{\max}T_{\mathrm{confirm}}=0.004\ \mathrm{m}
+\]
+
+% (17)
+\[
+p_{\mathrm{ref}}^O=p_{\mathrm{home}}^O+R_0(\delta x,0,0)^T+e_z\delta z
+\]
+
+% (18)
+\[
+v_d^O=R_0(\dot{\delta x},0,0)^T+K_p e_{\mathrm{track}}^O,\qquad v_{d,z}=\frac{\delta z_k-\delta z_{k-1}}{\Delta t_c}+k_z e_{\mathrm{track},z}
+\]
+
+% (19)
+\[
+J=\left[J_{p,i};J_{\omega,i}\right]_{i=1}^{5},\quad J_{p,i}=a_i\times(p_G-o_i),\quad J_{\omega,i}=a_i
+\]
+
+% (20)
+\[
+\dot q_0=J_p^T(J_pJ_p^T+\lambda^2I_3)^{-1}v_{\mathrm{arm}}^B,\qquad J_p\in\mathbb{R}^{3\times5}
+\]
+
+% (21)
+\[
+A=J_\omega V_0,\quad \omega_d=-4e_R,\quad \dot q=\dot q_0+V_0(A^TA+\lambda^2I_2)^{-1}A^T(\omega_d-J_\omega\dot q_0)
+\]
+
+% (22)
+\[
+\dot q_s=\mathrm{clip}(\dot q,\dot q_{s,\mathrm{prev}}-0.15\Delta t_c,\dot q_{s,\mathrm{prev}}+0.15\Delta t_c)
+\]
+
+% (23)
+\[
+q_{\mathrm{proposed}}=q_{\mathrm{nominal}}+\dot q_s\Delta t_c+\dot q_s(T_h+\tau)
+\]
+
+% (24)
+\[
+L_i=\max(q_{\mathrm{prev},i}-V_i\Delta t_c,q_i-V_iT_h),\quad U_i=\min(q_{\mathrm{prev},i}+V_i\Delta t_c,q_i+V_iT_h)
+\]
+
+% (25)
+\[
+p_{\mathrm{target}}^B=R^T(p_{\mathrm{ref}}^O-o),\qquad R_{\mathrm{target}}^B=R^T R_0 R_{\mathrm{home}}^B
+\]
+
+% (26)
+\[
+p_{\mathrm{probe}}^B=p_{\mathrm{target}}^B\pm h\,e_z,\qquad h=5,10,\ldots,60\ \mathrm{mm}
+\]
+
+% (27)
+\[
+h_{\mathrm{up/down}}=\max(0,h_{\mathrm{last\ valid}}-5\ \mathrm{mm})
+\]
+
+% (28)
+\[
+\varepsilon=\Vert p_{\mathrm{target,now}}^B-p_{\mathrm{target,snapshot}}^B\Vert,\qquad h_{\mathrm{usable}}=\max(0,h_{\mathrm{stored}}-\varepsilon)
+\]
+
+% (29)
+\[
+z_{\min}=-0.030\ \mathrm{m},\qquad z_{\max}=\delta z+\max(0,h_{\mathrm{up,usable}}-0.005\ \mathrm{m})
+\]
+
+% (30)
+\[
+\mathcal{C}=\{c:\ c\ \mathrm{valid},\ \Delta x_c\neq0,\ h_c\geq h_0+1\ \mathrm{mm}\},\quad c^*=\arg\max_{c\in\mathcal{C}}(h_c,-|\Delta x_c|)
+\]
+
+% (31)
+\[
+v_{b,k}=\mathrm{clip}(v_{\mathrm{proposal}},v_{b,k-1}-a_b\Delta t_c,v_{b,k-1}+a_b\Delta t_c),\quad a_b=0.005\ \mathrm{m/s^2}
+\]
+
+% (32)
+\[
+\ell=\Vert S(p_{b,xy}-p_{b,xy,0})\Vert,\quad r=0.020-\ell,\quad u=\max(|v_{b,k-1}|,\Vert S v_{\mathrm{odom},xy}\Vert)
+\]
+
+% (33)
+\[
+d_{\mathrm{reserve}}=\frac{u^2}{2a_b}+u(0.05+2\Delta t_c)
+\]
+
+% (34)
+\[
+\dot p^O=R\left(J_p\dot q+v_b^B+\omega_b^B\times p^B\right)
+\]
+
+% (35)
+\[
+v_{\mathrm{arm}}^B=R^Tv_d^O-v_b^B-\omega_b^B\times p^B
+\]
+
+% (36)
+\[
+v_{\mathrm{arm}}^B=(-1,0,1.5)^T\ \mathrm{mm/s}
+\]
+
+% (37)
+\[
+v_{x,\mathrm{cmd\ topic}}=\frac{v_{b,k}}{s_x},\qquad v_{y,\mathrm{cmd}}=0,\qquad w_{z,\mathrm{cmd}}=0
+\]
+
+% (38)
+\[
+s(u)=10u^3-15u^4+6u^5,\qquad I(u)=\int_0^u s(a)\,da=2.5u^4-3u^5+u^6
+\]
+
+% (39)
+\[
+v_c=\min(v_{\mathrm{set}},\sqrt{La_L/1.875}),\quad T_r=\frac{1.875v_c}{a_L},\quad T_c=\max(0,L/v_c-T_r)
+\]
+
+% (40)
+\[
+z(t)=v_cT_r I(u),\qquad \dot z(t)=v_c s(u)
+\]
+
+% (41)
+\[
+z(t)=0.5v_cT_r+v_cT_c+v_cT_r[u-I(u)],\qquad \dot z(t)=v_c[1-s(u)]
+\]
+
+% (42)
+\[
+\Delta p_i^W(t)=p_i^W(t)-p_i^W(t_0),\qquad e_{\mathrm{follow}}(t)=\Vert\Delta p_F^W(t)-\Delta p_L^W(t)\Vert_2
+\]

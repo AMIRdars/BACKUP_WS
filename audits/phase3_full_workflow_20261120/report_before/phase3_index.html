@@ -1,0 +1,95 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>AMIR Phase 3</title><style>body{font:16px sans-serif;max-width:1300px;margin:25px auto}img{width:100%}pre{white-space:pre-wrap}</style><h1>Phase 3: Xアーム先行・Y台車主軸</h1><p>実測判定: True / 検査 116/116</p><h2>Grip qualification and raw instantaneous force</h2><p>Qualification uses the unchanged native monitor: 8 N minimum with 0.3 s confirmation, immediate 26 N maximum; continuous contacts required. Raw short force dips are retained below. Instantaneous all-sample band and confirmed grip are separate results.</p><pre>{
+  "instantaneous_CSV_band": {
+    "leader_native_left_within_inherited_force_band": false,
+    "leader_native_right_within_inherited_force_band": false,
+    "follower_native_left_within_inherited_force_band": false,
+    "follower_native_right_within_inherited_force_band": false
+  },
+  "received_monitor_force_evidence": {
+    "passed": true,
+    "checks": {
+      "leader_confirmed_grip_observed": true,
+      "leader_confirmed_grip_trace_coverage": true,
+      "leader_confirmed_grip_archived_monitor_source": true,
+      "leader_confirmed_grip_healthy_holding_maintenance": true,
+      "leader_confirmed_grip_fresh_observer_clock": true,
+      "leader_confirmed_grip_continuous_bilateral_contact": true,
+      "leader_confirmed_grip_finite_force_no_overforce": true,
+      "leader_confirmed_grip_no_0_3s_confirmed_low_force": true,
+      "follower_confirmed_grip_observed": true,
+      "follower_confirmed_grip_trace_coverage": true,
+      "follower_confirmed_grip_archived_monitor_source": true,
+      "follower_confirmed_grip_healthy_holding_maintenance": true,
+      "follower_confirmed_grip_fresh_observer_clock": true,
+      "follower_confirmed_grip_continuous_bilateral_contact": true,
+      "follower_confirmed_grip_finite_force_no_overforce": true,
+      "follower_confirmed_grip_no_0_3s_confirmed_low_force": true
+    },
+    "metrics": {
+      "leader": {
+        "observer_clock_skew_range_s": [
+          -0.004000000000019099,
+          0.004000000000019099
+        ],
+        "monitor_samples": 5952,
+        "force_ranges_N": {
+          "left": [
+            0.34182795528882315,
+            18.454483285258707
+          ],
+          "right": [
+            2.424438339788537,
+            21.341337483104684
+          ]
+        },
+        "instantaneous_8_to_26N_all_samples": false,
+        "max_low_force_episode_s": 0.007999999999981355,
+        "low_force_episodes_sim_s": [
+          [
+            243.42800000000003,
+            243.436
+          ]
+        ],
+        "existing_loss_confirmation_s": 0.3
+      },
+      "follower": {
+        "observer_clock_skew_range_s": [
+          -0.004000000000019099,
+          0.004000000000019099
+        ],
+        "monitor_samples": 5953,
+        "force_ranges_N": {
+          "left": [
+            0.35476207364103224,
+            18.44858964228224
+          ],
+          "right": [
+            2.4238056165412507,
+            21.325918956323896
+          ]
+        },
+        "instantaneous_8_to_26N_all_samples": false,
+        "max_low_force_episode_s": 0.012000000000000455,
+        "low_force_episodes_sim_s": [
+          [
+            243.424,
+            243.436
+          ]
+        ],
+        "existing_loss_confirmation_s": 0.3
+      }
+    },
+    "scope": "existing native monitor 8N/0.3sim-s loss policy; immediate26N overforce; stricter continuous contact; no raw sample filtered"
+  }
+}</pre><p><a href="phase3_evidence.json">判定JSON</a> / <a href="timeseries.csv">時系列CSV</a> / <a href="phase3_measured.pdf">PDF</a></p><img src="phase3_measured.png"><h2>Actual wrist force / local admittance</h2><img src="phase3_wrench.png"><h2>Actual arm joints</h2><img src="phase3_joints.png"><h2>X台車補助の遷移（Y主軸とは独立）</h2><pre>[
+  {
+    "sim_time_s": 260.88,
+    "state": "BASE_ASSIST",
+    "e_arm_m": 0.04037669584338306
+  },
+  {
+    "sim_time_s": 268.02,
+    "state": "ARM_PRIORITY",
+    "e_arm_m": 0.01868084652233227
+  }
+]</pre><p>GTは評価のみ。フォロワーの入力は自身のF/T・関節・odom。停止後のGUI一時停止表示は把持耐久試験ではない。</p></html>

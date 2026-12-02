@@ -1,0 +1,41 @@
+[0.554s] WARNING:colcon.colcon_core.package_selection:Some selected packages are already built in one or more underlay workspaces:
+	'amir_description' is in: /home/dars5070/ros2_ws/install/amir_description
+If a package in a merged underlay workspace is overridden and it installs headers, then all packages in the overlay must sort their include directories by workspace order. Failure to do so may result in build failures or undefined behavior at run time.
+If the overridden package is used by another package in any underlay, then the overriding package in the overlay must be API and ABI compatible or undefined behavior at run time may occur.
+
+If you understand the risks and want to override a package anyways, add the following to the command line:
+	--allow-overriding amir_description
+
+This may be promoted to an error in a future release of colcon-override-check.
+Starting >>> amir_description
+Starting >>> coop_transport_interfaces
+Starting >>> cooperative_transport_control
+Starting >>> mecanumrover3_bringup
+Starting >>> mecanumrover_description
+Starting >>> amir_compliance_control
+Starting >>> cooperative_transport_gazebo
+Starting >>> amir_follower_gazebo
+Starting >>> cooperative_rotation
+Starting >>> cooperative_transport_description
+Finished <<< mecanumrover_description [0.59s]
+Finished <<< cooperative_transport_description [0.59s]
+Finished <<< amir_description [0.63s]
+Finished <<< coop_transport_interfaces [1.32s]
+Starting >>> coop_transport_bt
+Starting >>> coop_transport_controller
+Finished <<< cooperative_rotation [1.31s]
+Finished <<< amir_compliance_control [1.53s]
+Finished <<< cooperative_transport_control [1.55s]
+Finished <<< coop_transport_controller [1.17s]
+Finished <<< amir_follower_gazebo [6.48s]
+Finished <<< mecanumrover3_bringup [8.42s]
+Starting >>> amir_gazebo
+Finished <<< amir_gazebo [0.08s]
+Finished <<< cooperative_transport_gazebo [9.13s]
+Starting >>> amir_transport_world
+Finished <<< amir_transport_world [0.07s]
+Finished <<< coop_transport_bt [9.82s]
+Starting >>> cooperative_transport_bringup
+Finished <<< cooperative_transport_bringup [0.17s]
+
+Summary: 15 packages finished [11.7s]

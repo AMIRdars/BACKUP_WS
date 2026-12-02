@@ -1,0 +1,827 @@
+[INFO] [launch]: All log files can be found below /home/dars5070/.ros/log/2026-12-02-22-44-28-282957-dars5070-Katana-15-HX-B14WGK-913863
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: Z experiment output: /home/dars5070/ros2_humble_ws/audits/gazebosim_commands_20261202/z_arm_only_micro/case
+[INFO] [python3-1]: process started with pid [913865]
+[python3-1] Z_PROGRESS {"scope": "read-only evaluation; GT never sent to follower", "sim_time": 133.304, "phase": "leader_translation", "progress_fraction": 0.0, "displacement_xyz_m": {"leader": [0.0, 0.0, 0.0], "follower": [0.0, 0.0, 0.0], "object": [0.0, 0.0, 0.0]}, "h_up_m": null, "h_down_m": null, "mode": "ARM_ONLY", "follower_base_cmd_x": 0.0, "reason": ""}
+[python3-1] Z_PROGRESS {"scope": "read-only evaluation; GT never sent to follower", "sim_time": 137.472, "phase": "leader_translation", "progress_fraction": 0.28807793692264827, "displacement_xyz_m": {"leader": [-9.089567429843015e-07, -3.2415709632814947e-09, 0.0018241475775963023], "follower": [9.461332753923912e-07, -7.141690670099344e-09, 0.0010697588137997815], "object": [-1.4324601672265037e-06, 5.3904991991956075e-09, 0.0014403896846132414]}, "h_up_m": null, "h_down_m": null, "mode": "ARM_ONLY", "follower_base_cmd_x": 0.0, "reason": ""}
+[python3-1] Z_PROGRESS {"scope": "read-only evaluation; GT never sent to follower", "sim_time": 141.652, "phase": "leader_translation", "progress_fraction": 0.9410168007226049, "displacement_xyz_m": {"leader": [-1.8955011114041298e-06, -4.4608424927179656e-09, 0.0049146242039693755], "follower": [1.9418944955384987e-06, -9.351705566727621e-09, 0.004494739355835664], "object": [-3.528968175671996e-06, 1.0588515037646913e-08, 0.004705084003613025]}, "h_up_m": null, "h_down_m": null, "mode": "ARM_ONLY", "follower_base_cmd_x": 0.0, "reason": ""}
+[python3-1] STROKE_WAYPOINT {"leader_target_total_m": 0.005, "leader_odom_x_m": 0.11014634836909656, "follower_arm_actual_m": [-2.424949130386267e-12, -1.782843417710324e-16, 0.00480522136813033], "grasp_held": true, "sim_time_s": 144.848}
+[python3-1] Z_PROGRESS {"scope": "read-only evaluation; GT never sent to follower", "sim_time": 145.792, "phase": "HOLD", "progress_fraction": 0.9803852527428436, "displacement_xyz_m": {"leader": [-2.9229109725914526e-06, -1.0344205268062931e-08, 0.004999255687554549], "follower": [2.9337243626637033e-06, -9.972163195708485e-10, 0.004805613610809001], "object": [-4.158707639698449e-06, 1.6247508889801033e-08, 0.004901926263714218]}, "h_up_m": null, "h_down_m": null, "mode": "ARM_ONLY", "follower_base_cmd_x": 0.0, "reason": ""}
+[python3-1] GUI_PAUSED_REVIEW_READY: measured stop/grip verified, physics paused; GUI closes automatically after 30 wall seconds; Ctrl+C closes it earlier. /home/dars5070/ros2_humble_ws/audits/gazebosim_commands_20261202/z_arm_only_micro/case/trial
+[python3-1] GUI_REVIEW_TIMEOUT: 30 wall seconds elapsed; closing owned GUI clients.
+[python3-1] {
+[python3-1]   "passed": true,
+[python3-1]   "stage": "AF-2",
+[python3-1]   "fault": "none",
+[python3-1]   "native_arm_stroke": true,
+[python3-1]   "follower_control_rate_hz": 50.0,
+[python3-1]   "kinematics_cache_enabled": true,
+[python3-1]   "observer_history_format": "shared_schema_values_v1",
+[python3-1]   "dual_arm_only": true,
+[python3-1]   "phase3_extended_travel": false,
+[python3-1]   "xy_phase2": false,
+[python3-1]   "xy_phase3": false,
+[python3-1]   "phase": 1,
+[python3-1]   "leader_base_world_xy_m": [
+[python3-1]     0.0,
+[python3-1]     0.0
+[python3-1]   ],
+[python3-1]   "dual_arm_return": false,
+[python3-1]   "dual_arm_xy": false,
+[python3-1]   "requested_world_xy_m": null,
+[python3-1]   "follower_tracking_tolerance_m": 0.01,
+[python3-1]   "dual_arm_stiffness_n_m": 0.0,
+[python3-1]   "native_contact_cfm": null,
+[python3-1]   "simulation_profile": "lightweight",
+[python3-1]   "leader_push_speed_m_s": 0.001,
+[python3-1]   "leader_push_distance_m": 0.005,
+[python3-1]   "leader_arm_signed_strokes_m": [
+[python3-1]     0.005
+[python3-1]   ],
+[python3-1]   "grasp_fixture": "native friction contact",
+[python3-1]   "follower_base_fixture": false,
+[python3-1]   "z_experiment": {
+[python3-1]     "phase": "1C",
+[python3-1]     "simulation_profile": "lightweight",
+[python3-1]     "displacement_xyz_m": [
+[python3-1]       0.0,
+[python3-1]       0.0,
+[python3-1]       0.005
+[python3-1]     ],
+[python3-1]     "speed_m_s": 0.001,
+[python3-1]     "base_assist": false,
+[python3-1]     "reach_dry_run": false,
+[python3-1]     "reach_limited_upward_reference": false,
+[python3-1]     "early_assist_validation": false,
+[python3-1]     "return_to_start": false,
+[python3-1]     "top_hold_s": 2.0,
+[python3-1]     "return_speed_m_s": 0.001,
+[python3-1]     "return_step_m": 0.005,
+[python3-1]     "return_continuous": false,
+[python3-1]     "ascent_step_m": 0.0,
+[python3-1]     "ascent_ramp_enabled": false,
+[python3-1]     "grip_position_hold_validation": false,
+[python3-1]     "require_base_assist_observed": true,
+[python3-1]     "x_admittance_profile": {
+[python3-1]       "mass_kg": 2.0,
+[python3-1]       "damping_ns_m": 2.0,
+[python3-1]       "stiffness_n_m": 0.0
+[python3-1]     },
+[python3-1]     "scope": "supervised Gazebo micro-trial; not autonomous hardware operation",
+[python3-1]     "controller_parameters": {
+[python3-1]       "z_mass_kg": 2.0,
+[python3-1]       "z_damping_ns_m": 10.0,
+[python3-1]       "z_force_deadband_n": 0.003,
+[python3-1]       "z_speed_m_s": 0.002,
+[python3-1]       "z_acceleration_m_s2": 0.05,
+[python3-1]       "z_offset_limit_m": 0.03,
+[python3-1]       "z_margin_off_m": 0.03
+[python3-1]     }
+[python3-1]   },
+[python3-1]   "physical_base_approach": {
+[python3-1]     "passed": true,
+[python3-1]     "sim_start_s": 76.736,
+[python3-1]     "sim_stopped_s": 93.116,
+[python3-1]     "stop_before_grasp": true,
+[python3-1]     "peak_command_m_s": {
+[python3-1]       "leader": 0.015,
+[python3-1]       "follower": 0.015
+[python3-1]     },
+[python3-1]     "final_world_x_m": {
+[python3-1]       "leader": -1.0648412282994635,
+[python3-1]       "follower": 1.0648411143979573
+[python3-1]     },
+[python3-1]     "position_input_scope": "own base world pose during preparation only; publishers retired before ARM_ONLY",
+[python3-1]     "pose_service_calls": 0,
+[python3-1]     "sample_count": 7940
+[python3-1]   },
+[python3-1]   "preparation_final": {
+[python3-1]     "leader": {
+[python3-1]       "state": "HOLDING",
+[python3-1]       "reason": "",
+[python3-1]       "sim_time": 113.372,
+[python3-1]       "q": -0.6538344724219729,
+[python3-1]       "local_ready": true,
+[python3-1]       "command": -0.6538344503391919,
+[python3-1]       "arm_q": {
+[python3-1]         "Joint_4": 0.1999999998824095,
+[python3-1]         "Joint_3": -1.6000000000157335,
+[python3-1]         "Joint_5": 1.5707959999975747,
+[python3-1]         "Joint_1": 3.767673284996717e-15,
+[python3-1]         "Joint_2": 1.3999999999887154
+[python3-1]       },
+[python3-1]       "home_from_actual_urdf": {
+[python3-1]         "Joint_1": 0.0,
+[python3-1]         "Joint_2": 1.4,
+[python3-1]         "Joint_3": -1.6,
+[python3-1]         "Joint_4": 0.2,
+[python3-1]         "Joint_5": 1.570796
+[python3-1]       },
+[python3-1]       "own_sensors": {
+[python3-1]         "left_force": 17.13639222521483,
+[python3-1]         "right_force": 19.980847897533575,
+[python3-1]         "left_contact": true,
+[python3-1]         "right_contact": true
+[python3-1]       },
+[python3-1]       "mimic_healthy": true,
+[python3-1]       "measured_mimics": {
+[python3-1]         "left_inner_back_joint_mimic": -0.6538344747399599,
+[python3-1]         "right_outer_back_joint_mimic": -0.6538344741367665,
+[python3-1]         "left_outer_back_joint_mimic": -0.6538344741291893,
+[python3-1]         "right_inner_front_joint_mimic": -0.653834472611349,
+[python3-1]         "left_inner_front_joint_mimic": -0.6538344726880462
+[python3-1]       },
+[python3-1]       "sent_gripper_goals": 205,
+[python3-1]       "accepted_gripper_goals": 204,
+[python3-1]       "source_sha256": "f9297985443153eebe0e18c2f8c918d97e1d0f231411dfbf5b5db359301ee1d9",
+[python3-1]       "base_arm_deactivation_response": null,
+[python3-1]       "first_fault_context": {},
+[python3-1]       "simulation_only": true,
+[python3-1]       "normal_force_target_N": 20.0,
+[python3-1]       "force_limits_hardware_verified": false
+[python3-1]     },
+[python3-1]     "follower": {
+[python3-1]       "state": "HOLDING",
+[python3-1]       "reason": "",
+[python3-1]       "sim_time": 113.372,
+[python3-1]       "q": -0.6558189009193719,
+[python3-1]       "local_ready": true,
+[python3-1]       "command": -0.6558188929462742,
+[python3-1]       "arm_q": {
+[python3-1]         "Joint_4": 0.19999999985725175,
+[python3-1]         "Joint_3": -1.6000000000162449,
+[python3-1]         "Joint_5": 1.5707959999975714,
+[python3-1]         "Joint_1": 6.655966300920412e-16,
+[python3-1]         "Joint_2": 1.399999999988411
+[python3-1]       },
+[python3-1]       "home_from_actual_urdf": {
+[python3-1]         "Joint_1": 0.0,
+[python3-1]         "Joint_2": 1.4,
+[python3-1]         "Joint_3": -1.6,
+[python3-1]         "Joint_4": 0.2,
+[python3-1]         "Joint_5": 1.570796
+[python3-1]       },
+[python3-1]       "own_sensors": {
+[python3-1]         "left_force": 17.311267712422403,
+[python3-1]         "right_force": 20.27033232733852,
+[python3-1]         "left_contact": true,
+[python3-1]         "right_contact": true
+[python3-1]       },
+[python3-1]       "mimic_healthy": true,
+[python3-1]       "measured_mimics": {
+[python3-1]         "left_inner_back_joint_mimic": -0.6558189016240843,
+[python3-1]         "right_outer_back_joint_mimic": -0.6558189010156877,
+[python3-1]         "left_outer_back_joint_mimic": -0.655818901007869,
+[python3-1]         "right_inner_front_joint_mimic": -0.6558188994248713,
+[python3-1]         "left_inner_front_joint_mimic": -0.6558188996891949
+[python3-1]       },
+[python3-1]       "sent_gripper_goals": 202,
+[python3-1]       "accepted_gripper_goals": 202,
+[python3-1]       "source_sha256": "f9297985443153eebe0e18c2f8c918d97e1d0f231411dfbf5b5db359301ee1d9",
+[python3-1]       "base_arm_deactivation_response": null,
+[python3-1]       "first_fault_context": {},
+[python3-1]       "simulation_only": true,
+[python3-1]       "normal_force_target_N": 20.0,
+[python3-1]       "force_limits_hardware_verified": false
+[python3-1]     }
+[python3-1]   },
+[python3-1]   "premature_takeover_rejected": {
+[python3-1]     "leader": true,
+[python3-1]     "follower": true
+[python3-1]   },
+[python3-1]   "handoff": {
+[python3-1]     "preparation_processes_exited": true,
+[python3-1]     "preparation_arm_writers_absent": true,
+[python3-1]     "monitor_healthy": true,
+[python3-1]     "replacement_monitor_holding_before_preparation_retirement": true,
+[python3-1]     "no_gripper_open_or_reclose": true,
+[python3-1]     "sim_time": 113.456
+[python3-1]   },
+[python3-1]   "position_tracking_tolerance_m": 0.01,
+[python3-1]   "native_grasp_translation_guard_m": 0.01,
+[python3-1]   "completed_waypoints": [
+[python3-1]     {
+[python3-1]       "leader_target_total_m": 0.005,
+[python3-1]       "leader_odom_x_m": 0.11014634836909656,
+[python3-1]       "follower_arm_actual_m": [
+[python3-1]         -2.424949130386267e-12,
+[python3-1]         -1.782843417710324e-16,
+[python3-1]         0.00480522136813033
+[python3-1]       ],
+[python3-1]       "grasp_held": true,
+[python3-1]       "sim_time_s": 144.848
+[python3-1]     }
+[python3-1]   ],
+[python3-1]   "z_motion_window_end_sim_s": 146.848,
+[python3-1]   "z_stop_before_historical_review": {
+[python3-1]     "sim_time_s": 146.852,
+[python3-1]     "both_endpoints_safe_stop": true,
+[python3-1]     "both_base_commands_zero": true
+[python3-1]   },
+[python3-1]   "leader_pull_completed": true,
+[python3-1]   "leader_odom_peak_m_s": 0.014999999995358873,
+[python3-1]   "leader_command_peak_m_s": 0.0,
+[python3-1]   "leader_velocity_cap_m_s": 0.001,
+[python3-1]   "required_speed_fraction": 0.0,
+[python3-1]   "leader_odom_distance_m": -8.554268404736831e-14,
+[python3-1]   "payload_model_gt_displacement_xyz_m": [
+[python3-1]     -4.158707639698449e-06,
+[python3-1]     1.6247508889801033e-08,
+[python3-1]     0.004901926263714218
+[python3-1]   ],
+[python3-1]   "payload_model_gt_last_age_sim_s": 0.008000000000009777,
+[python3-1]   "payload_model_gt_last_receipt_age_sim_s": 0.008000000000009777,
+[python3-1]   "payload_model_gt_source_time_available": false,
+[python3-1]   "payload_model_gt_age_basis": "receipt in evaluator clock; zero TF source stamp is not reconstructed",
+[python3-1]   "z_motion_evidence": {
+[python3-1]     "passed": true,
+[python3-1]     "checks": {
+[python3-1]       "finite_measured_paths": true,
+[python3-1]       "leader_actual_arrival": true,
+[python3-1]       "follower_actual_arrival": true,
+[python3-1]       "object_actual_arrival": true,
+[python3-1]       "following_3D_inside_position_budget": true,
+[python3-1]       "follower_uses_measured_sensor": true,
+[python3-1]       "actual_Z_following_not_just_goal": true,
+[python3-1]       "measured_Fz_exceeds_configured_deadband": true,
+[python3-1]       "height_retained_during_hold": true
+[python3-1]     },
+[python3-1]     "end_displacements_m": {
+[python3-1]       "leader": [
+[python3-1]         -2.922871095600854e-06,
+[python3-1]         -1.0344205591173813e-08,
+[python3-1]         0.004999255205311415
+[python3-1]       ],
+[python3-1]       "follower": [
+[python3-1]         2.933722560216623e-06,
+[python3-1]         -9.972215185557407e-10,
+[python3-1]         0.004805720164627103
+[python3-1]       ],
+[python3-1]       "object": [
+[python3-1]         -4.158707639698449e-06,
+[python3-1]         1.6247508889801033e-08,
+[python3-1]         0.004901926263714218
+[python3-1]       ]
+[python3-1]     },
+[python3-1]     "max_following_error_m": 0.000834605476269648,
+[python3-1]     "assist_validation_profile": "normal",
+[python3-1]     "assist_observation_required": false,
+[python3-1]     "assist_observed": false,
+[python3-1]     "assist_qualification_checks": {},
+[python3-1]     "normal_15mm_assist_policy_qualified": false,
+[python3-1]     "scope": "measured Z transport; base-assist qualification requires observed activation, recovery and stop"
+[python3-1]   },
+[python3-1]   "leader_completed": true,
+[python3-1]   "follower_zero_command_samples": 13344,
+[python3-1]   "follower_max_abs_base_cmd": 0.0,
+[python3-1]   "cancelled": false,
+[python3-1]   "post_stop_controllers": {
+[python3-1]     "leader": {
+[python3-1]       "joint_state_broadcaster": "active",
+[python3-1]       "arm_controller": "inactive",
+[python3-1]       "gripper_controller": "active",
+[python3-1]       "mecanum_drive_controller": "inactive"
+[python3-1]     },
+[python3-1]     "follower": {
+[python3-1]       "joint_state_broadcaster": "active",
+[python3-1]       "arm_controller": "inactive",
+[python3-1]       "gripper_controller": "active",
+[python3-1]       "mecanum_drive_controller": "inactive"
+[python3-1]     }
+[python3-1]   },
+[python3-1]   "post_stop_joint_span_rad": {
+[python3-1]     "leader": [
+[python3-1]       1.019299964551606e-16,
+[python3-1]       5.193201424447125e-11,
+[python3-1]       7.14834857973301e-11,
+[python3-1]       4.344598292238544e-10,
+[python3-1]       6.0385030309362264e-12
+[python3-1]     ],
+[python3-1]     "follower": [
+[python3-1]       8.799637841083617e-18,
+[python3-1]       5.326938889993471e-11,
+[python3-1]       7.371325771998727e-11,
+[python3-1]       5.444539818988403e-10,
+[python3-1]       6.049383216577553e-12
+[python3-1]     ]
+[python3-1]   },
+[python3-1]   "post_stop_odom_twist": {
+[python3-1]     "leader": [
+[python3-1]       -4.1331481346368606e-15,
+[python3-1]       1.0115759842305991e-17,
+[python3-1]       -5.078845643006134e-17
+[python3-1]     ],
+[python3-1]     "follower": [
+[python3-1]       -4.002421279576042e-15,
+[python3-1]       1.0421342268970713e-17,
+[python3-1]       -2.073823447702681e-17
+[python3-1]     ]
+[python3-1]   },
+[python3-1]   "safe_stop_verified": true,
+[python3-1]   "base_stop_evidence": {
+[python3-1]     "leader": {
+[python3-1]       "odom_fresh": false,
+[python3-1]       "odom_age_sim_s": 0.7360000000000031,
+[python3-1]       "wheel_velocity_peak_rad_s": 5.382592033931915e-14,
+[python3-1]       "wheel_sample_age_sim_s": 0.004000000000003112,
+[python3-1]       "ground_truth_position_span_m": 0.0,
+[python3-1]       "ground_truth_receipt_age_sim_s": 0.0,
+[python3-1]       "base_controller_inactive": true,
+[python3-1]       "ground_truth_span_bound_m": 0.001,
+[python3-1]       "stopped": true
+[python3-1]     },
+[python3-1]     "follower": {
+[python3-1]       "odom_fresh": false,
+[python3-1]       "odom_age_sim_s": 0.7360000000000031,
+[python3-1]       "wheel_velocity_peak_rad_s": 5.303969892644555e-14,
+[python3-1]       "wheel_sample_age_sim_s": 0.004000000000003112,
+[python3-1]       "ground_truth_position_span_m": 0.0,
+[python3-1]       "ground_truth_receipt_age_sim_s": 0.0,
+[python3-1]       "base_controller_inactive": true,
+[python3-1]       "ground_truth_span_bound_m": 0.001,
+[python3-1]       "stopped": true
+[python3-1]     }
+[python3-1]   },
+[python3-1]   "grasp_held_after_stop": true,
+[python3-1]   "last_native_monitor": {
+[python3-1]     "leader": {
+[python3-1]       "state": "FAULT",
+[python3-1]       "reason": "shared emergency stop",
+[python3-1]       "sim_time": 147.58,
+[python3-1]       "ever_permitted": true,
+[python3-1]       "own_forces_N": {
+[python3-1]         "left": 17.11671038877427,
+[python3-1]         "right": 19.966614402200516
+[python3-1]       },
+[python3-1]       "own_contacts": {
+[python3-1]         "left": true,
+[python3-1]         "right": true
+[python3-1]       },
+[python3-1]       "positions": {
+[python3-1]         "front_left_joint": 1.4492941390070726,
+[python3-1]         "left_inner_front_joint_mimic": -0.653834456355918,
+[python3-1]         "right_inner_front_joint_mimic": -0.6538344562866597,
+[python3-1]         "left_outer_back_joint_mimic": -0.6538344578602242,
+[python3-1]         "right_outer_back_joint_mimic": -0.6538344578680455,
+[python3-1]         "left_inner_back_joint_mimic": -0.653834458531612,
+[python3-1]         "Gripper": -0.6538344578641442,
+[python3-1]         "Joint_4": 0.18409950254004637,
+[python3-1]         "back_left_joint": 1.449293974870429,
+[python3-1]         "Joint_3": -1.587178427711221,
+[python3-1]         "Joint_5": 1.570795999842443,
+[python3-1]         "Joint_1": -7.141994473041755e-16,
+[python3-1]         "front_right_joint": 1.4492941789424545,
+[python3-1]         "Joint_2": 1.403078913031022,
+[python3-1]         "back_right_joint": 1.4492939371315734
+[python3-1]       },
+[python3-1]       "healthy": true,
+[python3-1]       "readiness": "NOT_READY",
+[python3-1]       "first_fault_context": {
+[python3-1]         "sim_time": 146.848,
+[python3-1]         "reason": "shared emergency stop",
+[python3-1]         "source_ages_s": {
+[python3-1]           "left_contact": 0.02400000000000091,
+[python3-1]           "right_contact": 0.02400000000000091,
+[python3-1]           "joints": 0.004000000000019099,
+[python3-1]           "left": 0.008000000000009777,
+[python3-1]           "right": 0.008000000000009777
+[python3-1]         },
+[python3-1]         "source_ages_ns": {
+[python3-1]           "left_contact": 24000000,
+[python3-1]           "right_contact": 24000000,
+[python3-1]           "joints": 4000000,
+[python3-1]           "left": 8000000,
+[python3-1]           "right": 8000000
+[python3-1]         },
+[python3-1]         "receipt_ages_wall_s": {
+[python3-1]           "left_contact": 0.05623352501424961,
+[python3-1]           "right_contact": 0.05619076199945994,
+[python3-1]           "joints": 0.0023979540274012834,
+[python3-1]           "left": 0.011672093998640776,
+[python3-1]           "right": 0.011580868012970313
+[python3-1]         },
+[python3-1]         "clock_age_wall_s": 0.008075099001871422,
+[python3-1]         "maintenance_heartbeat_age_wall_s": 0.011509572010254487,
+[python3-1]         "maintenance_ready": true,
+[python3-1]         "joint_model_ok": true,
+[python3-1]         "forces_N": {
+[python3-1]           "left": 17.116702154267447,
+[python3-1]           "right": 19.966605659068044
+[python3-1]         },
+[python3-1]         "contacts": {
+[python3-1]           "left": true,
+[python3-1]           "right": true
+[python3-1]         }
+[python3-1]       },
+[python3-1]       "base_arm_deactivation_response": true,
+[python3-1]       "arm_motion_publisher_count": 0,
+[python3-1]       "maintenance_required": true,
+[python3-1]       "maintenance_ready": false,
+[python3-1]       "maintenance_heartbeat_age_wall_s": 0.0041372439882252365,
+[python3-1]       "source_sha256": "4ebb209c0be4de6d6d9f1c72b8451709dd665e23d631a7e8ba62edb089efdc76",
+[python3-1]       "simulation_only": true
+[python3-1]     },
+[python3-1]     "follower": {
+[python3-1]       "state": "FAULT",
+[python3-1]       "reason": "shared emergency stop",
+[python3-1]       "sim_time": 147.584,
+[python3-1]       "ever_permitted": true,
+[python3-1]       "own_forces_N": {
+[python3-1]         "left": 17.314367547950138,
+[python3-1]         "right": 20.267981065937075
+[python3-1]       },
+[python3-1]       "own_contacts": {
+[python3-1]         "left": true,
+[python3-1]         "right": true
+[python3-1]       },
+[python3-1]       "positions": {
+[python3-1]         "front_left_joint": 1.4492956335564136,
+[python3-1]         "left_inner_front_joint_mimic": -0.6558188992158657,
+[python3-1]         "right_inner_front_joint_mimic": -0.6558188989570352,
+[python3-1]         "left_outer_back_joint_mimic": -0.6558189005404225,
+[python3-1]         "right_outer_back_joint_mimic": -0.6558189005482431,
+[python3-1]         "left_inner_back_joint_mimic": -0.6558189011767381,
+[python3-1]         "Gripper": -0.655818900544338,
+[python3-1]         "Joint_4": 0.18471515984536765,
+[python3-1]         "back_left_joint": 1.449295443109951,
+[python3-1]         "Joint_3": -1.5876795807372013,
+[python3-1]         "Joint_5": 1.570795999974939,
+[python3-1]         "Joint_1": -3.6350461791232857e-16,
+[python3-1]         "front_right_joint": 1.44929567251357,
+[python3-1]         "Joint_2": 1.4029644182138403,
+[python3-1]         "back_right_joint": 1.4492954042853434
+[python3-1]       },
+[python3-1]       "healthy": true,
+[python3-1]       "readiness": "NOT_READY",
+[python3-1]       "first_fault_context": {
+[python3-1]         "sim_time": 146.848,
+[python3-1]         "reason": "shared emergency stop",
+[python3-1]         "source_ages_s": {
+[python3-1]           "left": 0.008000000000009777,
+[python3-1]           "right": 0.008000000000009777,
+[python3-1]           "joints": 0.004000000000019099,
+[python3-1]           "left_contact": 0.02400000000000091,
+[python3-1]           "right_contact": 0.02400000000000091
+[python3-1]         },
+[python3-1]         "source_ages_ns": {
+[python3-1]           "left": 8000000,
+[python3-1]           "right": 8000000,
+[python3-1]           "joints": 4000000,
+[python3-1]           "left_contact": 24000000,
+[python3-1]           "right_contact": 24000000
+[python3-1]         },
+[python3-1]         "receipt_ages_wall_s": {
+[python3-1]           "left": 0.01259272001334466,
+[python3-1]           "right": 0.012524337013019249,
+[python3-1]           "joints": 0.0027554790140129626,
+[python3-1]           "left_contact": 0.05640762302209623,
+[python3-1]           "right_contact": 0.05634663300588727
+[python3-1]         },
+[python3-1]         "clock_age_wall_s": 0.0005501139967236668,
+[python3-1]         "maintenance_heartbeat_age_wall_s": 0.0191434099979233,
+[python3-1]         "maintenance_ready": true,
+[python3-1]         "joint_model_ok": true,
+[python3-1]         "forces_N": {
+[python3-1]           "left": 17.314395497669402,
+[python3-1]           "right": 20.26800953227262
+[python3-1]         },
+[python3-1]         "contacts": {
+[python3-1]           "left": true,
+[python3-1]           "right": true
+[python3-1]         }
+[python3-1]       },
+[python3-1]       "base_arm_deactivation_response": true,
+[python3-1]       "arm_motion_publisher_count": 0,
+[python3-1]       "maintenance_required": true,
+[python3-1]       "maintenance_ready": false,
+[python3-1]       "maintenance_heartbeat_age_wall_s": 0.018547762010712177,
+[python3-1]       "source_sha256": "4ebb209c0be4de6d6d9f1c72b8451709dd665e23d631a7e8ba62edb089efdc76",
+[python3-1]       "simulation_only": true
+[python3-1]     }
+[python3-1]   },
+[python3-1]   "last_native_maintenance": {
+[python3-1]     "follower": {
+[python3-1]       "state": "FAULT",
+[python3-1]       "reason": "shared emergency stop",
+[python3-1]       "tick_gap_wall_s": 0.019899767998140305,
+[python3-1]       "enabled": false,
+[python3-1]       "sim_time": 147.584,
+[python3-1]       "sent_goals": 0,
+[python3-1]       "accepted_goals": 0,
+[python3-1]       "last_command_rad": -0.6558189005478567,
+[python3-1]       "last_command_sim_s": null,
+[python3-1]       "initial_held_position_rad": -0.6558189005478567,
+[python3-1]       "low_force_since_sim_s": null,
+[python3-1]       "hold_safe_force_imbalance": true,
+[python3-1]       "first_fault_context": {
+[python3-1]         "sim_time": 146.848,
+[python3-1]         "monitor_sim_time": 146.84,
+[python3-1]         "monitor_receipt_age_wall_s": 0.019934453011956066,
+[python3-1]         "monitor_healthy": true,
+[python3-1]         "clock_receipt_age_wall_s": 0.01916843801154755,
+[python3-1]         "permit_receipt_age_wall_s": 0.013000353006646037
+[python3-1]       },
+[python3-1]       "source_sha256": "6d49f9c4ff2c14c5d06660b8acd1d5d4895552c2729fe0e0ad00267ce167db04",
+[python3-1]       "simulation_only": true
+[python3-1]     },
+[python3-1]     "leader": {
+[python3-1]       "state": "FAULT",
+[python3-1]       "reason": "shared emergency stop",
+[python3-1]       "tick_gap_wall_s": 0.020014190988149494,
+[python3-1]       "enabled": false,
+[python3-1]       "sim_time": 147.58,
+[python3-1]       "sent_goals": 0,
+[python3-1]       "accepted_goals": 0,
+[python3-1]       "last_command_rad": -0.6538344583240686,
+[python3-1]       "last_command_sim_s": null,
+[python3-1]       "initial_held_position_rad": -0.6538344583240686,
+[python3-1]       "low_force_since_sim_s": null,
+[python3-1]       "hold_safe_force_imbalance": true,
+[python3-1]       "first_fault_context": {
+[python3-1]         "sim_time": 146.848,
+[python3-1]         "monitor_sim_time": 146.84400000000002,
+[python3-1]         "monitor_receipt_age_wall_s": 0.007649350009160116,
+[python3-1]         "monitor_healthy": true,
+[python3-1]         "clock_receipt_age_wall_s": 0.01221348499529995,
+[python3-1]         "permit_receipt_age_wall_s": 0.01272414400591515
+[python3-1]       },
+[python3-1]       "source_sha256": "6d49f9c4ff2c14c5d06660b8acd1d5d4895552c2729fe0e0ad00267ce167db04",
+[python3-1]       "simulation_only": true
+[python3-1]     }
+[python3-1]   },
+[python3-1]   "native_stop_grasp_basis": "fresh bilateral finger contact and 8..26N inherited grip band; latched FAULT/detached does not mean physical release",
+[python3-1]   "gripper_hold_verified": true,
+[python3-1]   "final_safety": {
+[python3-1]     "armed": false,
+[python3-1]     "pending_arm": false,
+[python3-1]     "fault": "requested stop",
+[python3-1]     "ready": false,
+[python3-1]     "reason": "leader: local grasp detached"
+[python3-1]   },
+[python3-1]   "final_endpoints": {
+[python3-1]     "follower": {
+[python3-1]       "state": "SAFE_STOP",
+[python3-1]       "reason": "shared emergency stop",
+[python3-1]       "local_ready": false,
+[python3-1]       "local_reason": "local actuator acknowledgement not ready",
+[python3-1]       "role": "ARM_ONLY",
+[python3-1]       "prepared": true,
+[python3-1]       "homed": true,
+[python3-1]       "accepted_goals": 0,
+[python3-1]       "rejected_goals": 0,
+[python3-1]       "completed_goals": 0,
+[python3-1]       "last_rejection": "",
+[python3-1]       "command_vx": 0.0,
+[python3-1]       "command_vy": 0.0,
+[python3-1]       "command_wz": 0.0,
+[python3-1]       "sim_time": 147.58
+[python3-1]     },
+[python3-1]     "leader": {
+[python3-1]       "state": "SAFE_STOP",
+[python3-1]       "reason": "shared emergency stop",
+[python3-1]       "local_ready": false,
+[python3-1]       "local_reason": "local actuator acknowledgement not ready",
+[python3-1]       "role": "leader",
+[python3-1]       "prepared": true,
+[python3-1]       "homed": true,
+[python3-1]       "accepted_goals": 1,
+[python3-1]       "rejected_goals": 0,
+[python3-1]       "completed_goals": 1,
+[python3-1]       "last_rejection": "",
+[python3-1]       "command_vx": 0.0,
+[python3-1]       "command_vy": 0.0,
+[python3-1]       "command_wz": 0.0,
+[python3-1]       "sim_time": 147.58
+[python3-1]     }
+[python3-1]   },
+[python3-1]   "final_grasp": {
+[python3-1]     "leader": "detached",
+[python3-1]     "follower": "detached"
+[python3-1]   },
+[python3-1]   "rows": 9748,
+[python3-1]   "final_gate_debug": {
+[python3-1]     "leader": {
+[python3-1]       "sim_time": 147.58,
+[python3-1]       "coherent_sensor_history": true,
+[python3-1]       "simulation_source_watchdog": true,
+[python3-1]       "coherent_sample_stamps_s": {
+[python3-1]         "Joint_2": 146.84,
+[python3-1]         "Joint_5": 146.84,
+[python3-1]         "joints": 146.848,
+[python3-1]         "Joint_4": 146.84,
+[python3-1]         "Joint_3": 146.84,
+[python3-1]         "encoder": 146.848,
+[python3-1]         "Joint_1": 146.84
+[python3-1]       },
+[python3-1]       "active": false,
+[python3-1]       "fault": "local grasp detached",
+[python3-1]       "reason": "local grasp heartbeat missing/detached",
+[python3-1]       "first_fault_context": {
+[python3-1]         "sim_time": 146.852,
+[python3-1]         "reason": "local grasp detached",
+[python3-1]         "sample_stamps_s": {
+[python3-1]           "Joint_5": 146.84,
+[python3-1]           "Joint_2": 146.84,
+[python3-1]           "Joint_1": 146.84,
+[python3-1]           "Joint_3": 146.84,
+[python3-1]           "Joint_4": 146.84,
+[python3-1]           "joints": 146.848,
+[python3-1]           "encoder": 146.848
+[python3-1]         },
+[python3-1]         "sample_wall_ages_s": {
+[python3-1]           "Joint_5": 0.02378017798764631,
+[python3-1]           "Joint_2": 0.023972964991116896,
+[python3-1]           "Joint_1": 0.0240685929893516,
+[python3-1]           "Joint_3": 0.02390943799400702,
+[python3-1]           "Joint_4": 0.023841085989261046,
+[python3-1]           "joints": 0.003946921991882846,
+[python3-1]           "encoder": 0.0036732629814650863
+[python3-1]         }
+[python3-1]       },
+[python3-1]       "tick_gap_wall_s": 0.020168571994872764,
+[python3-1]       "servo_streaming_model_enabled": false,
+[python3-1]       "servo_reference_URDF_velocity_ratio_peak": 0.0,
+[python3-1]       "reaction_torque_Nm": [
+[python3-1]         3.1637478903064986e-07,
+[python3-1]         4.579377849761135,
+[python3-1]         3.602795093278566,
+[python3-1]         0.3860694832840939,
+[python3-1]         0.005503973588524726
+[python3-1]       ],
+[python3-1]       "peak_reaction_torque_Nm": [
+[python3-1]         0.013312243233178303,
+[python3-1]         4.6173617614588025,
+[python3-1]         3.6431347309774003,
+[python3-1]         0.40483489813652646,
+[python3-1]         0.021692864519810787
+[python3-1]       ],
+[python3-1]       "effort_limit_Nm": [
+[python3-1]         33.0,
+[python3-1]         22.0,
+[python3-1]         26.0,
+[python3-1]         13.0,
+[python3-1]         4.0
+[python3-1]       ]
+[python3-1]     },
+[python3-1]     "follower": {
+[python3-1]       "sim_time": 147.58,
+[python3-1]       "coherent_sensor_history": true,
+[python3-1]       "simulation_source_watchdog": true,
+[python3-1]       "coherent_sample_stamps_s": {
+[python3-1]         "Joint_3": 146.84,
+[python3-1]         "Joint_1": 146.84,
+[python3-1]         "Joint_5": 146.84,
+[python3-1]         "encoder": 146.844,
+[python3-1]         "joints": 146.844,
+[python3-1]         "Joint_2": 146.84,
+[python3-1]         "Joint_4": 146.84
+[python3-1]       },
+[python3-1]       "active": false,
+[python3-1]       "fault": "local grasp detached",
+[python3-1]       "reason": "local grasp heartbeat missing/detached",
+[python3-1]       "first_fault_context": {
+[python3-1]         "sim_time": 146.852,
+[python3-1]         "reason": "local grasp detached",
+[python3-1]         "sample_stamps_s": {
+[python3-1]           "Joint_1": 146.84,
+[python3-1]           "Joint_2": 146.84,
+[python3-1]           "Joint_3": 146.84,
+[python3-1]           "Joint_4": 146.84,
+[python3-1]           "Joint_5": 146.84,
+[python3-1]           "encoder": 146.848,
+[python3-1]           "joints": 146.852
+[python3-1]         },
+[python3-1]         "sample_wall_ages_s": {
+[python3-1]           "Joint_1": 0.03231844800757244,
+[python3-1]           "Joint_2": 0.032168392004678026,
+[python3-1]           "Joint_3": 0.03206950399908237,
+[python3-1]           "Joint_4": 0.0319793279923033,
+[python3-1]           "Joint_5": 0.031892366998363286,
+[python3-1]           "encoder": 0.009203755995258689,
+[python3-1]           "joints": 0.0010096530022565275
+[python3-1]         }
+[python3-1]       },
+[python3-1]       "tick_gap_wall_s": 0.01980104501126334,
+[python3-1]       "servo_streaming_model_enabled": false,
+[python3-1]       "servo_reference_URDF_velocity_ratio_peak": 0.0,
+[python3-1]       "reaction_torque_Nm": [
+[python3-1]         6.724026226376316e-08,
+[python3-1]         4.689436102158896,
+[python3-1]         3.7066387975170945,
+[python3-1]         0.4586035297969092,
+[python3-1]         0.00551871020199775
+[python3-1]       ],
+[python3-1]       "peak_reaction_torque_Nm": [
+[python3-1]         0.009639569979733852,
+[python3-1]         4.709976715155931,
+[python3-1]         3.7458807864797024,
+[python3-1]         0.4631074757913993,
+[python3-1]         0.021677822371167173
+[python3-1]       ],
+[python3-1]       "effort_limit_Nm": [
+[python3-1]         33.0,
+[python3-1]         22.0,
+[python3-1]         26.0,
+[python3-1]         13.0,
+[python3-1]         4.0
+[python3-1]       ]
+[python3-1]     }
+[python3-1]   },
+[python3-1]   "final_interlock_debug": {
+[python3-1]     "leader": {
+[python3-1]       "robot": "leader",
+[python3-1]       "ready": false,
+[python3-1]       "fault": "local safety gate not ready",
+[python3-1]       "reason": "local safety gate not ready",
+[python3-1]       "active": false,
+[python3-1]       "sequence": 4074,
+[python3-1]       "base_zero_only": true,
+[python3-1]       "request_writer_name": "leader_trajectory_node",
+[python3-1]       "ages_wall_s": {
+[python3-1]         "joint": 0.009231046977220103,
+[python3-1]         "clock": 0.008787210012087598,
+[python3-1]         "base": 0.001416819985024631,
+[python3-1]         "relay": 0.01940306299366057,
+[python3-1]         "gate": 0.0007612489862367511,
+[python3-1]         "audit": 0.03141782901366241
+[python3-1]       },
+[python3-1]       "arm_deliveries": 1623
+[python3-1]     },
+[python3-1]     "follower": {
+[python3-1]       "robot": "follower",
+[python3-1]       "ready": false,
+[python3-1]       "fault": "local safety gate not ready",
+[python3-1]       "reason": "local safety gate not ready",
+[python3-1]       "active": false,
+[python3-1]       "sequence": 4067,
+[python3-1]       "base_zero_only": true,
+[python3-1]       "request_writer_name": "follower_arm_only",
+[python3-1]       "ages_wall_s": {
+[python3-1]         "joint": 0.004946189990732819,
+[python3-1]         "clock": 0.004375124990474433,
+[python3-1]         "base": 0.008434785006102175,
+[python3-1]         "relay": 0.019159210001816973,
+[python3-1]         "gate": 0.008558410016121343,
+[python3-1]         "audit": 0.0065791470115073025
+[python3-1]       },
+[python3-1]       "arm_deliveries": 745
+[python3-1]     }
+[python3-1]   },
+[python3-1]   "z_observer_alignment": {
+[python3-1]     "source_past_bounds_s": {
+[python3-1]       "leader_joint": 0.05,
+[python3-1]       "leader_wrench": 0.05,
+[python3-1]       "leader_odom": 0.05,
+[python3-1]       "follower_joint": 0.05,
+[python3-1]       "follower_wrench": 0.05,
+[python3-1]       "follower_odom": 0.05,
+[python3-1]       "filtered_wrench": 0.05,
+[python3-1]       "leader_GT_receipt": 0.1,
+[python3-1]       "follower_GT_receipt": 0.1,
+[python3-1]       "cooperative_payload_GT_receipt": 0.1
+[python3-1]     },
+[python3-1]     "source_future_bound_s": 0.02,
+[python3-1]     "max_valid_gap_bound_s": 0.05,
+[python3-1]     "alignment_wall_timeout_s": 0.15,
+[python3-1]     "valid_samples": 1593,
+[python3-1]     "alignment_waits": 0,
+[python3-1]     "deferred_raw_snapshots": 0,
+[python3-1]     "max_wait_wall_s": 0.0,
+[python3-1]     "max_wait_sim_s": 0.0,
+[python3-1]     "max_valid_gap_sim_s": 0.012000000000000455,
+[python3-1]     "deferred_raw_inputs": "z_observer_unaligned.jsonl",
+[python3-1]     "deferred_event_index": "events.jsonl: z_observer_alignment_pending",
+[python3-1]     "scope": "wait for coherent inputs before assembling CSV rows; no timestamp changes/interpolation"
+[python3-1]   },
+[python3-1]   "requested_distance_m": 0.005,
+[python3-1]   "direction": "forward",
+[python3-1]   "signed_leader_goal_m": 0.005,
+[python3-1]   "timeseries_export_wall_s": 1.6445737089961767,
+[python3-1]   "local_trace_export_wall_s": 0.6314405750017613,
+[python3-1]   "observer_history_schemas": {
+[python3-1]     "timeseries": 26,
+[python3-1]     "events": 1
+[python3-1]   },
+[python3-1]   "gui_review_duration_s": 30.0,
+[python3-1]   "gui_review_evaluation_passed": true,
+[python3-1]   "gui_review_fresh_grasp_verified": true,
+[python3-1]   "gui_review_physics_paused": true,
+[python3-1]   "paused_review_recorder_subscriptions": [
+[python3-1]     "/clock"
+[python3-1]   ],
+[python3-1]   "gui_hold_exit_reason": "TIMEOUT",
+[python3-1]   "gui_auto_close_signalled_pids": [
+[python3-1]     913881
+[python3-1]   ],
+[python3-1]   "gui_hold_monitor_completed": true,
+[python3-1]   "cleanup_escalations": [],
+[python3-1]   "remaining_owned_pids": [],
+[python3-1]   "recorder_executor": {
+[python3-1]     "mode": "persistent_single_threaded_Z_recorder",
+[python3-1]     "node_additions": 1,
+[python3-1]     "node_removals": 1,
+[python3-1]     "spin_calls": 573311,
+[python3-1]     "closed": true
+[python3-1]   }
+[python3-1] }
+[INFO] [python3-1]: process has finished cleanly [pid 913865]

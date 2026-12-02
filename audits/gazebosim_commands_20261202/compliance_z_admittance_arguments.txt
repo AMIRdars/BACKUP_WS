@@ -1,0 +1,157 @@
+Arguments (pass arguments as '<name>:=<value>'):
+
+    'workspace_directory':
+        no description given
+        (default: '/home/dars5070/ros2_humble_ws')
+
+    'simulation_profile':
+        lightweight: no unused rendering sensor system, shadows or duplicate raw contact bridges; physical models unchanged. Valid choices are: ['baseline', 'lightweight']
+        (default: 'lightweight')
+
+    'z_phase':
+        One of: ['1C', '2A', '2B', '2C', '3']
+        (default: '1C')
+
+    'enable_base_assist':
+        One of: ['false', 'true']
+        (default: 'false')
+
+    'reach_limited_upward_reference':
+        Explicit 2B/2C upward extension <=250mm after micro qualification; local IK bounds replace the initial upper clamp. Valid choices are: ['false', 'true']
+        (default: 'false')
+
+    'z_distance_m':
+        no description given
+        (default: '.005')
+
+    'preparation_profile':
+        fast: reuse exact model/controller-qualified unloaded calibration after fresh live checks; full on cache mismatch. Valid choices are: ['full', 'fast']
+        (default: 'full')
+
+    'preparation_cache_directory':
+        no description given
+        (default: 'auto')
+
+    'z_motion_order':
+        down_up: descend within offline native IK reserve, then return to initial height; distance auto selects the reserved limit. Valid choices are: ['up_down', 'down_up']
+        (default: 'up_down')
+
+    'z_return_to_start':
+        After upward arrival and base stop, lower to the initial leader height; keep grasp and follower force reference. Valid choices are: ['false', 'true']
+        (default: 'false')
+
+    'z_top_hold_s':
+        Simulation seconds at the top before lowering (2..10)
+        (default: '2.0')
+
+    'z_return_speed_m_s':
+        auto: min(upward speed, 0.001 m/s); explicit value must not exceed upward speed
+        (default: 'auto')
+
+    'z_return_step_m':
+        Lower in 1..5mm segments, settling local follower velocity after each segment
+        (default: '0.005')
+
+    'z_return_continuous':
+        Opt-in pure-Z round trip: one preflighted return with velocity ramps, live guards and endpoint settling. Valid choices are: ['false', 'true']
+        (default: 'false')
+
+    'z_ascent_step_m':
+        Opt-in round trip: 1..5mm upward segments with local settling; zero preserves the original ascent
+        (default: '0.0')
+
+    'z_ascent_ramp_enabled':
+        Opt-in pure-Z round trip: continuous ascent with the existing bounded quintic velocity ramps; requires ascent_step=0. Valid choices are: ['false', 'true']
+        (default: 'false')
+
+    'z_grip_position_hold_validation':
+        Pure-Z round-trip diagnostic only: suppress closing corrections after native grasp, keeping all contact/force stops. Valid choices are: ['false', 'true']
+        (default: 'false')
+
+    'z_require_base_assist_observed':
+        Expanded 2C round trip: true exercises actual base assist; false permits arm-only completion only when every upward margin stays above onset. Valid choices are: ['false', 'true']
+        (default: 'true')
+
+    'x_distance_m':
+        no description given
+        (default: '0.0')
+
+    'speed_m_s':
+        no description given
+        (default: '.001')
+
+    'x_mass_kg':
+        Retain the existing Phase 1 X admittance inertia
+        (default: '2.0')
+
+    'x_damping_ns_m':
+        Retain the existing Phase 1 X admittance drag
+        (default: '2.0')
+
+    'z_mass_kg':
+        no description given
+        (default: '2.0')
+
+    'z_damping_ns_m':
+        Supervised Gazebo micro-trial value; not a hardware rating
+        (default: '10.0')
+
+    'z_force_deadband_n':
+        Measured micro-trial profile; recheck stationary noise for new setups
+        (default: '0.003')
+
+    'z_max_speed_m_s':
+        no description given
+        (default: '.002')
+
+    'z_acceleration_m_s2':
+        Local Z admittance velocity slew limit (0 < value <= 0.05 m/s^2); raw F/T safety monitoring is unchanged
+        (default: '0.05')
+
+    'z_force_rate_limit_n_s':
+        Opt-in slew of admittance drive force; zero preserves legacy behavior. Measured F/T and safety limits stay unchanged
+        (default: '0.0')
+
+    'z_force_direction_confirmation':
+        Opt-in local reversal confirmation (5*M/D seconds) and fast restoring response; requires positive force slew, no peer input. Valid choices are: ['false', 'true']
+        (default: 'false')
+
+    'z_margin_off_m':
+        auto: 30mm initially, 20mm for the explicitly extended upward trial; must exceed 15mm
+        (default: 'auto')
+
+    'z_early_assist_validation':
+        Explicit <=20mm round-trip integration test using a larger measured reach reserve; does not qualify the normal 15mm policy. Valid choices are: ['false', 'true']
+        (default: 'false')
+
+    'z_margin_on_m':
+        no description given
+        (default: '0.015')
+
+    'z_reach_probe_step_m':
+        no description given
+        (default: '0.005')
+
+    'z_reach_probe_max_m':
+        no description given
+        (default: '0.060')
+
+    'headless':
+        One of: ['false', 'true']
+        (default: 'false')
+
+    'keep_gui_open':
+        One of: ['false', 'true']
+        (default: 'true')
+
+    'gui_nvidia_offload':
+        One of: ['false', 'true']
+        (default: 'true')
+
+    'ros_domain_id':
+        no description given
+        (default: '210')
+
+    'output_directory':
+        no description given
+        (default: '')

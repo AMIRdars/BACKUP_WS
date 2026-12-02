@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.8)
+project(amir_transport_world)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY config launch worlds DESTINATION share/${PROJECT_NAME})
+install(FILES README.md DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/generate_worlds.py scripts/audit_model.py scripts/observe_world.py scripts/run_gazebo.py
+                 scripts/spawn_amir.sh DESTINATION lib/${PROJECT_NAME})
+if(BUILD_TESTING)
+  find_package(ament_cmake_pytest REQUIRED)
+  ament_add_pytest_test(world_geometry test/test_world_geometry.py)
+endif()
+ament_package()

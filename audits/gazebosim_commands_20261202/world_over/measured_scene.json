@@ -1,0 +1,132 @@
+{
+  "scenario": "over",
+  "stage": "scene_and_stationary_robots_only",
+  "automatic_transport": false,
+  "grasp_verified": false,
+  "transport_success": null,
+  "samples": 297,
+  "latest": {
+    "sim_time_s": 23.602,
+    "wall_elapsed_s": 29.71282240698929,
+    "payload_x_m": -3.5000007033381326,
+    "payload_y_m": -7.229172180637053e-08,
+    "payload_z_m": 0.6499991282435534,
+    "payload_lowest_z_m": 0.6349989867945685,
+    "payload_pose_age_s": 0.0,
+    "over_required_lowest_z_m": 0.28,
+    "start_support_payload_contact": true,
+    "support_wrenches_present": false,
+    "all_robot_controllers_active": true,
+    "leader_joints_present": true,
+    "leader_ft_present": true,
+    "leader_finger_left_N": 0.22462037958888026,
+    "leader_finger_right_N": 0.22462037958888256,
+    "follower_joints_present": true,
+    "follower_ft_present": true,
+    "follower_finger_left_N": 0.22462037958844785,
+    "follower_finger_right_N": 0.2246203795884503
+  },
+  "controllers": {
+    "leader": {
+      "joint_state_broadcaster": "active",
+      "arm_controller": "active",
+      "gripper_controller": "active",
+      "mecanum_drive_controller": "active"
+    },
+    "follower": {
+      "joint_state_broadcaster": "active",
+      "arm_controller": "active",
+      "gripper_controller": "active",
+      "mecanum_drive_controller": "active"
+    }
+  },
+  "command_and_sensor_publishers": {
+    "/leader/rover_twist": [],
+    "/leader/arm_controller/joint_trajectory": [],
+    "/leader/mecanum_drive_controller/reference_unstamped": [
+      "/leader/rover_twist_relay_ign"
+    ],
+    "/leader/joint_states": [
+      "/leader/joint_state_broadcaster"
+    ],
+    "/leader/ft_sensor": [
+      "/leader/wrist_ft_bridge"
+    ],
+    "/follower/rover_twist": [],
+    "/follower/arm_controller/joint_trajectory": [],
+    "/follower/mecanum_drive_controller/reference_unstamped": [
+      "/follower/rover_twist_relay_ign"
+    ],
+    "/follower/joint_states": [
+      "/follower/joint_state_broadcaster"
+    ],
+    "/follower/ft_sensor": [
+      "/follower/wrist_ft_bridge"
+    ]
+  },
+  "support_contacts": {
+    "start_support": {
+      "payload_contact": true,
+      "reported_wrenches": [],
+      "receipt_sim_time_s": 23.602,
+      "force_frame_verified": false
+    }
+  },
+  "finger_contacts": {
+    "leader/left": false,
+    "leader/right": false,
+    "follower/left": false,
+    "follower/right": false
+  },
+  "model_poses": {
+    "cooperative_payload": {
+      "position": [
+        -3.5000007033381326,
+        -7.229172180637053e-08,
+        0.6499991282435534
+      ],
+      "quaternion": [
+        0.5000008852814377,
+        0.5000005782124387,
+        0.4999991350257444,
+        0.4999994014781545
+      ]
+    },
+    "leader": {
+      "position": [
+        -3.7000000296688635,
+        -1.0500124122328303,
+        -3.257159895715171e-07
+      ],
+      "quaternion": [
+        -9.506821175473732e-07,
+        9.506823256537284e-07,
+        0.7071069642699535,
+        0.707106598101816
+      ]
+    },
+    "follower": {
+      "position": [
+        -3.699999970331137,
+        1.0500124122328303,
+        -3.257159606905714e-07
+      ],
+      "quaternion": [
+        9.506822405629302e-07,
+        9.506820324562361e-07,
+        -0.7071065981017834,
+        0.7071069642699861
+      ]
+    }
+  },
+  "GT_scope": "read-only evaluation; no arm, base or grasp command publishers",
+  "GT_pose_age_basis": "receipt in evaluator sim clock; unstamped bridge input",
+  "unverified": [
+    "grasp_in_this_world",
+    "lifting",
+    "collision_free_swept_transport",
+    "placing",
+    "regrasp",
+    "support_force_frame"
+  ]
+}

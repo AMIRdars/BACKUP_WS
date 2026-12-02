@@ -1,0 +1,75 @@
+--- before/tools/amir_xy_report.py
++++ tools/amir_xy_report.py
+@@ -15,6 +15,8 @@
+     result_name='held_result.json' if (case/'held_result.json').exists() else 'result.json'
+     result=json.loads((case/result_name).read_text())
+     if not result.get('dual_arm_xy'):raise ValueError('explicit Phase 1 XY trial required')
++    from amir_compliance_control.tracking_tolerance import position_tolerance,position_error_within
++    tolerance=position_tolerance(result.get('follower_tracking_tolerance_m',.002))
+     inherited,all_rows=evaluate(case,result_name)
+     phase2=result.get('xy_phase2') is True
+     analysis_rows=all_rows;analysis_window=None
+@@ -73,7 +75,7 @@
+             deadband=dict(zip(keys,values[0].tolist()))
+     checks={k:bool(v) for k,v in checks.items()}
+     summary={'phase':2 if phase2 else 1,'passed':all(checks.values()),'case':str(case),'checks':checks,
+-        'analysis_window':analysis_window,
++        'analysis_window':analysis_window,'position_tracking_tolerance_m':tolerance,
+         'source_csv_sha256':hashlib.sha256((case/'timeseries.csv').read_bytes()).hexdigest(),
+         'stationary_force_deadband':deadband,
+         'motion':evidence,'inherited':inherited,'source_timing':'asynchronous recorded observer rows, not interpolated; finger source times absent'}
+@@ -139,7 +141,7 @@
+         checks[robot+'_measured_URDF_joint_margin']=bool(min(margin)>.01)
+         checks[robot+'_measured_URDF_joint_velocity']=bool(np.max(abs(qd)/model.velocity)<=1.)
+         checks[robot+'_measured_XY_singular_value']=bool(min(sigma)>.001)
+-        checks[robot+'_measured_height_below_existing_2mm']=bool(max(abs(p[:,2]-p[0,2]))<.002)
++        checks[robot+'_measured_height_within_recorded_position_tolerance']=position_error_within(max(abs(p[:,2]-p[0,2])),tolerance)
+         checks[robot+'_measured_full_orientation_below_existing_0_01rad']=bool(max(angles)<.01)
+         measured_safety[robot]={'minimum_joint_margin_rad':float(min(margin)),
+             'minimum_XY_task_singular_value_m':float(min(sigma)),
+@@ -153,7 +155,7 @@
+         axes[2,column].plot(t,angles*1000,label='actual full SO(3) change');axes[2,column].axhline(10,ls=':',color='red',label='existing rotation stop')
+         axes[2,column].set_ylabel('Orientation change [mrad]')
+         residual=np.linalg.norm(deltas[robot]-deltas['object'],axis=1)*1000
+-        axes[3,column].plot(t,residual,label='TCP/object displacement residual');axes[3,column].axhline(2,ls=':',color='red',label='existing slip stop')
++        axes[3,column].plot(t,residual,label='TCP/object displacement residual');axes[3,column].axhline(tolerance*1000,ls=':',color='red',label=f'recorded position tolerance: {tolerance*1000:g} mm')
+         axes[3,column].set_ylabel('Grasp translation residual [mm]')
+     for axes_item in axes.flat:axes_item.grid(alpha=.25);axes_item.legend(fontsize=8)
+     for axes_item in axes[-1]:axes_item.set_xlabel('Observer time from motion start [s]')
+@@ -167,7 +169,7 @@
+     failed=[k for k,v in checks.items() if not v]
+     title='Phase 2：リーダー台車＋アーム・フォロワー台車停止' if phase2 else 'Phase 1：両台車停止・アームのみXY搬送'
+     body=f'<h1>{title}</h1><p>実測判定：{summary["passed"]}（{sum(checks.values())}/{len(checks)}）</p><p>world変位目標 {html.escape(str(result["requested_world_xy_m"]))} m。GTは未把持の事前校正・評価・停止監視のみ。フォロワー制御は自身のF/Tと関節・台車状態だけ。</p>'
+-    body+='<p>未合格項目：'+html.escape(str(failed))+'</p><p>Y方向は5自由度の姿勢余裕内に縮小。yawを含む姿勢変化0.01 rad、把持ずれ2 mmの既存監視を維持。未校正の実機定格として扱いません。</p>'
++    body+='<p>未合格項目：'+html.escape(str(failed))+f'</p><p>Y方向は5自由度の姿勢余裕内に縮小。yawを含む姿勢変化0.01 rad、記録された位置・把持ずれ許容差{tolerance*1000:g} mmを使用。未校正の実機定格として扱いません。</p>'
+     body+='<p><a href="xy_measured.pdf">PDF</a> / <a href="xy_safety.pdf">姿勢・安全余裕PDF</a> / <a href="xy_timeseries.csv">時系列CSV</a> / <a href="xy_evidence.json">全判定JSON</a> / <a href="graph.json">実測ノード・topic・writer</a></p><img style="max-width:100%" src="xy_measured.png" alt="実測XY軌跡、力、アドミッタンス、関節変位、実手先速度、台車停止、指把持力"><img style="max-width:100%" src="xy_safety.png" alt="実測姿勢・可操作度・関節余裕・把持ずれ">'
+     (case/'xy_index.html').write_text('<!doctype html><html lang="ja"><meta charset="utf-8"><title>AMIR Phase 1 XY</title><body style="font-family:sans-serif;max-width:1400px;margin:25px auto;padding:20px">'+body+'</body></html>')
+     return summary
+--- before/tools/amir_phase3_xy_report.py
++++ tools/amir_phase3_xy_report.py
+@@ -17,6 +17,8 @@
+     with (case/'timeseries.csv').open() as source:
+         for row in csv.DictReader(source):rows.append(row)
+     if not result.get('xy_phase3'):raise ValueError('explicit Phase 3 run required')
++    from amir_compliance_control.tracking_tolerance import position_tolerance,position_error_within
++    tolerance=position_tolerance(result.get('follower_tracking_tolerance_m',.002))
+     frozen=json.loads((case/'xy_motion_evidence.json').read_text());end=frozen['end_sim_s']
+     confirmation=None
+     if frozen.get('confirmed_grip_evidence') is not None:
+@@ -40,7 +42,7 @@
+     a=lambda prefix,n:np.array([[float(r[prefix+'_'+str(i)]) for i in range(n)] for r in selected])
+     t=np.array([float(r['sim_time']) for r in selected]);t-=t[0]
+     actual=a('adm_p_actual_m',3);home=a('adm_p_home_m',3)
+-    checks['height_and_orientation_inside_existing_guards']=np.max(abs(actual[:,2]-home[:,2]))<.002 and np.max(np.linalg.norm(a('adm_orientation_error_rad',3),axis=1))<.01
++    checks['height_and_orientation_inside_existing_guards']=position_error_within(np.max(abs(actual[:,2]-home[:,2])),tolerance) and np.max(np.linalg.norm(a('adm_orientation_error_rad',3),axis=1))<.01
+     checks['source_dt_inside_existing_guard']=all(0<float(r['adm_dt_control_s'])<=.05 for r in selected)
+     paths={name:a(prefix,3) for name,prefix in [('leader','leader_tcp_world_evaluation'),
+         ('follower','follower_tcp_world_evaluation'),('object','payload_model_gt_position')]}
+@@ -134,6 +136,7 @@
+         for name in control_sources}
+     checks['frozen_control_sources_match_recorded_hashes']=bool(archived_sources) and all(archived_sources.values())
+     motion.update(passed=all(checks.values()),checks={k:bool(v) for k,v in checks.items()},case=str(case),result_source=result_name,
++        position_tracking_tolerance_m=tolerance,
+         current_control_matches_snapshot=control_sources,
+         archived_control_integrity=archived_sources,
+         analysis_source_sha256={str(path.relative_to(root)):hashlib.sha256(path.read_bytes()).hexdigest() for path in

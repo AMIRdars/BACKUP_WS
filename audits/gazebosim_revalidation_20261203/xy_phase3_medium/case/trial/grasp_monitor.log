@@ -1,0 +1,63 @@
+[INFO] [launch]: All log files can be found below /home/dars5070/.ros/log/2026-12-03-04-12-39-320197-dars5070-Katana-15-HX-B14WGK-16333
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [native_grasp_monitor-1]: process started with pid [16353]
+[INFO] [native_grasp_monitor-2]: process started with pid [16355]
+[INFO] [local_grip_maintenance-3]: process started with pid [16357]
+[INFO] [local_grip_maintenance-4]: process started with pid [16359]
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [local_grip_maintenance-4]: sending signal 'SIGINT' to process[local_grip_maintenance-4]
+[INFO] [local_grip_maintenance-3]: sending signal 'SIGINT' to process[local_grip_maintenance-3]
+[INFO] [native_grasp_monitor-2]: sending signal 'SIGINT' to process[native_grasp_monitor-2]
+[INFO] [native_grasp_monitor-1]: sending signal 'SIGINT' to process[native_grasp_monitor-1]
+[local_grip_maintenance-4] Traceback (most recent call last):
+[local_grip_maintenance-4]   File "/home/dars5070/ros2_humble_ws/install/amir_compliance_control/lib/amir_compliance_control/local_grip_maintenance", line 33, in <module>
+[local_grip_maintenance-4]     sys.exit(load_entry_point('amir-compliance-control', 'console_scripts', 'local_grip_maintenance')())
+[local_grip_maintenance-4]   File "/home/dars5070/ros2_humble_ws/build/amir_compliance_control/amir_compliance_control/grip_maintenance.py", line 244, in main
+[local_grip_maintenance-4]     node.destroy_node()
+[local_grip_maintenance-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1687, in destroy_node
+[local_grip_maintenance-4]     self.destroy_subscription(self._subscriptions[0])
+[local_grip_maintenance-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1583, in destroy_subscription
+[local_grip_maintenance-4]     subscription.destroy()
+[local_grip_maintenance-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/subscription.py", line 80, in destroy
+[local_grip_maintenance-4]     self.handle.destroy_when_not_in_use()
+[local_grip_maintenance-4] KeyboardInterrupt
+[local_grip_maintenance-3] Traceback (most recent call last):
+[local_grip_maintenance-3]   File "/home/dars5070/ros2_humble_ws/install/amir_compliance_control/lib/amir_compliance_control/local_grip_maintenance", line 33, in <module>
+[local_grip_maintenance-3]     sys.exit(load_entry_point('amir-compliance-control', 'console_scripts', 'local_grip_maintenance')())
+[local_grip_maintenance-3]   File "/home/dars5070/ros2_humble_ws/build/amir_compliance_control/amir_compliance_control/grip_maintenance.py", line 244, in main
+[native_grasp_monitor-2] Traceback (most recent call last):
+[native_grasp_monitor-2]   File "/home/dars5070/ros2_humble_ws/install/amir_compliance_control/lib/amir_compliance_control/native_grasp_monitor", line 33, in <module>
+[local_grip_maintenance-3]     node.destroy_node()
+[local_grip_maintenance-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1691, in destroy_node
+[local_grip_maintenance-3]     self.destroy_service(self._services[0])
+[local_grip_maintenance-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1615, in destroy_service
+[native_grasp_monitor-2]     sys.exit(load_entry_point('amir-compliance-control', 'console_scripts', 'native_grasp_monitor')())
+[native_grasp_monitor-2]   File "/home/dars5070/ros2_humble_ws/build/amir_compliance_control/amir_compliance_control/native_grasp.py", line 302, in main
+[native_grasp_monitor-2]     node.destroy_node()
+[native_grasp_monitor-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1687, in destroy_node
+[native_grasp_monitor-1] Traceback (most recent call last):
+[native_grasp_monitor-1]   File "/home/dars5070/ros2_humble_ws/install/amir_compliance_control/lib/amir_compliance_control/native_grasp_monitor", line 33, in <module>
+[native_grasp_monitor-1]     sys.exit(load_entry_point('amir-compliance-control', 'console_scripts', 'native_grasp_monitor')())
+[native_grasp_monitor-1]   File "/home/dars5070/ros2_humble_ws/build/amir_compliance_control/amir_compliance_control/native_grasp.py", line 302, in main
+[native_grasp_monitor-1]     node.destroy_node()
+[native_grasp_monitor-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1687, in destroy_node
+[native_grasp_monitor-2]     self.destroy_subscription(self._subscriptions[0])
+[native_grasp_monitor-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1583, in destroy_subscription
+[native_grasp_monitor-2]     subscription.destroy()
+[native_grasp_monitor-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/subscription.py", line 80, in destroy
+[native_grasp_monitor-2]     self.handle.destroy_when_not_in_use()
+[native_grasp_monitor-2] KeyboardInterrupt
+[local_grip_maintenance-3]     service.destroy()
+[local_grip_maintenance-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/service.py", line 93, in destroy
+[local_grip_maintenance-3]     self.__service.destroy_when_not_in_use()
+[local_grip_maintenance-3] KeyboardInterrupt
+[native_grasp_monitor-1]     self.destroy_subscription(self._subscriptions[0])
+[native_grasp_monitor-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1583, in destroy_subscription
+[native_grasp_monitor-1]     subscription.destroy()
+[native_grasp_monitor-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/subscription.py", line 80, in destroy
+[native_grasp_monitor-1]     self.handle.destroy_when_not_in_use()
+[native_grasp_monitor-1] KeyboardInterrupt
+[ERROR] [native_grasp_monitor-2]: process has died [pid 16355, exit code -2, cmd '/home/dars5070/ros2_humble_ws/install/amir_compliance_control/lib/amir_compliance_control/native_grasp_monitor --ros-args -r __ns:=/follower --params-file /tmp/launch_params_mg0uqx67'].
+[ERROR] [native_grasp_monitor-1]: process has died [pid 16353, exit code -2, cmd '/home/dars5070/ros2_humble_ws/install/amir_compliance_control/lib/amir_compliance_control/native_grasp_monitor --ros-args -r __ns:=/leader --params-file /tmp/launch_params_rnavs5ot'].
+[ERROR] [local_grip_maintenance-4]: process has died [pid 16359, exit code -2, cmd '/home/dars5070/ros2_humble_ws/install/amir_compliance_control/lib/amir_compliance_control/local_grip_maintenance --ros-args -r __ns:=/follower --params-file /tmp/launch_params_pygbcaxl'].
+[ERROR] [local_grip_maintenance-3]: process has died [pid 16357, exit code -2, cmd '/home/dars5070/ros2_humble_ws/install/amir_compliance_control/lib/amir_compliance_control/local_grip_maintenance --ros-args -r __ns:=/leader --params-file /tmp/launch_params_jduoskw5'].

@@ -1,0 +1,615 @@
+............................................FF....F........FFFFFFFFFF... [ 36%]
+...................F.................................................... [ 73%]
+....................................................F                    [100%]
+=================================== FAILURES ===================================
+______ test_return_rejects_initial_downward_or_combined_axis_goal[goal0] _______
+
+tmp_path = PosixPath('/tmp/pytest-of-dars5070/pytest-4/test_return_rejects_initial_do0')
+goal = [0, 0, -0.005]
+
+    @pytest.mark.parametrize('goal',[[0,0,-.005],[.001,0,.005]])
+    def test_return_rejects_initial_downward_or_combined_axis_goal(tmp_path,goal):
+        import json
+        from z_admittance_trial import load
+        p=tmp_path/'c.json';p.write_text(json.dumps({'displacement_xyz_m':goal,'speed_m_s':.001,'return_to_start':True}))
+>       with pytest.raises(ValueError,match='pure upward'):load(p)
+
+tools/test_z_admittance.py:339: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/tmp/pytest-of-dars5070/pytest-4/test_return_rejects_initial_do0/c.json')
+
+    def load(path):
+        c=json.loads(Path(path).read_text());d=np.array(c['displacement_xyz_m'],dtype=float)
+        down=is_downward(c)
+        if c.get('motion_order','up_down') not in ('up_down','down_up'):raise ValueError('unknown Z motion order')
+        if down and not (c.get('reach_limited_downward_reference') is True and c.get('phase')=='2C'
+                and c.get('base_assist') is True and c.get('return_to_start') is True
+                and not c.get('reach_limited_upward_reference') and d.shape==(3,) and d[0]==0 and d[2]<0):
+            raise ValueError('down/up requires explicit reach-guarded pure-Z mobile 2C round trip')
+        if c.get('reach_limited_downward_reference') and not down:raise ValueError('downward permission requires down/up mode')
+        expanded=(c.get('phase') in ['2B','2C'] and c.get('base_assist') is True and c.get('reach_limited_upward_reference') is True)
+        cap=.4 if down else .25 if expanded and d.shape==(3,) and d[0]==0 and d[2]>0 else .01
+        if d.shape!=(3,) or not np.all(np.isfinite(d)) or abs(d[1])>1e-12 or not 0<np.linalg.norm(d)<=cap:
+            raise ValueError('initial Z/XZ simulation goal must be finite, Y=0 and <=10mm')
+        if not 0<c['speed_m_s']<=.005:raise ValueError('Z micro speed <=5mm/s required')
+        return_speed=c.get('return_speed_m_s',min(c['speed_m_s'],.001))
+        if not np.isfinite(return_speed) or not 0<return_speed<=c['speed_m_s']:raise ValueError('Z return speed must be positive and <= upward speed')
+        step=c.get('return_step_m',.005)
+        if not np.isfinite(step) or not .001<=step<=.005:raise ValueError('Z return segment must be 1..5mm')
+        if type(c.get('base_assist',False)) is not bool:raise ValueError('explicit base assistance boolean required')
+        if type(c.get('return_to_start',False)) is not bool:raise ValueError('explicit Z return boolean required')
+>       if c.get('return_to_start') and (d[0]!=0 or (d[2]>=0 if down else d[2]<=0)):raise ValueError('Z return requires pure signed first leg')
+E       ValueError: Z return requires pure signed first leg
+
+tools/z_admittance_trial.py:64: ValueError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-dars5070/pytest-4/test_return_rejects_initial_do0')
+goal = [0, 0, -0.005]
+
+    @pytest.mark.parametrize('goal',[[0,0,-.005],[.001,0,.005]])
+    def test_return_rejects_initial_downward_or_combined_axis_goal(tmp_path,goal):
+        import json
+        from z_admittance_trial import load
+        p=tmp_path/'c.json';p.write_text(json.dumps({'displacement_xyz_m':goal,'speed_m_s':.001,'return_to_start':True}))
+>       with pytest.raises(ValueError,match='pure upward'):load(p)
+E       AssertionError: Regex pattern 'pure upward' does not match 'Z return requires pure signed first leg'.
+
+tools/test_z_admittance.py:339: AssertionError
+______ test_return_rejects_initial_downward_or_combined_axis_goal[goal1] _______
+
+tmp_path = PosixPath('/tmp/pytest-of-dars5070/pytest-4/test_return_rejects_initial_do1')
+goal = [0.001, 0, 0.005]
+
+    @pytest.mark.parametrize('goal',[[0,0,-.005],[.001,0,.005]])
+    def test_return_rejects_initial_downward_or_combined_axis_goal(tmp_path,goal):
+        import json
+        from z_admittance_trial import load
+        p=tmp_path/'c.json';p.write_text(json.dumps({'displacement_xyz_m':goal,'speed_m_s':.001,'return_to_start':True}))
+>       with pytest.raises(ValueError,match='pure upward'):load(p)
+
+tools/test_z_admittance.py:339: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/tmp/pytest-of-dars5070/pytest-4/test_return_rejects_initial_do1/c.json')
+
+    def load(path):
+        c=json.loads(Path(path).read_text());d=np.array(c['displacement_xyz_m'],dtype=float)
+        down=is_downward(c)
+        if c.get('motion_order','up_down') not in ('up_down','down_up'):raise ValueError('unknown Z motion order')
+        if down and not (c.get('reach_limited_downward_reference') is True and c.get('phase')=='2C'
+                and c.get('base_assist') is True and c.get('return_to_start') is True
+                and not c.get('reach_limited_upward_reference') and d.shape==(3,) and d[0]==0 and d[2]<0):
+            raise ValueError('down/up requires explicit reach-guarded pure-Z mobile 2C round trip')
+        if c.get('reach_limited_downward_reference') and not down:raise ValueError('downward permission requires down/up mode')
+        expanded=(c.get('phase') in ['2B','2C'] and c.get('base_assist') is True and c.get('reach_limited_upward_reference') is True)
+        cap=.4 if down else .25 if expanded and d.shape==(3,) and d[0]==0 and d[2]>0 else .01
+        if d.shape!=(3,) or not np.all(np.isfinite(d)) or abs(d[1])>1e-12 or not 0<np.linalg.norm(d)<=cap:
+            raise ValueError('initial Z/XZ simulation goal must be finite, Y=0 and <=10mm')
+        if not 0<c['speed_m_s']<=.005:raise ValueError('Z micro speed <=5mm/s required')
+        return_speed=c.get('return_speed_m_s',min(c['speed_m_s'],.001))
+        if not np.isfinite(return_speed) or not 0<return_speed<=c['speed_m_s']:raise ValueError('Z return speed must be positive and <= upward speed')
+        step=c.get('return_step_m',.005)
+        if not np.isfinite(step) or not .001<=step<=.005:raise ValueError('Z return segment must be 1..5mm')
+        if type(c.get('base_assist',False)) is not bool:raise ValueError('explicit base assistance boolean required')
+        if type(c.get('return_to_start',False)) is not bool:raise ValueError('explicit Z return boolean required')
+>       if c.get('return_to_start') and (d[0]!=0 or (d[2]>=0 if down else d[2]<=0)):raise ValueError('Z return requires pure signed first leg')
+E       ValueError: Z return requires pure signed first leg
+
+tools/z_admittance_trial.py:64: ValueError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-dars5070/pytest-4/test_return_rejects_initial_do1')
+goal = [0.001, 0, 0.005]
+
+    @pytest.mark.parametrize('goal',[[0,0,-.005],[.001,0,.005]])
+    def test_return_rejects_initial_downward_or_combined_axis_goal(tmp_path,goal):
+        import json
+        from z_admittance_trial import load
+        p=tmp_path/'c.json';p.write_text(json.dumps({'displacement_xyz_m':goal,'speed_m_s':.001,'return_to_start':True}))
+>       with pytest.raises(ValueError,match='pure upward'):load(p)
+E       AssertionError: Regex pattern 'pure upward' does not match 'Z return requires pure signed first leg'.
+
+tools/test_z_admittance.py:339: AssertionError
+_ test_lowering_only_follows_accepted_ascent_without_resetting_follower[False] _
+
+tmp_path = PosixPath('/tmp/pytest-of-dars5070/pytest-4/test_lowering_only_follows_acc1')
+valid_ascent = False
+
+    @pytest.mark.parametrize('valid_ascent',[True,False])
+    def test_lowering_only_follows_accepted_ascent_without_resetting_follower(tmp_path,valid_ascent):
+        from types import SimpleNamespace
+        from z_admittance_trial import run_lowering
+        import copy
+        rows=round_trip_samples()[:8]
+        if not valid_ascent:
+            for r in rows:r['follower_tcp_world_evaluation_2']=.65
+        follower={'Fz_ref_N':-4.6,'p_home_m':[.45,0,.65],'z_ref_m':.655,'e_arm_m':[0,0,.005],
+                  'v_z_adm_m_s':0.,'z_error_m':0.}
+        before=copy.deepcopy(follower);state={'leader':{'accepted_goals':1,'completed_goals':1}};sent=[]
+        def publish(msg):
+            sent.append(msg);state['leader'].update(accepted_goals=2,completed_goals=2)
+        sim=[10.];report={'completed_waypoints':[]}
+        def wait(predicate,*args):
+            for _ in range(10):
+                if predicate():return
+                time.sleep(.001)  # Let the read-only review worker run.
+                sim[0]+=.1
+            assert False,'predicate did not complete'
+        args=dict(rows=rows,c={'return_to_start':True,'displacement_xyz_m':[0.,0.,.005],
+            'speed_m_s':.001,'controller_parameters':{'z_force_deadband_n':.003}},tolerance=.01,
+            out=tmp_path,report=report,phase=['HOLD'],sim=sim,state=state,goal=SimpleNamespace(publish=publish),
+            wait=wait,simwait=lambda seconds:sim.__setitem__(0,sim[0]+seconds),adm=follower,base={},latest={})
+        if valid_ascent:
+            run_lowering(**args)
+            assert len(sent)==1 and sent[0].vector.z==-.005 and sent[0].header.frame_id=='leader/base_footprint'
+            assert report['leader_lower_completed']
+        else:
+>           with pytest.raises(RuntimeError,match='ascent acceptance'):run_lowering(**args)
+
+tools/test_z_admittance.py:388: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def run_lowering(*,rows,c,tolerance,out,report,phase,sim,state,goal,wait,simwait,adm,base,latest,ascent_evidence=None):
+        """Bounded leader goals; never re-enable/tare/rehome the follower."""
+        import time
+        review_started=time.monotonic()
+        report['z_ascent_review_started_sim_s']=float(sim[0])
+        report['z_ascent_review_started_wall_s']=review_started
+        if ascent_evidence is None:
+            up=review_ascent_while_receiving(rows,c,tolerance,wait)
+            report['z_ascent_review_mode']='historical_worker'
+        else:
+            up=ascent_evidence.result()
+            report['z_ascent_review_mode']='incremental_measured_rows'
+            report['z_ascent_review_samples']=ascent_evidence.count
+        report['z_ascent_review_wall_s']=time.monotonic()-review_started
+        report['z_ascent_review_finished_sim_s']=float(sim[0])
+        report['z_ascent_evidence']=up
+        (out/'z_ascent_evidence.json').write_text(json.dumps(up,indent=2))
+>       if not up['passed']:raise RuntimeError('Z first-leg acceptance failed before return: '+str(up['checks']))
+E       RuntimeError: Z first-leg acceptance failed before return: {'finite_measured_paths': True, 'leader_actual_arrival': True, 'follower_actual_arrival': False, 'object_actual_arrival': True, 'following_3D_inside_position_budget': True, 'follower_uses_measured_sensor': True, 'actual_Z_following_not_just_goal': False, 'measured_Fz_exceeds_configured_deadband': True, 'height_retained_during_hold': True}
+
+tools/z_admittance_trial.py:379: RuntimeError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-dars5070/pytest-4/test_lowering_only_follows_acc1')
+valid_ascent = False
+
+    @pytest.mark.parametrize('valid_ascent',[True,False])
+    def test_lowering_only_follows_accepted_ascent_without_resetting_follower(tmp_path,valid_ascent):
+        from types import SimpleNamespace
+        from z_admittance_trial import run_lowering
+        import copy
+        rows=round_trip_samples()[:8]
+        if not valid_ascent:
+            for r in rows:r['follower_tcp_world_evaluation_2']=.65
+        follower={'Fz_ref_N':-4.6,'p_home_m':[.45,0,.65],'z_ref_m':.655,'e_arm_m':[0,0,.005],
+                  'v_z_adm_m_s':0.,'z_error_m':0.}
+        before=copy.deepcopy(follower);state={'leader':{'accepted_goals':1,'completed_goals':1}};sent=[]
+        def publish(msg):
+            sent.append(msg);state['leader'].update(accepted_goals=2,completed_goals=2)
+        sim=[10.];report={'completed_waypoints':[]}
+        def wait(predicate,*args):
+            for _ in range(10):
+                if predicate():return
+                time.sleep(.001)  # Let the read-only review worker run.
+                sim[0]+=.1
+            assert False,'predicate did not complete'
+        args=dict(rows=rows,c={'return_to_start':True,'displacement_xyz_m':[0.,0.,.005],
+            'speed_m_s':.001,'controller_parameters':{'z_force_deadband_n':.003}},tolerance=.01,
+            out=tmp_path,report=report,phase=['HOLD'],sim=sim,state=state,goal=SimpleNamespace(publish=publish),
+            wait=wait,simwait=lambda seconds:sim.__setitem__(0,sim[0]+seconds),adm=follower,base={},latest={})
+        if valid_ascent:
+            run_lowering(**args)
+            assert len(sent)==1 and sent[0].vector.z==-.005 and sent[0].header.frame_id=='leader/base_footprint'
+            assert report['leader_lower_completed']
+        else:
+>           with pytest.raises(RuntimeError,match='ascent acceptance'):run_lowering(**args)
+E           AssertionError: Regex pattern 'ascent acceptance' does not match "Z first-leg acceptance failed before return: {'finite_measured_paths': True, 'leader_actual_arrival': True, 'follower_actual_arrival': False, 'object_actual_arrival': True, 'following_3D_inside_position_budget': True, 'follower_uses_measured_sensor': True, 'actual_Z_following_not_just_goal': False, 'measured_Fz_exceeds_configured_deadband': True, 'height_retained_during_hold': True}".
+
+tools/test_z_admittance.py:388: AssertionError
+__ test_leader_return_profile_preserves_one_way_and_upward_reference[False-1] __
+
+returning = False, direction = 1
+
+    @pytest.mark.parametrize('returning,direction',[(False,1),(False,-1),(True,1),(True,-1)])
+    def test_leader_return_profile_preserves_one_way_and_upward_reference(returning,direction):
+        from types import SimpleNamespace
+        from amir_compliance_control.xyz_leader import XYZLeader,xyz_reference,xyz_ramped_reference
+        values={'z_return_ramp_enabled':returning,'z_ascent_ramp_enabled':False,
+                'z_return_speed_m_s':.001,'arm_acceleration_m_s2':.0012}
+        leader=SimpleNamespace(motion_speed=.002,p=values.__getitem__)
+        displacement=np.array([0.,0.,direction*.245])
+>       actual=XYZLeader.path_reference(leader,3.,displacement)
+
+tools/test_z_admittance.py:483: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = namespace(motion_speed=0.002, p=<built-in method __getitem__ of dict object at 0x70d4a03edbc0>)
+t = 3.0, displacement = array([0.   , 0.   , 0.245])
+
+    def path_reference(self,t,displacement):
+>       sign=-1 if self.p('z_first_leg_downward') else 1
+E       KeyError: 'z_first_leg_downward'
+
+build/amir_compliance_control/amir_compliance_control/xyz_leader.py:85: KeyError
+_ test_leader_return_profile_preserves_one_way_and_upward_reference[False--1] __
+
+returning = False, direction = -1
+
+    @pytest.mark.parametrize('returning,direction',[(False,1),(False,-1),(True,1),(True,-1)])
+    def test_leader_return_profile_preserves_one_way_and_upward_reference(returning,direction):
+        from types import SimpleNamespace
+        from amir_compliance_control.xyz_leader import XYZLeader,xyz_reference,xyz_ramped_reference
+        values={'z_return_ramp_enabled':returning,'z_ascent_ramp_enabled':False,
+                'z_return_speed_m_s':.001,'arm_acceleration_m_s2':.0012}
+        leader=SimpleNamespace(motion_speed=.002,p=values.__getitem__)
+        displacement=np.array([0.,0.,direction*.245])
+>       actual=XYZLeader.path_reference(leader,3.,displacement)
+
+tools/test_z_admittance.py:483: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = namespace(motion_speed=0.002, p=<built-in method __getitem__ of dict object at 0x70d4a018e3c0>)
+t = 3.0, displacement = array([ 0.   ,  0.   , -0.245])
+
+    def path_reference(self,t,displacement):
+>       sign=-1 if self.p('z_first_leg_downward') else 1
+E       KeyError: 'z_first_leg_downward'
+
+build/amir_compliance_control/amir_compliance_control/xyz_leader.py:85: KeyError
+__ test_leader_return_profile_preserves_one_way_and_upward_reference[True-1] ___
+
+returning = True, direction = 1
+
+    @pytest.mark.parametrize('returning,direction',[(False,1),(False,-1),(True,1),(True,-1)])
+    def test_leader_return_profile_preserves_one_way_and_upward_reference(returning,direction):
+        from types import SimpleNamespace
+        from amir_compliance_control.xyz_leader import XYZLeader,xyz_reference,xyz_ramped_reference
+        values={'z_return_ramp_enabled':returning,'z_ascent_ramp_enabled':False,
+                'z_return_speed_m_s':.001,'arm_acceleration_m_s2':.0012}
+        leader=SimpleNamespace(motion_speed=.002,p=values.__getitem__)
+        displacement=np.array([0.,0.,direction*.245])
+>       actual=XYZLeader.path_reference(leader,3.,displacement)
+
+tools/test_z_admittance.py:483: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = namespace(motion_speed=0.002, p=<built-in method __getitem__ of dict object at 0x70d4a01af800>)
+t = 3.0, displacement = array([0.   , 0.   , 0.245])
+
+    def path_reference(self,t,displacement):
+>       sign=-1 if self.p('z_first_leg_downward') else 1
+E       KeyError: 'z_first_leg_downward'
+
+build/amir_compliance_control/amir_compliance_control/xyz_leader.py:85: KeyError
+__ test_leader_return_profile_preserves_one_way_and_upward_reference[True--1] __
+
+returning = True, direction = -1
+
+    @pytest.mark.parametrize('returning,direction',[(False,1),(False,-1),(True,1),(True,-1)])
+    def test_leader_return_profile_preserves_one_way_and_upward_reference(returning,direction):
+        from types import SimpleNamespace
+        from amir_compliance_control.xyz_leader import XYZLeader,xyz_reference,xyz_ramped_reference
+        values={'z_return_ramp_enabled':returning,'z_ascent_ramp_enabled':False,
+                'z_return_speed_m_s':.001,'arm_acceleration_m_s2':.0012}
+        leader=SimpleNamespace(motion_speed=.002,p=values.__getitem__)
+        displacement=np.array([0.,0.,direction*.245])
+>       actual=XYZLeader.path_reference(leader,3.,displacement)
+
+tools/test_z_admittance.py:483: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = namespace(motion_speed=0.002, p=<built-in method __getitem__ of dict object at 0x70d4a0005000>)
+t = 3.0, displacement = array([ 0.   ,  0.   , -0.245])
+
+    def path_reference(self,t,displacement):
+>       sign=-1 if self.p('z_first_leg_downward') else 1
+E       KeyError: 'z_first_leg_downward'
+
+build/amir_compliance_control/amir_compliance_control/xyz_leader.py:85: KeyError
+_ test_ascent_ramp_is_explicit_and_does_not_change_XZ_or_one_way_descent[displacement0-False] _
+
+enabled = False, displacement = [0.0, 0.0, 0.245]
+
+    @pytest.mark.parametrize('enabled',[False,True])
+    @pytest.mark.parametrize('displacement',[[0.,0.,.245],[.003,0.,.003],[0.,0.,-.005]])
+    def test_ascent_ramp_is_explicit_and_does_not_change_XZ_or_one_way_descent(enabled,displacement):
+        from types import SimpleNamespace
+        from amir_compliance_control.xyz_leader import XYZLeader,xyz_reference,xyz_ramped_reference
+        values={'z_return_ramp_enabled':False,'z_ascent_ramp_enabled':enabled,
+                'z_return_speed_m_s':.001,'arm_acceleration_m_s2':.0012}
+        leader=SimpleNamespace(motion_speed=.002,p=values.__getitem__)
+        d=np.array(displacement)
+        profile=xyz_ramped_reference if enabled and d[0]==0 and d[2]>0 else xyz_reference
+>       for got,want in zip(XYZLeader.path_reference(leader,3.,d),profile(3.,d,.002,.0012)):
+
+tools/test_z_admittance.py:499: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = namespace(motion_speed=0.002, p=<built-in method __getitem__ of dict object at 0x70d4a01767c0>)
+t = 3.0, displacement = array([0.   , 0.   , 0.245])
+
+    def path_reference(self,t,displacement):
+>       sign=-1 if self.p('z_first_leg_downward') else 1
+E       KeyError: 'z_first_leg_downward'
+
+build/amir_compliance_control/amir_compliance_control/xyz_leader.py:85: KeyError
+_ test_ascent_ramp_is_explicit_and_does_not_change_XZ_or_one_way_descent[displacement0-True] _
+
+enabled = True, displacement = [0.0, 0.0, 0.245]
+
+    @pytest.mark.parametrize('enabled',[False,True])
+    @pytest.mark.parametrize('displacement',[[0.,0.,.245],[.003,0.,.003],[0.,0.,-.005]])
+    def test_ascent_ramp_is_explicit_and_does_not_change_XZ_or_one_way_descent(enabled,displacement):
+        from types import SimpleNamespace
+        from amir_compliance_control.xyz_leader import XYZLeader,xyz_reference,xyz_ramped_reference
+        values={'z_return_ramp_enabled':False,'z_ascent_ramp_enabled':enabled,
+                'z_return_speed_m_s':.001,'arm_acceleration_m_s2':.0012}
+        leader=SimpleNamespace(motion_speed=.002,p=values.__getitem__)
+        d=np.array(displacement)
+        profile=xyz_ramped_reference if enabled and d[0]==0 and d[2]>0 else xyz_reference
+>       for got,want in zip(XYZLeader.path_reference(leader,3.,d),profile(3.,d,.002,.0012)):
+
+tools/test_z_admittance.py:499: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = namespace(motion_speed=0.002, p=<built-in method __getitem__ of dict object at 0x70d4a0014200>)
+t = 3.0, displacement = array([0.   , 0.   , 0.245])
+
+    def path_reference(self,t,displacement):
+>       sign=-1 if self.p('z_first_leg_downward') else 1
+E       KeyError: 'z_first_leg_downward'
+
+build/amir_compliance_control/amir_compliance_control/xyz_leader.py:85: KeyError
+_ test_ascent_ramp_is_explicit_and_does_not_change_XZ_or_one_way_descent[displacement1-False] _
+
+enabled = False, displacement = [0.003, 0.0, 0.003]
+
+    @pytest.mark.parametrize('enabled',[False,True])
+    @pytest.mark.parametrize('displacement',[[0.,0.,.245],[.003,0.,.003],[0.,0.,-.005]])
+    def test_ascent_ramp_is_explicit_and_does_not_change_XZ_or_one_way_descent(enabled,displacement):
+        from types import SimpleNamespace
+        from amir_compliance_control.xyz_leader import XYZLeader,xyz_reference,xyz_ramped_reference
+        values={'z_return_ramp_enabled':False,'z_ascent_ramp_enabled':enabled,
+                'z_return_speed_m_s':.001,'arm_acceleration_m_s2':.0012}
+        leader=SimpleNamespace(motion_speed=.002,p=values.__getitem__)
+        d=np.array(displacement)
+        profile=xyz_ramped_reference if enabled and d[0]==0 and d[2]>0 else xyz_reference
+>       for got,want in zip(XYZLeader.path_reference(leader,3.,d),profile(3.,d,.002,.0012)):
+
+tools/test_z_admittance.py:499: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = namespace(motion_speed=0.002, p=<built-in method __getitem__ of dict object at 0x70d4a01a1ac0>)
+t = 3.0, displacement = array([0.003, 0.   , 0.003])
+
+    def path_reference(self,t,displacement):
+>       sign=-1 if self.p('z_first_leg_downward') else 1
+E       KeyError: 'z_first_leg_downward'
+
+build/amir_compliance_control/amir_compliance_control/xyz_leader.py:85: KeyError
+_ test_ascent_ramp_is_explicit_and_does_not_change_XZ_or_one_way_descent[displacement1-True] _
+
+enabled = True, displacement = [0.003, 0.0, 0.003]
+
+    @pytest.mark.parametrize('enabled',[False,True])
+    @pytest.mark.parametrize('displacement',[[0.,0.,.245],[.003,0.,.003],[0.,0.,-.005]])
+    def test_ascent_ramp_is_explicit_and_does_not_change_XZ_or_one_way_descent(enabled,displacement):
+        from types import SimpleNamespace
+        from amir_compliance_control.xyz_leader import XYZLeader,xyz_reference,xyz_ramped_reference
+        values={'z_return_ramp_enabled':False,'z_ascent_ramp_enabled':enabled,
+                'z_return_speed_m_s':.001,'arm_acceleration_m_s2':.0012}
+        leader=SimpleNamespace(motion_speed=.002,p=values.__getitem__)
+        d=np.array(displacement)
+        profile=xyz_ramped_reference if enabled and d[0]==0 and d[2]>0 else xyz_reference
+>       for got,want in zip(XYZLeader.path_reference(leader,3.,d),profile(3.,d,.002,.0012)):
+
+tools/test_z_admittance.py:499: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = namespace(motion_speed=0.002, p=<built-in method __getitem__ of dict object at 0x70d4a0112480>)
+t = 3.0, displacement = array([0.003, 0.   , 0.003])
+
+    def path_reference(self,t,displacement):
+>       sign=-1 if self.p('z_first_leg_downward') else 1
+E       KeyError: 'z_first_leg_downward'
+
+build/amir_compliance_control/amir_compliance_control/xyz_leader.py:85: KeyError
+_ test_ascent_ramp_is_explicit_and_does_not_change_XZ_or_one_way_descent[displacement2-False] _
+
+enabled = False, displacement = [0.0, 0.0, -0.005]
+
+    @pytest.mark.parametrize('enabled',[False,True])
+    @pytest.mark.parametrize('displacement',[[0.,0.,.245],[.003,0.,.003],[0.,0.,-.005]])
+    def test_ascent_ramp_is_explicit_and_does_not_change_XZ_or_one_way_descent(enabled,displacement):
+        from types import SimpleNamespace
+        from amir_compliance_control.xyz_leader import XYZLeader,xyz_reference,xyz_ramped_reference
+        values={'z_return_ramp_enabled':False,'z_ascent_ramp_enabled':enabled,
+                'z_return_speed_m_s':.001,'arm_acceleration_m_s2':.0012}
+        leader=SimpleNamespace(motion_speed=.002,p=values.__getitem__)
+        d=np.array(displacement)
+        profile=xyz_ramped_reference if enabled and d[0]==0 and d[2]>0 else xyz_reference
+>       for got,want in zip(XYZLeader.path_reference(leader,3.,d),profile(3.,d,.002,.0012)):
+
+tools/test_z_admittance.py:499: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = namespace(motion_speed=0.002, p=<built-in method __getitem__ of dict object at 0x70d49ff5d000>)
+t = 3.0, displacement = array([ 0.   ,  0.   , -0.005])
+
+    def path_reference(self,t,displacement):
+>       sign=-1 if self.p('z_first_leg_downward') else 1
+E       KeyError: 'z_first_leg_downward'
+
+build/amir_compliance_control/amir_compliance_control/xyz_leader.py:85: KeyError
+_ test_ascent_ramp_is_explicit_and_does_not_change_XZ_or_one_way_descent[displacement2-True] _
+
+enabled = True, displacement = [0.0, 0.0, -0.005]
+
+    @pytest.mark.parametrize('enabled',[False,True])
+    @pytest.mark.parametrize('displacement',[[0.,0.,.245],[.003,0.,.003],[0.,0.,-.005]])
+    def test_ascent_ramp_is_explicit_and_does_not_change_XZ_or_one_way_descent(enabled,displacement):
+        from types import SimpleNamespace
+        from amir_compliance_control.xyz_leader import XYZLeader,xyz_reference,xyz_ramped_reference
+        values={'z_return_ramp_enabled':False,'z_ascent_ramp_enabled':enabled,
+                'z_return_speed_m_s':.001,'arm_acceleration_m_s2':.0012}
+        leader=SimpleNamespace(motion_speed=.002,p=values.__getitem__)
+        d=np.array(displacement)
+        profile=xyz_ramped_reference if enabled and d[0]==0 and d[2]>0 else xyz_reference
+>       for got,want in zip(XYZLeader.path_reference(leader,3.,d),profile(3.,d,.002,.0012)):
+
+tools/test_z_admittance.py:499: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = namespace(motion_speed=0.002, p=<built-in method __getitem__ of dict object at 0x70d4a012a600>)
+t = 3.0, displacement = array([ 0.   ,  0.   , -0.005])
+
+    def path_reference(self,t,displacement):
+>       sign=-1 if self.p('z_first_leg_downward') else 1
+E       KeyError: 'z_first_leg_downward'
+
+build/amir_compliance_control/amir_compliance_control/xyz_leader.py:85: KeyError
+_ test_existing_Z_follower_and_mechanics_match_reviewed_optional_force_shaping[xyz_follower.py] _
+
+name = 'xyz_follower.py'
+
+    @pytest.mark.parametrize('name',['vertical_admittance.py','xyz_follower.py'])
+    def test_existing_Z_follower_and_mechanics_match_reviewed_optional_force_shaping(name):
+        import hashlib,json
+        path=Path('src/humbleble_ws/amir_compliance_control/amir_compliance_control')/name
+        before=ROOT/'audits/z_round_trip_20261121/before'/path
+        reviewed=json.loads((ROOT/'audits/z_force_response_20261128/intentional_z_force_shaping.json').read_text())[str(path)]
+        assert hashlib.sha256(before.read_bytes()).hexdigest()==reviewed['before_sha256']
+>       assert hashlib.sha256((ROOT/path).read_bytes()).hexdigest()==reviewed['after_sha256']
+E       AssertionError: assert '81f34dc3b793...aee05367d3a9d' == '71d9e61455b7...f98c1a35ba46c'
+E         - 71d9e61455b75dcf64502d0267e53204b4262525b30e987a2fff98c1a35ba46c
+E         + 81f34dc3b793b47fbb49beb8f6e5d05d56ae6da57cd7675efeaaee05367d3a9d
+
+tools/test_z_admittance.py:656: AssertionError
+____ test_lowering_uses_incremental_verdict_without_reading_history[False] _____
+
+tmp_path = PosixPath('/tmp/pytest-of-dars5070/pytest-4/test_lowering_uses_incremental1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70d4a007e320>
+passed = False
+
+    @pytest.mark.parametrize('passed',[True,False])
+    def test_lowering_uses_incremental_verdict_without_reading_history(tmp_path,monkeypatch,passed):
+        from types import SimpleNamespace
+        import z_admittance_trial as z
+        def forbidden(*args,**kwargs):raise AssertionError('armed historical scan attempted')
+        monkeypatch.setattr(z,'review_ascent_while_receiving',forbidden)
+        sim=[10.];state={'leader':{'accepted_goals':1,'completed_goals':1}};sent=[]
+        def wait(predicate,*args):
+            for _ in range(50):
+                if predicate():return
+                sim[0]+=.1
+            raise TimeoutError('predicate never completed')
+        def publish(msg):
+            sent.append(msg);state['leader'].update(accepted_goals=2,completed_goals=2)
+        report={'completed_waypoints':[]}
+        def run():
+            z.run_lowering(rows=SimpleNamespace(),c={'displacement_xyz_m':[0,0,.005],'speed_m_s':.0008},
+                tolerance=.01,out=tmp_path,report=report,phase=['HOLD'],sim=sim,state=state,
+                goal=SimpleNamespace(publish=publish),wait=wait,
+                simwait=lambda seconds:sim.__setitem__(0,sim[0]+seconds),
+                adm={'v_z_adm_m_s':0.,'z_error_m':0.},base={},latest={},
+                ascent_evidence=SimpleNamespace(count=11,result=lambda:{'passed':passed,'checks':{'measured':passed}}))
+        if passed:
+            run();assert len(sent)==1 and report['leader_lower_completed']
+        else:
+>           with pytest.raises(RuntimeError,match='ascent acceptance failed'):run()
+
+tools/test_z_ascent_evidence.py:124: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def run():
+>       z.run_lowering(rows=SimpleNamespace(),c={'displacement_xyz_m':[0,0,.005],'speed_m_s':.0008},
+            tolerance=.01,out=tmp_path,report=report,phase=['HOLD'],sim=sim,state=state,
+            goal=SimpleNamespace(publish=publish),wait=wait,
+            simwait=lambda seconds:sim.__setitem__(0,sim[0]+seconds),
+            adm={'v_z_adm_m_s':0.,'z_error_m':0.},base={},latest={},
+            ascent_evidence=SimpleNamespace(count=11,result=lambda:{'passed':passed,'checks':{'measured':passed}}))
+
+tools/test_z_ascent_evidence.py:115: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def run_lowering(*,rows,c,tolerance,out,report,phase,sim,state,goal,wait,simwait,adm,base,latest,ascent_evidence=None):
+        """Bounded leader goals; never re-enable/tare/rehome the follower."""
+        import time
+        review_started=time.monotonic()
+        report['z_ascent_review_started_sim_s']=float(sim[0])
+        report['z_ascent_review_started_wall_s']=review_started
+        if ascent_evidence is None:
+            up=review_ascent_while_receiving(rows,c,tolerance,wait)
+            report['z_ascent_review_mode']='historical_worker'
+        else:
+            up=ascent_evidence.result()
+            report['z_ascent_review_mode']='incremental_measured_rows'
+            report['z_ascent_review_samples']=ascent_evidence.count
+        report['z_ascent_review_wall_s']=time.monotonic()-review_started
+        report['z_ascent_review_finished_sim_s']=float(sim[0])
+        report['z_ascent_evidence']=up
+        (out/'z_ascent_evidence.json').write_text(json.dumps(up,indent=2))
+>       if not up['passed']:raise RuntimeError('Z first-leg acceptance failed before return: '+str(up['checks']))
+E       RuntimeError: Z first-leg acceptance failed before return: {'measured': False}
+
+tools/z_admittance_trial.py:379: RuntimeError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-dars5070/pytest-4/test_lowering_uses_incremental1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70d4a007e320>
+passed = False
+
+    @pytest.mark.parametrize('passed',[True,False])
+    def test_lowering_uses_incremental_verdict_without_reading_history(tmp_path,monkeypatch,passed):
+        from types import SimpleNamespace
+        import z_admittance_trial as z
+        def forbidden(*args,**kwargs):raise AssertionError('armed historical scan attempted')
+        monkeypatch.setattr(z,'review_ascent_while_receiving',forbidden)
+        sim=[10.];state={'leader':{'accepted_goals':1,'completed_goals':1}};sent=[]
+        def wait(predicate,*args):
+            for _ in range(50):
+                if predicate():return
+                sim[0]+=.1
+            raise TimeoutError('predicate never completed')
+        def publish(msg):
+            sent.append(msg);state['leader'].update(accepted_goals=2,completed_goals=2)
+        report={'completed_waypoints':[]}
+        def run():
+            z.run_lowering(rows=SimpleNamespace(),c={'displacement_xyz_m':[0,0,.005],'speed_m_s':.0008},
+                tolerance=.01,out=tmp_path,report=report,phase=['HOLD'],sim=sim,state=state,
+                goal=SimpleNamespace(publish=publish),wait=wait,
+                simwait=lambda seconds:sim.__setitem__(0,sim[0]+seconds),
+                adm={'v_z_adm_m_s':0.,'z_error_m':0.},base={},latest={},
+                ascent_evidence=SimpleNamespace(count=11,result=lambda:{'passed':passed,'checks':{'measured':passed}}))
+        if passed:
+            run();assert len(sent)==1 and report['leader_lower_completed']
+        else:
+>           with pytest.raises(RuntimeError,match='ascent acceptance failed'):run()
+E           AssertionError: Regex pattern 'ascent acceptance failed' does not match "Z first-leg acceptance failed before return: {'measured': False}".
+
+tools/test_z_ascent_evidence.py:124: AssertionError
+=========================== short test summary info ============================
+FAILED tools/test_z_admittance.py::test_return_rejects_initial_downward_or_combined_axis_goal[goal0]
+FAILED tools/test_z_admittance.py::test_return_rejects_initial_downward_or_combined_axis_goal[goal1]
+FAILED tools/test_z_admittance.py::test_lowering_only_follows_accepted_ascent_without_resetting_follower[False]
+FAILED tools/test_z_admittance.py::test_leader_return_profile_preserves_one_way_and_upward_reference[False-1]
+FAILED tools/test_z_admittance.py::test_leader_return_profile_preserves_one_way_and_upward_reference[False--1]
+FAILED tools/test_z_admittance.py::test_leader_return_profile_preserves_one_way_and_upward_reference[True-1]
+FAILED tools/test_z_admittance.py::test_leader_return_profile_preserves_one_way_and_upward_reference[True--1]
+FAILED tools/test_z_admittance.py::test_ascent_ramp_is_explicit_and_does_not_change_XZ_or_one_way_descent[displacement0-False]
+FAILED tools/test_z_admittance.py::test_ascent_ramp_is_explicit_and_does_not_change_XZ_or_one_way_descent[displacement0-True]
+FAILED tools/test_z_admittance.py::test_ascent_ramp_is_explicit_and_does_not_change_XZ_or_one_way_descent[displacement1-False]
+FAILED tools/test_z_admittance.py::test_ascent_ramp_is_explicit_and_does_not_change_XZ_or_one_way_descent[displacement1-True]
+FAILED tools/test_z_admittance.py::test_ascent_ramp_is_explicit_and_does_not_change_XZ_or_one_way_descent[displacement2-False]
+FAILED tools/test_z_admittance.py::test_ascent_ramp_is_explicit_and_does_not_change_XZ_or_one_way_descent[displacement2-True]
+FAILED tools/test_z_admittance.py::test_existing_Z_follower_and_mechanics_match_reviewed_optional_force_shaping[xyz_follower.py]
+FAILED tools/test_z_ascent_evidence.py::test_lowering_uses_incremental_verdict_without_reading_history[False]
+15 failed, 182 passed in 5.10s

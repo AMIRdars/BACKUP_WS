@@ -1,0 +1,59 @@
+{
+  "scope": "measured samples during failed descent; do not infer nominal return",
+  "representative_rows": [
+    {
+      "sim_time": "344.872",
+      "adm_Fz_raw_N": "-4.723009766367367",
+      "adm_Fz_ref_N": "-4.723631098198422",
+      "adm_delta_Fz_N": "0.000623551044067927",
+      "adm_z_admittance_drive_Fz_N": "0.000623551044067927",
+      "adm_v_z_adm_m_s": "9.404188312961244e-20",
+      "adm_z_reference_motion_direction": "1",
+      "adm_z_ref_m": "0.9068605242111373",
+      "adm_p_actual_m_2": "0.9068605813107553",
+      "adm_base_travel_m": "0.019259513919180668",
+      "adm_h_up_m": "0.02073639999991687",
+      "z_measured_following_difference_m": "9.0499446627527e-05"
+    },
+    {
+      "sim_time": "348.148",
+      "adm_Fz_raw_N": "-4.778195258264715",
+      "adm_Fz_ref_N": "-4.723631098198422",
+      "adm_delta_Fz_N": "-0.053529163880236916",
+      "adm_z_admittance_drive_Fz_N": "-0.008553023253415285",
+      "adm_v_z_adm_m_s": "0.0",
+      "adm_z_reference_motion_direction": "1",
+      "adm_z_ref_m": "0.9072759094567624",
+      "adm_p_actual_m_2": "0.9072762619726075",
+      "adm_base_travel_m": "0.019259513919003764",
+      "adm_h_up_m": "0.019999812980320036",
+      "z_measured_following_difference_m": "0.003381599639951389"
+    },
+    {
+      "sim_time": "351.34",
+      "adm_Fz_raw_N": "-4.7429654618498915",
+      "adm_Fz_ref_N": "-4.723631098198422",
+      "adm_delta_Fz_N": "-0.019104629468004664",
+      "adm_z_admittance_drive_Fz_N": "-0.007442204385764505",
+      "adm_v_z_adm_m_s": "1.3247632539934395e-05",
+      "adm_z_reference_motion_direction": "1",
+      "adm_z_ref_m": "0.9090931083447631",
+      "adm_p_actual_m_2": "0.9090975771024508",
+      "adm_base_travel_m": "0.019259513909902406",
+      "adm_h_up_m": "0.018547486373743247",
+      "z_measured_following_difference_m": "0.01000520532299255"
+    }
+  ],
+  "direction_confirmation": {
+    "last": {
+      "adm_z_established_motion_direction": "1",
+      "adm_z_reference_motion_direction": "1",
+      "adm_z_reversal_confirmation_s": "2.0",
+      "adm_z_reversal_pending_s": "0.4479999999999791"
+    },
+    "max_pending_s": 1.2280000000000086,
+    "configured_horizon_formula": "5*M_z/D_z = 5*2/5 = 2 s",
+    "source": "src/humbleble_ws/amir_compliance_control/amir_compliance_control/vertical_admittance.py",
+    "inference": "Negative-force intervals did not establish a downward reference before the 10 mm following guard. Reversal gating and force shaping need separate validation."
+  }
+}

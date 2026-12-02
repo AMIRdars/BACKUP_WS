@@ -1,0 +1,40 @@
+{
+  "scope": "qualified_simulation_fixed_grasp_micro_test_only",
+  "reproduce_case": "retained_short_repeat",
+  "release_verification": "short_release_verification.json",
+  "qualified_cases": [
+    "m80_d5_short",
+    "m80_d5_short_repeat1",
+    "m80_d5_short_repeat2",
+    "retained_short_repeat",
+    "m80_d5_af1_x_pos",
+    "m80_d5_af1_x_neg",
+    "m80_d5_af1_y_pos",
+    "m80_d5_af1_y_neg",
+    "m80_d5_short_af3_dropout",
+    "m80_d5_short_af3_force",
+    "m80_d5_short_af3_constraint",
+    "m80_d5_short_af3_saturation"
+  ],
+  "not_a_hardware_or_friction_grasp_authorization": true,
+  "minimum_force_margin_N": 0.05790312664641206,
+  "minimum_arm_margin_m": 0.0005772959872031788,
+  "follower_policy": {
+    "virtual_mass": [
+      80.0,
+      80.0
+    ],
+    "virtual_damping": [
+      5.0,
+      5.0
+    ],
+    "virtual_stiffness": [
+      1.0,
+      1.0
+    ]
+  },
+  "leader_distance_m": 0.0093,
+  "leader_peak_speed_cap_m_s": 0.005,
+  "leader_reference_acceleration_m_s2": 0.0028,
+  "AF1_reused_with_identical_follower_policy": true
+}

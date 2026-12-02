@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "checks": {
+    "pull_measured_samples": true,
+    "pull_leader_signed_arm_travel": true,
+    "pull_follower_signed_arm_travel": true,
+    "pull_signed_payload_travel": true,
+    "pull_payload_endpoint_within_tolerance": true,
+    "pull_fresh_payload_evaluation": true,
+    "push_measured_samples": true,
+    "push_leader_signed_arm_travel": true,
+    "push_follower_signed_arm_travel": true,
+    "push_signed_payload_travel": true,
+    "push_payload_endpoint_within_tolerance": true,
+    "push_fresh_payload_evaluation": true,
+    "pull_completed_before_push": true,
+    "leader_final_position_error_within_tolerance": true,
+    "follower_final_position_error_within_tolerance": true,
+    "follower_measured_displacement_error_within_tolerance": true
+  },
+  "legs": {
+    "pull": {
+      "leader_local_x_displacement_m": 0.21299995782467207,
+      "follower_local_x_displacement_m": -0.2127947273420599,
+      "payload_displacement_xyz_m": [
+        0.21285359953713281,
+        4.4776917834039965e-05,
+        -5.02876396846208e-06
+      ],
+      "payload_receipt_age_sim_s": 0.0,
+      "first_sim_s": 105.936,
+      "last_sim_s": 115.524,
+      "samples": 1150
+    },
+    "push": {
+      "leader_local_x_displacement_m": -0.4259992577731549,
+      "follower_local_x_displacement_m": 0.4234608546548478,
+      "payload_displacement_xyz_m": [
+        -0.42467049710028487,
+        -1.8704969494340185e-05,
+        8.298038300436072e-05
+      ],
+      "payload_receipt_age_sim_s": 0.0,
+      "first_sim_s": 118.536,
+      "last_sim_s": 147.272,
+      "samples": 3024
+    },
+    "final_position": {
+      "leader_net_local_TCP_xyz_m": [
+        -0.21299929936580841,
+        1.2125897035663055e-07,
+        -6.518329953575375e-08
+      ],
+      "leader_final_position_error_m": 7.140314214668628e-07,
+      "follower_net_local_TCP_xyz_m": [
+        0.2108358583131149,
+        -1.9975518358265888e-05,
+        -0.0004212423317883074
+      ],
+      "follower_final_position_error_m": 0.0022048476964039838,
+      "requested_leader_final_offset_m": -0.213,
+      "measurement_sim_s": 149.272,
+      "measurement_phase": "HOLD",
+      "settling_after_push_s": 2.0
+    }
+  },
+  "follower_tolerance_m": 0.01,
+  "following": {
+    "samples": 4717,
+    "tolerance_m": 0.01,
+    "enforced": true,
+    "peak_error_m": 0.0025873090021817616,
+    "peak_sim_s": 145.148
+  }
+}

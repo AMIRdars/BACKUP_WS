@@ -1,0 +1,43 @@
+--- a/tools/phase2_xy_evidence.py
++++ b/tools/phase2_xy_evidence.py
+@@ -2,6 +2,24 @@
+ import numpy as np
+ from amir_compliance_control.tracking_tolerance import position_error_within
+ from amir_compliance_control.phase3_envelope import travel_envelope
++
++
++
++def shared_local_grasp_offsets(paths,quaternions):
++    """Both measured grasp offsets share one validated object rotation per row."""
++    from amir_compliance_control.grasp_geometry import quaternion_matrix
++    n=len(paths['object'])
++    if quaternions.shape!=(n,4) or any(paths[name].shape!=(n,3) for name in ['leader','follower','object']):
++        raise ValueError('matching measured grasp paths and quaternion rows required')
++    local={robot:np.empty_like(paths[robot]) for robot in ['leader','follower']}
++    for i,(center,q) in enumerate(zip(paths['object'],quaternions)):
++        rotation=quaternion_matrix(q).T
++        for robot in ['leader','follower']:
++            offset=paths[robot][i]-center
++            if not np.all(np.isfinite(offset)):
++                raise ValueError('finite measured world grasp positions required')
++            local[robot][i]=rotation@offset
++    return local
+ 
+ 
+ def motion_evidence(rows, displacement, base_displacement, tolerance=.01, *, phase3=False,extended_travel=False):
+@@ -88,13 +106,12 @@
+     else:
+         checks['leader_measured_final_error_within_position_tolerance']=position_error_within(metrics['leader']['endpoint_error_m'],tolerance)
+     checks['measured_3D_following_within_user_tolerance']=position_error_within(max(errors),tolerance)
++    local_grasp=shared_local_grasp_offsets(paths,array('payload_model_gt_orientation_xyzw',4)) if extended_travel else None
+     for robot in ('leader','follower'):
+         residual=np.linalg.norm(deltas[robot]-deltas['object'],axis=1)
+         metrics[robot]['legacy_world_offset_change_peak_m']=float(max(residual))
+         if extended_travel:
+-            from amir_compliance_control.grasp_geometry import relative_translation
+-            quaternions=array('payload_model_gt_orientation_xyzw',4)
+-            local=np.array([relative_translation(tcp,p,q) for tcp,p,q in zip(paths[robot],paths['object'],quaternions)])
++            local=local_grasp[robot]
+             residual=np.linalg.norm(local-local[0],axis=1)
+         metrics[robot]['grasp_translation_residual_peak_m']=float(max(residual))
+         checks[robot+'_grasp_translation_within_position_tolerance']=position_error_within(max(residual),tolerance)

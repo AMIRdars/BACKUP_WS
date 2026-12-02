@@ -1,0 +1,638 @@
+{
+  "report_date": "2026-11-30",
+  "formula_count": 42,
+  "page_count": 14,
+  "generator_sha256": "877f841cbb7c42368dabdbeda5977bae46e404e5cd7e7fdba2e5ebd05900986e",
+  "sources": [
+    {
+      "path": "audits/z_force_response_20261128/full250_15_restore/trial/experiment_policy.json",
+      "sha256": "d2054186c6805c47ee949d4d6f62240be48feb15b7e711bd9fe4d8efc8cffb7e"
+    },
+    {
+      "path": "audits/z_force_response_20261128/full250_15_restore/trial/follower_servo_response.json",
+      "sha256": "d2e963abf4285ad822548d48f045dd4ba88afab4399ac8e60ff6a744f738ffa8"
+    },
+    {
+      "path": "audits/z_force_response_20261128/full250_15_restore/trial/follower_xy_odometry_calibration.json",
+      "sha256": "05abd71255eaf71b13c59c475c558dfd1b1280ff5cfa49dcd5a5975e5e36721e"
+    },
+    {
+      "path": "audits/z_force_response_20261128/full250_15_restore/trial/source_hashes.json",
+      "sha256": "a83de3ab0c7f8c3de50b239e069b1b53276a02613a6b724358635aa19dc20182"
+    },
+    {
+      "path": "audits/z_force_response_20261128/full250_15_restore/trial/z_selected_timeseries.csv",
+      "sha256": "f45baea99ef923b4fa04eafbdf3b701f5c9c9251a96514c8dcbc38bb46ec9d21"
+    },
+    {
+      "path": "audits/z_force_response_20261128/full250_15_restore/z_config.json",
+      "sha256": "5179f6add5c0b1b337f7792858401433aee384de58cda17b98ba183b9541b0a0"
+    },
+    {
+      "path": "audits/z_force_response_20261128/qualified_result.json",
+      "sha256": "a6963531da89f3efe2e803efcee5ace08589ed50d54330c5bf7205d2fdb3bd56"
+    },
+    {
+      "path": "audits/z_force_response_20261128/readonly_graph.json",
+      "sha256": "16e4cfa698c6d15a138b4872662b07ce575aed020297ed315b1c1c8a1eceead2"
+    },
+    {
+      "path": "audits/z_force_response_20261128/summary.json",
+      "sha256": "f7aa79951b91f735fd7d3e69a74c62226389055909fa5649afac5e343d89d1e5"
+    },
+    {
+      "path": "src/humbleble_ws/amir_compliance_control/amir_compliance_control/arm_trajectory_bounds.py",
+      "sha256": "019ecad3f91bc015f6dba3876e48e2f07e9e49d21b8e1351f228f7d8827c74ca",
+      "definitions": [
+        {
+          "line": 5,
+          "definition": "def trajectory_times(sim, period, horizon, start_delay=0.):"
+        },
+        {
+          "line": 17,
+          "definition": "def streaming_knots(proposed_end, velocity, horizon, limits,"
+        }
+      ]
+    },
+    {
+      "path": "src/humbleble_ws/amir_compliance_control/amir_compliance_control/strict_arm_only.py",
+      "sha256": "611ec55839738672e2371a0d1af917fd962ccf3e4e8af8c04387d7f748f8c24d",
+      "definitions": [
+        {
+          "line": 29,
+          "definition": "class StrictArmOnly(ArmAdmittance):"
+        },
+        {
+          "line": 31,
+          "definition": "def __init__(self, *, defer_policy_lock=False, **kwargs):"
+        },
+        {
+          "line": 135,
+          "definition": "def lock_policy(self):"
+        },
+        {
+          "line": 139,
+          "definition": "def filtered(self, msg):"
+        },
+        {
+          "line": 166,
+          "definition": "def base_request(self, command):"
+        },
+        {
+          "line": 169,
+          "definition": "def control_force(self):"
+        },
+        {
+          "line": 174,
+          "definition": "def inject_test_fault(self, request, response, *, fault):"
+        },
+        {
+          "line": 180,
+          "definition": "def test_guard_inputs(self, q, drift):"
+        },
+        {
+          "line": 201,
+          "definition": "def local_health(self):"
+        },
+        {
+          "line": 210,
+          "definition": "def publish_command(self, publisher, message):"
+        },
+        {
+          "line": 220,
+          "definition": "def measured_q(self):"
+        },
+        {
+          "line": 224,
+          "definition": "def base_pose(self):"
+        },
+        {
+          "line": 230,
+          "definition": "def dls(self, q, v):"
+        },
+        {
+          "line": 235,
+          "definition": "def check_task_condition(self, q):"
+        },
+        {
+          "line": 240,
+          "definition": "def check_base_motion(self, drift, twist):"
+        },
+        {
+          "line": 247,
+          "definition": "def arm_reference_motion(self, actual, displacement, dt):"
+        },
+        {
+          "line": 251,
+          "definition": "def controller_debug(self):"
+        },
+        {
+          "line": 256,
+          "definition": "def enable(self, request, response):"
+        },
+        {
+          "line": 292,
+          "definition": "def trip(self, reason):"
+        },
+        {
+          "line": 309,
+          "definition": "def reset(self, request, response):"
+        },
+        {
+          "line": 316,
+          "definition": "def tick(self):"
+        },
+        {
+          "line": 512,
+          "definition": "def check_arm_corridor(self, actual):"
+        },
+        {
+          "line": 516,
+          "definition": "def main(args=None):"
+        }
+      ]
+    },
+    {
+      "path": "src/humbleble_ws/amir_compliance_control/amir_compliance_control/stroke_kinematics.py",
+      "sha256": "b48de828bca91b00b7a4f9556526e18c626b7abea77ed6c20d4ddaa6d4272cfc",
+      "definitions": [
+        {
+          "line": 12,
+          "definition": "def verify_stroke_branch(model,seed,origin,rotation,distance):"
+        },
+        {
+          "line": 19,
+          "definition": "def stroke_pose_velocity(model, q, velocity_x):"
+        },
+        {
+          "line": 27,
+          "definition": "def solve_stroke_pose(model,seed,target,rotation):"
+        }
+      ]
+    },
+    {
+      "path": "src/humbleble_ws/amir_compliance_control/amir_compliance_control/vertical_admittance.py",
+      "sha256": "b9de07d69188194ce66c93f4b83f54d3c537fbc06b14b98e5db11f058eead5e4",
+      "definitions": [
+        {
+          "line": 6,
+          "definition": "class VerticalAdmittance:"
+        },
+        {
+          "line": 7,
+          "definition": "def __init__(self, mass=2., damping=50., deadband=.5, speed=.02,"
+        },
+        {
+          "line": 31,
+          "definition": "def step(self, force, dt):"
+        },
+        {
+          "line": 79,
+          "definition": "def freeze(self):"
+        },
+        {
+          "line": 83,
+          "definition": "def set_reachable_bounds(self,lower,upper):"
+        }
+      ]
+    },
+    {
+      "path": "src/humbleble_ws/amir_compliance_control/amir_compliance_control/vertical_base_assist.py",
+      "sha256": "5f2a67a949f124bec4988de492bc7fda6f0478e47a5133b44de5c4cd45068d50",
+      "definitions": [
+        {
+          "line": 6,
+          "definition": "class VerticalBaseAssist:"
+        },
+        {
+          "line": 7,
+          "definition": "def __init__(self,on=.015,off=.030,persistence=.3,speed=.001,acceleration=.005,improvement=.001):"
+        },
+        {
+          "line": 19,
+          "definition": "def step(self,candidates,direction,dt,*,enabled=False,collision_permit=False,"
+        }
+      ]
+    },
+    {
+      "path": "src/humbleble_ws/amir_compliance_control/amir_compliance_control/wrench.py",
+      "sha256": "f8f42b3eb92d37b76e775f2918c5df5ef3bff4772bf2ed3b64f164ca0b644577",
+      "definitions": [
+        {
+          "line": 7,
+          "definition": "def finite(value, shape):"
+        },
+        {
+          "line": 14,
+          "definition": "def rotation(axis, angle):"
+        },
+        {
+          "line": 24,
+          "definition": "def origin(element):"
+        },
+        {
+          "line": 33,
+          "definition": "class LocalModel:"
+        },
+        {
+          "line": 34,
+          "definition": "def __init__(self, xml):"
+        },
+        {
+          "line": 65,
+          "definition": "def enable_cache(self, enabled=True):"
+        },
+        {
+          "line": 76,
+          "definition": "def frames(self, q):"
+        },
+        {
+          "line": 101,
+          "definition": "def jacobian(self, q):"
+        },
+        {
+          "line": 123,
+          "definition": "def interpolate(history, stamp, max_gap):"
+        },
+        {
+          "line": 130,
+          "definition": "def at_grasp(raw, sensor, grasp, sign):"
+        }
+      ]
+    },
+    {
+      "path": "src/humbleble_ws/amir_compliance_control/amir_compliance_control/wrench_preprocessor.py",
+      "sha256": "a4f3fcfb17971b5bda51ccf7887bba1f99badcac7e32594770b001fc4db4974c",
+      "definitions": [
+        {
+          "line": 23,
+          "definition": "def stamp(msg):"
+        },
+        {
+          "line": 27,
+          "definition": "class WrenchPreprocessor(Node):"
+        },
+        {
+          "line": 28,
+          "definition": "def __init__(self, **kwargs):"
+        },
+        {
+          "line": 84,
+          "definition": "def wall_watchdog(self):"
+        },
+        {
+          "line": 89,
+          "definition": "def wall_input_expired(self,wall):"
+        },
+        {
+          "line": 98,
+          "definition": "def process_ready_measurements(self):"
+        },
+        {
+          "line": 101,
+          "definition": "def fail(self, reason):"
+        },
+        {
+          "line": 107,
+          "definition": "def joint(self, msg):"
+        },
+        {
+          "line": 123,
+          "definition": "def odom(self, msg):"
+        },
+        {
+          "line": 139,
+          "definition": "def wrench(self, msg):"
+        },
+        {
+          "line": 151,
+          "definition": "def tare(self, request, response):"
+        },
+        {
+          "line": 163,
+          "definition": "def tick(self):"
+        },
+        {
+          "line": 200,
+          "definition": "def output(values):"
+        },
+        {
+          "line": 227,
+          "definition": "def main(args=None):"
+        }
+      ]
+    },
+    {
+      "path": "src/humbleble_ws/amir_compliance_control/amir_compliance_control/xyz_follower.py",
+      "sha256": "71d9e61455b75dcf64502d0267e53204b4262525b30e987a2fff98c1a35ba46c",
+      "definitions": [
+        {
+          "line": 28,
+          "definition": "class XYZFollower(StrictArmOnly):"
+        },
+        {
+          "line": 29,
+          "definition": "def __init__(self,**kwargs):"
+        },
+        {
+          "line": 73,
+          "definition": "def raw_wrench(self,msg):"
+        },
+        {
+          "line": 78,
+          "definition": "def filtered(self,msg):"
+        },
+        {
+          "line": 83,
+          "definition": "def odom_rotation(self):"
+        },
+        {
+          "line": 89,
+          "definition": "def task_pose(self,actual):"
+        },
+        {
+          "line": 96,
+          "definition": "def dls(self,q,v):"
+        },
+        {
+          "line": 102,
+          "definition": "def local_health(self):"
+        },
+        {
+          "line": 111,
+          "definition": "def publish_command(self,publisher,msg):"
+        },
+        {
+          "line": 117,
+          "definition": "def base_request(self,command):"
+        },
+        {
+          "line": 120,
+          "definition": "def enable(self,request,response):"
+        },
+        {
+          "line": 148,
+          "definition": "def request_stop(self,reason):"
+        },
+        {
+          "line": 153,
+          "definition": "def trip(self,reason):"
+        },
+        {
+          "line": 157,
+          "definition": "def update_reach(self,q,target_body,orientation,dt,direction):"
+        },
+        {
+          "line": 208,
+          "definition": "def stream_arm(self,q,qdot,dt):"
+        },
+        {
+          "line": 280,
+          "definition": "def tick(self):"
+        },
+        {
+          "line": 373,
+          "definition": "class XYZMobileFollower(XYZFollower):"
+        },
+        {
+          "line": 377,
+          "definition": "def run(mobile=False,args=None):"
+        },
+        {
+          "line": 385,
+          "definition": "def main(args=None):run(args=args)"
+        },
+        {
+          "line": 386,
+          "definition": "def mobile_main(args=None):run(True,args)"
+        }
+      ]
+    },
+    {
+      "path": "src/humbleble_ws/amir_compliance_control/amir_compliance_control/xyz_kinematics.py",
+      "sha256": "990d133b2eafff0feaf0ef397ebcf75c8a636cedbd6a9ac3dd5635df94ff9d25",
+      "definitions": [
+        {
+          "line": 8,
+          "definition": "def orientation_deviation(actual,reference):"
+        },
+        {
+          "line": 13,
+          "definition": "def xyz_velocity_dls(model,q,velocity,*,damping=.001,singular_stop=.001,margin=.01,speed=.03,"
+        },
+        {
+          "line": 37,
+          "definition": "def compensated_arm_velocity(rotation,world_velocity,body_twist,point_body):"
+        },
+        {
+          "line": 46,
+          "definition": "def vertical_margin(model,q,target,orientation,*,step=.005,max_height=.06,refinement=.001):"
+        },
+        {
+          "line": 55,
+          "definition": "def probe(height):"
+        },
+        {
+          "line": 85,
+          "definition": "def reach_candidates(model,q,target,orientation,*,step=.005,max_height=.06,base_step=.005):"
+        },
+        {
+          "line": 99,
+          "definition": "def reach_candidates_from_xml(xml,q,target,orientation,**kwargs):"
+        }
+      ]
+    },
+    {
+      "path": "src/humbleble_ws/amir_compliance_control/amir_compliance_control/xyz_leader.py",
+      "sha256": "27d96f2f077c84468e076640f10cddb9b9689d99aeca5d4fcd8a595edf18ec87",
+      "definitions": [
+        {
+          "line": 31,
+          "definition": "def xyz_reference(t,displacement,speed,acceleration):"
+        },
+        {
+          "line": 37,
+          "definition": "def xyz_ramped_reference(t,displacement,speed,acceleration):"
+        },
+        {
+          "line": 56,
+          "definition": "def xyz_pose_velocity(model,q,velocity):"
+        },
+        {
+          "line": 61,
+          "definition": "def verify_xyz_branch(model,q,origin,rotation,displacement):"
+        },
+        {
+          "line": 66,
+          "definition": "def verify_xyz_branch_from_xml(xml,q,origin,rotation,displacement):"
+        },
+        {
+          "line": 74,
+          "definition": "class XYZLeader(ArmOnlyLeader):"
+        },
+        {
+          "line": 75,
+          "definition": "def __init__(self,**kwargs):"
+        },
+        {
+          "line": 83,
+          "definition": "def path_reference(self,t,displacement):"
+        },
+        {
+          "line": 91,
+          "definition": "def goal(self,msg):"
+        },
+        {
+          "line": 122,
+          "definition": "def base_request(self,command):"
+        },
+        {
+          "line": 209,
+          "definition": "def main(args=None):"
+        }
+      ]
+    },
+    {
+      "path": "src/humbleble_ws/amir_compliance_control/amir_compliance_control/z_transport_launch.py",
+      "sha256": "3e4026c75314ea943f13ff6a8503880c7facf3a15644bb05a2c823a3327c8996",
+      "definitions": [
+        {
+          "line": 5,
+          "definition": "def nodes(folder,policy,speed,distance,calibration):"
+        }
+      ]
+    },
+    {
+      "path": "src/humbleble_ws/cooperative_transport_bringup/launch/compliance_z_admittance.launch.py",
+      "sha256": "0969cd7d7929d4d43b496f7127bb8b113f264e91fea5ebf20e79daea8d14bff1",
+      "definitions": [
+        {
+          "line": 8,
+          "definition": "def workspace():"
+        },
+        {
+          "line": 14,
+          "definition": "def setup(context):"
+        },
+        {
+          "line": 20,
+          "definition": "def generate_launch_description():"
+        }
+      ]
+    },
+    {
+      "path": "src/humbleble_ws/cooperative_transport_bringup/launch/compliance_z_round_trip.launch.py",
+      "sha256": "82c7e841e40c7b5bd0227bd39b9cd510d760c831f74ce7fb6f5159d1da3572b4",
+      "definitions": [
+        {
+          "line": 10,
+          "definition": "def generate_launch_description():"
+        }
+      ]
+    },
+    {
+      "path": "tools/z_admittance_runtime.py",
+      "sha256": "8340f8537afc1d1063e76459da78920bd1b4510beb35a9da547e1326d5801006",
+      "definitions": [
+        {
+          "line": 12,
+          "definition": "def setup(context):"
+        },
+        {
+          "line": 118,
+          "definition": "def completed(event,ctx):"
+        }
+      ]
+    },
+    {
+      "path": "tools/z_admittance_trial.py",
+      "sha256": "e82b4fc060f0674ce6a50900f972b15d39f3dd16db883922e8a4f8b0682e3e72",
+      "definitions": [
+        {
+          "line": 15,
+          "definition": "class ZFollowingGuard:"
+        },
+        {
+          "line": 17,
+          "definition": "def __init__(self):self.home=None"
+        },
+        {
+          "line": 19,
+          "definition": "def observe(self,row):"
+        },
+        {
+          "line": 30,
+          "definition": "def verify_grip_position_hold_ready(maintenance):"
+        },
+        {
+          "line": 43,
+          "definition": "def load(path):"
+        },
+        {
+          "line": 109,
+          "definition": "def plan(root,c):"
+        },
+        {
+          "line": 184,
+          "definition": "def return_segments(distance,c):"
+        },
+        {
+          "line": 197,
+          "definition": "def ascent_segments(c):"
+        },
+        {
+          "line": 206,
+          "definition": "def wait_local_settle(wait,sim,adm,*,label):"
+        },
+        {
+          "line": 209,
+          "definition": "def settled():"
+        },
+        {
+          "line": 219,
+          "definition": "def wait_goal_clock(wait,sim):"
+        },
+        {
+          "line": 232,
+          "definition": "def review_ascent_while_receiving(rows,c,tolerance,wait):"
+        },
+        {
+          "line": 250,
+          "definition": "def stop_z_before_historical_review(*,report,phase,sim,state,output,call,wait):"
+        },
+        {
+          "line": 266,
+          "definition": "def run_segmented_ascent(*,c,out,report,phase,sim,state,goal,wait,adm,checkpoint):"
+        },
+        {
+          "line": 293,
+          "definition": "def configure_policy(policy,c,out):"
+        },
+        {
+          "line": 307,
+          "definition": "def motion_evidence(rows,c,tolerance):"
+        },
+        {
+          "line": 345,
+          "definition": "def run_lowering(*,rows,c,tolerance,out,report,phase,sim,state,goal,wait,simwait,adm,base,latest,ascent_evidence=None):"
+        },
+        {
+          "line": 382,
+          "definition": "def settled():"
+        },
+        {
+          "line": 398,
+          "definition": "def stopped():"
+        },
+        {
+          "line": 412,
+          "definition": "def lowering_local_settled(adm):"
+        },
+        {
+          "line": 417,
+          "definition": "def round_trip_evidence(rows,c,tolerance):"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "ordinary_profiles_equal": {
+    "baseline": true,
+    "metre_trial": true
+  },
+  "speed_policy": [
+    {
+      "use_sim_time": true,
+      "urdf_file": "/home/dars5070/ros2_humble_ws/audits/whole_body_compliance_20261019/cp9_transport/generated/leader.urdf",
+      "speed_m_s": 1.0,
+      "max_distance_m": 220.0,
+      "acceleration_m_s2": 0.01,
+      "reference_acceleration_m_s2": 0.005,
+      "terminal_timeout_s": 10.0,
+      "actuator_ack_required": true
+    },
+    {
+      "use_sim_time": true,
+      "urdf_file": "/home/dars5070/ros2_humble_ws/audits/whole_body_compliance_20261019/cp9_transport/generated/follower.urdf",
+      "actuator_ack_required": true,
+      "allow_ungrasped_test": false,
+      "virtual_yaw_inertia": 20.0,
+      "virtual_yaw_damping": 1200.0,
+      "virtual_yaw_stiffness": 400.0,
+      "allocation_base_filter_hz": 8.0,
+      "base_gains": [
+        12.0,
+        12.0,
+        1.0
+      ],
+      "base_integral_gains": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "base_force_acceleration_gains": [
+        0.05,
+        0.0,
+        0.0
+      ],
+      "base_force_filter_hz": 0.1,
+      "base_stationary_hold": true,
+      "arm_command_horizon_s": 0.02,
+      "allocation_on_wrench": true,
+      "allocation_use_clock": true,
+      "base_cutoff_hz": 8.0,
+      "base_velocity_limits": [
+        1.05,
+        0.01,
+        0.001
+      ],
+      "base_acceleration_limits": [
+        0.05,
+        0.02,
+        0.002
+      ],
+      "allocation_base_cost_velocity": [
+        0.01,
+        0.01,
+        0.001
+      ]
+    },
+    {
+      "use_sim_time": true,
+      "urdf_file": "/home/dars5070/ros2_humble_ws/audits/whole_body_compliance_20261019/cp9_transport/generated/follower.urdf",
+      "calibration_file": "test-unused.json"
+    }
+  ],
+  "scope": "ideal existing virtual mechanics linearization only; Gazebo acceptance remains mandatory",
+  "delays": [],
+  "virtual_mechanics_source": "startup_carry_03/control_policy.json; unchanged software virtual mechanics, not physical mass identification",
+  "linear_poles": [
+    [
+      -7.278136964733179,
+      0.0
+    ],
+    [
+      -5.6742126528114,
+      0.0
+    ],
+    [
+      -0.3042874438913472,
+      0.0
+    ]
+  ],
+  "steady_ramp_deflection_m": 0.00025,
+  "force_memory_unit_tests": "clock_allocation_unit.log",
+  "passed": true
+}

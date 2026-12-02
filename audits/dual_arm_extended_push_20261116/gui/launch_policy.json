@@ -1,0 +1,44 @@
+{
+  "mode": "DUAL_ARM_ONLY",
+  "leader_arm_distance_m": 0.213,
+  "dual_arm_return": true,
+  "motion_sequence": [
+    "pull",
+    "push"
+  ],
+  "follower_tracking_tolerance_m": 0.01,
+  "native_grasp_translation_guard_m": 0.002,
+  "tolerance_scope": "measured inter-arm displacement and follower final position; not grip slip, F/T or sensor timing",
+  "leader_arm_push_speed_m_s": 0.015,
+  "leader_arm_push_distance_m": 0.426,
+  "leader_arm_signed_strokes_m": [
+    0.213,
+    -0.426
+  ],
+  "leader_arm_final_offset_m": -0.213,
+  "reverse_profile_basis": "entire asymmetric segment independently verified for both arms; unchanged joint/acceleration bounds",
+  "leader_arm_speed_m_s": 0.0536,
+  "requested_arm_speed_m_s": 0.0536,
+  "base_fixture": false,
+  "physical_base_approach": true,
+  "both_base_commands_after_approach": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "follower_force_source": "own Gazebo wrist F/T",
+  "follower_stiffness_N_m": 0.0,
+  "force_deadband_N": 0.003,
+  "native_contact_cfm": 0.05,
+  "native_baseline_contact_cfm": 0.05,
+  "contact_solver_scope": "generated world only; source world and URDF unchanged; explicit requalification",
+  "virtual_mass_kg": 0.25,
+  "virtual_damping_Ns_m": 4.325,
+  "admittance_scale": 0.125,
+  "admittance_time_constant_s": 0.057803468208092484,
+  "deadband_basis": "previous native stationary measured absolute XY max 0.00287245N; experimental only",
+  "legacy_forward_distance_m": "1.0",
+  "legacy_translation_velocity_m_s": "0.1",
+  "legacy_route_used": false,
+  "gui_review_mode": "paused"
+}

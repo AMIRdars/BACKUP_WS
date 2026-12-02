@@ -1,0 +1,88 @@
+--- a/tools/amir_phase3_xy_report.py
++++ b/tools/amir_phase3_xy_report.py
+@@ -8,11 +8,14 @@
+ from phase3_xy_evidence import motion_evidence
+ from amir_compliance_control.xy_base_split import validate_xy_calibration
+ from amir_compliance_control.wrench import LocalModel
++from compact_history import CompactHistory
+ 
+ 
+ def generate(case):
+     case=Path(case).resolve();result_name='held_result.json' if (case/'held_result.json').exists() else 'result.json'
+-    result=json.loads((case/result_name).read_text());rows=list(csv.DictReader((case/'timeseries.csv').open()))
++    result=json.loads((case/result_name).read_text());rows=CompactHistory()
++    with (case/'timeseries.csv').open() as source:
++        for row in csv.DictReader(source):rows.append(row)
+     if not result.get('xy_phase3'):raise ValueError('explicit Phase 3 run required')
+     frozen=json.loads((case/'xy_motion_evidence.json').read_text());end=frozen['end_sim_s']
+     confirmation=None
+@@ -39,17 +42,21 @@
+     actual=a('adm_p_actual_m',3);home=a('adm_p_home_m',3)
+     checks['height_and_orientation_inside_existing_guards']=np.max(abs(actual[:,2]-home[:,2]))<.002 and np.max(np.linalg.norm(a('adm_orientation_error_rad',3),axis=1))<.01
+     checks['source_dt_inside_existing_guard']=all(0<float(r['adm_dt_control_s'])<=.05 for r in selected)
++    paths={name:a(prefix,3) for name,prefix in [('leader','leader_tcp_world_evaluation'),
++        ('follower','follower_tcp_world_evaluation'),('object','payload_model_gt_position')]}
++    tracking=a('adm_e_track_xy_m',2);base_command=a('follower_base_cmd',3)
++    odom=a('follower_odom_twist',3);residual_velocity=a('adm_arm_residual_velocity_body_m_s',2)
+     fig,ax=plt.subplots(5,2,figsize=(15,17),constrained_layout=True)
+     for j,axis in enumerate('XY'):
+         for name,prefix in [('leader','leader_tcp_world_evaluation'),('follower','follower_tcp_world_evaluation'),('object','payload_model_gt_position')]:
+-            p=a(prefix,3);ax[0,j].plot(t,(p[:,j]-p[0,j])*1000,label=name)
++            p=paths[name];ax[0,j].plot(t,(p[:,j]-p[0,j])*1000,label=name)
+         ax[0,j].set_ylabel('World '+axis+' displacement [mm]')
+         ax[1,j].plot(t,(actual-home)[:,j]*1000,label='measured e_arm')
+-        ax[1,j].plot(t,a('adm_e_track_xy_m',2)[:,j]*1000,label='arm tracking error')
++        ax[1,j].plot(t,tracking[:,j]*1000,label='arm tracking error')
+         ax[1,j].set_ylabel(axis+' local arm deviation [mm]')
+-        ax[2,j].plot(t,a('follower_base_cmd',3)[:,j]*1000,label='base command')
+-        ax[2,j].plot(t,a('follower_odom_twist',3)[:,j]*1000,label='measured raw odom')
+-        ax[2,j].plot(t,a('adm_arm_residual_velocity_body_m_s',2)[:,j]*1000,label='arm residual velocity')
++        ax[2,j].plot(t,base_command[:,j]*1000,label='base command')
++        ax[2,j].plot(t,odom[:,j]*1000,label='measured raw odom')
++        ax[2,j].plot(t,residual_velocity[:,j]*1000,label='arm residual velocity')
+         ax[2,j].set_ylabel(axis+' velocity [mm/s]')
+         robot=['leader','follower'][j]
+         for side in ['left','right']:ax[3,j].plot(t,[float(r[robot+'_native_'+side+'_force_N']) for r in selected],label=robot+' '+side)
+@@ -80,25 +87,27 @@
+     plt.close(fig)
+     wf,wa=plt.subplots(2,2,figsize=(14,8),constrained_layout=True)
+     for j,robot in enumerate(['leader','follower']):
+-        for i,axis in enumerate('XYZ'):wa[0,j].plot(t,a(robot+'_wrench_raw',6)[:,i],label='sensor F'+axis)
++        wrench=a(robot+'_wrench_raw',6)
++        for i,axis in enumerate('XYZ'):wa[0,j].plot(t,wrench[:,i],label='sensor F'+axis)
+         wa[0,j].set_title(robot+' measured wrist F/T (sensor frame)');wa[0,j].set_ylabel('Force [N]')
++    wrench_increment=a('adm_wrench_increment',6);reference_velocity=a('adm_ee_reference_velocity_initial_m_s',2)
+     for i,axis in enumerate('XY'):
+-        wa[1,0].plot(t,a('adm_wrench_increment',6)[:,i],label='tared body F'+axis)
+-        wa[1,1].plot(t,a('adm_ee_reference_velocity_initial_m_s',2)[:,i]*1000,label='own admittance v'+axis)
++        wa[1,0].plot(t,wrench_increment[:,i],label='tared body F'+axis)
++        wa[1,1].plot(t,reference_velocity[:,i]*1000,label='own admittance v'+axis)
+     wa[1,0].set_title('Follower own tared wrench');wa[1,0].set_ylabel('Force increment [N]')
+     wa[1,1].set_title('Follower local-force reference');wa[1,1].set_ylabel('EE reference velocity [mm/s]')
+     for panel in wa.flat:panel.grid(alpha=.2);panel.legend(fontsize=8);panel.set_xlabel('Observer simulation time from motion start [s]')
+     for ext in ['png','pdf']:wf.savefig(case/('phase3_wrench.'+ext),dpi=130)
+     plt.close(wf)
+-    joints={name:[] for name in ['leader','follower']}
++    joint_sample_counts={name:0 for name in ['leader','follower']}
+     t0=float(selected[0]['sim_time'])
+     for line in (case/'jtc_state_samples.jsonl').open():
+         row=json.loads(line)
+         if row['phase'] in ['leader_translation','HOLD'] and t0<=row['stamp_s']<=end:
+-            joints[row['robot']].append(row)
++            joint_sample_counts[row['robot']]+=1
+     jf,ja=plt.subplots(2,2,figsize=(14,9),constrained_layout=True)
+     for column,robot in enumerate(['leader','follower']):
+-        checks[robot+'_JTC_state_diagnostics_present']=len(joints[robot])>1
++        checks[robot+'_JTC_state_diagnostics_present']=joint_sample_counts[robot]>1
+         # Use joint_states for physical measurements, independently of the
+         # unchanged JTC open_loop_control setting. Keep JTC logs as API evidence.
+         q=a(robot+'_q_actual',5);v=a(robot+'_qdot_actual',5)
+@@ -128,7 +137,7 @@
+         current_control_matches_snapshot=control_sources,
+         archived_control_integrity=archived_sources,
+         analysis_source_sha256={str(path.relative_to(root)):hashlib.sha256(path.read_bytes()).hexdigest() for path in
+-            [Path(__file__).resolve(),root/'tools/phase3_xy_evidence.py',root/'tools/phase2_xy_evidence.py']})
++            [Path(__file__).resolve(),root/'tools/phase3_xy_evidence.py',root/'tools/phase2_xy_evidence.py',root/'tools/compact_history.py']})
+     (case/'phase3_evidence.json').write_text(json.dumps(motion,indent=2))
+     title='Phase 3: Xアーム先行・Y台車主軸' if primary else 'Phase 3: アーム先行・台車補助'
+     grip_note=''

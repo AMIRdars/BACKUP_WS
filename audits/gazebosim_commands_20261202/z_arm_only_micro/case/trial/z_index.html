@@ -1,0 +1,149 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>AMIR Z実測結果</title><style>body{font:16px sans-serif;max-width:1400px;margin:25px auto;padding:12px}img{width:100%}pre{white-space:pre-wrap}</style><h1>Z方向：保存ログによる実測結果</h1><p><strong>総合判定：PASS</strong></p><p>実行結果：True / 記録・安全確認：True。。</p><p>動作順序：上昇 → 下降して初期位置へ復帰。</p><p>第1区間の軌道：quintic position。観測側の停止記録：None</p><p><a href="z_selected_timeseries.csv">Z時系列CSV</a> / <a href="z_plot_summary.json">集計JSON</a> / <a href="result.json">元の結果</a></p><p>物体GTと台車間距離は評価専用で、フォロワー制御の入力ではありません。可動余裕未取得は空欄とし、推測で補っていません。</p><img src="z_measured.png"><img src="z_direction_response.png"><img src="z_joint_states.png"><img src="z_diagnostics.png"><pre>{
+  &quot;passed&quot;: true,
+  &quot;runtime_error&quot;: null,
+  &quot;motion_order&quot;: &quot;up_down&quot;,
+  &quot;assist_validation_profile&quot;: &quot;normal&quot;,
+  &quot;normal_15mm_assist_policy_qualified&quot;: false,
+  &quot;return_to_start&quot;: false,
+  &quot;end_displacement_m&quot;: {
+    &quot;leader&quot;: [
+      -2.922871095600854e-06,
+      -1.0344205591173813e-08,
+      0.004999255205311415
+    ],
+    &quot;follower&quot;: [
+      2.933722560216623e-06,
+      -9.972215185557407e-10,
+      0.004805720164627103
+    ],
+    &quot;object&quot;: [
+      -4.158707639698449e-06,
+      1.6247508889801033e-08,
+      0.004901926263714218
+    ]
+  },
+  &quot;measured_Z_range_m&quot;: {
+    &quot;leader&quot;: [
+      -2.648570252006266e-11,
+      0.004999255728185381
+    ],
+    &quot;follower&quot;: [
+      0.0,
+      0.004805720164627103
+    ],
+    &quot;object&quot;: [
+      0.0,
+      0.004901926263714218
+    ]
+  },
+  &quot;following_difference_peak_m&quot;: 0.000834605476269648,
+  &quot;Fz_increment_range_N&quot;: [
+    -3.3908402820070905e-06,
+    0.012840337271632024
+  ],
+  &quot;z_reference_change_m&quot;: 0.004805690921372063,
+  &quot;safe_stop_verified&quot;: true,
+  &quot;grasp_held_after_stop&quot;: true,
+  &quot;gripper_hold_verified&quot;: true,
+  &quot;follower_base_command_peak_m_s&quot;: 0.0,
+  &quot;follower_raw_odom_speed_peak_m_s&quot;: 2.5753808684093427e-14,
+  &quot;scope&quot;: &quot;actual saved run; base-assisted success requires observed margin-triggered movement, not only a dry-run prediction&quot;,
+  &quot;observer_alignment&quot;: {
+    &quot;source_past_bounds_s&quot;: {
+      &quot;leader_joint&quot;: 0.05,
+      &quot;leader_wrench&quot;: 0.05,
+      &quot;leader_odom&quot;: 0.05,
+      &quot;follower_joint&quot;: 0.05,
+      &quot;follower_wrench&quot;: 0.05,
+      &quot;follower_odom&quot;: 0.05,
+      &quot;filtered_wrench&quot;: 0.05,
+      &quot;leader_GT_receipt&quot;: 0.1,
+      &quot;follower_GT_receipt&quot;: 0.1,
+      &quot;cooperative_payload_GT_receipt&quot;: 0.1
+    },
+    &quot;source_future_bound_s&quot;: 0.02,
+    &quot;max_valid_gap_bound_s&quot;: 0.05,
+    &quot;alignment_wall_timeout_s&quot;: 0.15,
+    &quot;valid_samples&quot;: 1593,
+    &quot;alignment_waits&quot;: 0,
+    &quot;deferred_raw_snapshots&quot;: 0,
+    &quot;max_wait_wall_s&quot;: 0.0,
+    &quot;max_wait_sim_s&quot;: 0.0,
+    &quot;max_valid_gap_sim_s&quot;: 0.012000000000000455,
+    &quot;deferred_raw_inputs&quot;: &quot;z_observer_unaligned.jsonl&quot;,
+    &quot;deferred_event_index&quot;: &quot;events.jsonl: z_observer_alignment_pending&quot;,
+    &quot;scope&quot;: &quot;wait for coherent inputs before assembling CSV rows; no timestamp changes/interpolation&quot;
+  },
+  &quot;deferred_raw_snapshot_count&quot;: 0,
+  &quot;deferred_raw_inputs_sha256&quot;: &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;,
+  &quot;base_assist_observed&quot;: false,
+  &quot;analysis_checks&quot;: {
+    &quot;active_observation_present&quot;: true,
+    &quot;measured_3D_following_inside_budget&quot;: true,
+    &quot;coherent_observer_rows_all_accounted_for&quot;: true,
+    &quot;coherent_observer_gap_bounded&quot;: true,
+    &quot;coherent_observer_wait_deadlines&quot;: true,
+    &quot;all_deferred_raw_inputs_preserved&quot;: true,
+    &quot;leader_joint_stamp_s_fresh&quot;: true,
+    &quot;leader_wrench_stamp_s_fresh&quot;: true,
+    &quot;leader_gt_receipt_sim_time_fresh&quot;: true,
+    &quot;leader_measured_joint_margin&quot;: true,
+    &quot;leader_measured_URDF_velocity&quot;: true,
+    &quot;follower_joint_stamp_s_fresh&quot;: true,
+    &quot;follower_wrench_stamp_s_fresh&quot;: true,
+    &quot;follower_gt_receipt_sim_time_fresh&quot;: true,
+    &quot;follower_measured_joint_margin&quot;: true,
+    &quot;follower_measured_URDF_velocity&quot;: true,
+    &quot;static_Fz_reference_not_updated&quot;: true,
+    &quot;follower_arm_home_not_relatched&quot;: true,
+    &quot;base_Y_yaw_commands_zero&quot;: true,
+    &quot;ARM_ONLY_base_command_zero&quot;: true,
+    &quot;ARM_ONLY_actual_odom_stopped&quot;: true,
+    &quot;recorded_source_snapshot_integrity&quot;: true
+  },
+  &quot;analysis_passed&quot;: true,
+  &quot;analysis_source_sha256&quot;: &quot;48105f090bab038d7802d5c9c76289b4555fdd03b8a603eb8fcc09b5db614fb8&quot;,
+  &quot;z_phase&quot;: &quot;1C&quot;,
+  &quot;overall_passed&quot;: true,
+  &quot;assist_observation_required&quot;: false,
+  &quot;ascent_profile&quot;: &quot;quintic position&quot;,
+  &quot;recorded_observer_stop_event&quot;: null,
+  &quot;measured_motion_evidence&quot;: {
+    &quot;passed&quot;: true,
+    &quot;checks&quot;: {
+      &quot;finite_measured_paths&quot;: true,
+      &quot;leader_actual_arrival&quot;: true,
+      &quot;follower_actual_arrival&quot;: true,
+      &quot;object_actual_arrival&quot;: true,
+      &quot;following_3D_inside_position_budget&quot;: true,
+      &quot;follower_uses_measured_sensor&quot;: true,
+      &quot;actual_Z_following_not_just_goal&quot;: true,
+      &quot;measured_Fz_exceeds_configured_deadband&quot;: true,
+      &quot;height_retained_during_hold&quot;: true
+    },
+    &quot;end_displacements_m&quot;: {
+      &quot;leader&quot;: [
+        -2.922871095600854e-06,
+        -1.0344205591173813e-08,
+        0.004999255205311415
+      ],
+      &quot;follower&quot;: [
+        2.933722560216623e-06,
+        -9.972215185557407e-10,
+        0.004805720164627103
+      ],
+      &quot;object&quot;: [
+        -4.158707639698449e-06,
+        1.6247508889801033e-08,
+        0.004901926263714218
+      ]
+    },
+    &quot;max_following_error_m&quot;: 0.000834605476269648,
+    &quot;assist_validation_profile&quot;: &quot;normal&quot;,
+    &quot;assist_observation_required&quot;: false,
+    &quot;assist_observed&quot;: false,
+    &quot;assist_qualification_checks&quot;: {},
+    &quot;normal_15mm_assist_policy_qualified&quot;: false,
+    &quot;scope&quot;: &quot;measured Z transport; base-assist qualification requires observed activation, recovery and stop&quot;
+  }
+}</pre></html>

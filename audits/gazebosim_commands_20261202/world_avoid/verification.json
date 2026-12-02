@@ -1,0 +1,59 @@
+{
+  "name": "world_avoid",
+  "block": 14,
+  "kind": "world",
+  "domain": 230,
+  "documented_command": "ros2 launch amir_transport_world validation_world.launch.py    scenario:=avoid headless:=false gui_nvidia_offload:=true",
+  "executed_argv": [
+    "ros2",
+    "launch",
+    "amir_transport_world",
+    "validation_world.launch.py",
+    "scenario:=avoid",
+    "headless:=false",
+    "gui_nvidia_offload:=true",
+    "output_directory:=/home/dars5070/ros2_humble_ws/audits/gazebosim_commands_20261202/world_avoid/case"
+  ],
+  "state": "passed",
+  "launch_pid": 910593,
+  "elapsed_s": 27.871483056020224,
+  "scene_checks": {
+    "payload_height_matches": true,
+    "payload_bottom_matches": true,
+    "supported_by_start_table": true,
+    "pose_fresh": true,
+    "automatic_transport_disabled": true,
+    "all_controllers_active": true,
+    "leader_joints": true,
+    "follower_joints": true,
+    "leader_ft": true,
+    "follower_ft": true,
+    "no_duplicate_writer_/leader/rover_twist": true,
+    "no_duplicate_writer_/leader/arm_controller/joint_trajectory": true,
+    "no_duplicate_writer_/leader/mecanum_drive_controller/reference_unstamped": true,
+    "no_duplicate_writer_/follower/rover_twist": true,
+    "no_duplicate_writer_/follower/arm_controller/joint_trajectory": true,
+    "no_duplicate_writer_/follower/mecanum_drive_controller/reference_unstamped": true
+  },
+  "returncode": 0,
+  "gui_window_seen": true,
+  "timed_out": false,
+  "cleanup": {
+    "command": [
+      "/usr/bin/ign",
+      "gazebo",
+      "-r",
+      "-v",
+      "2",
+      "/home/dars5070/ros2_humble_ws/audits/gazebosim_commands_20261202/world_avoid/case/worlds/avoid.sdf",
+      "--force-version",
+      "6"
+    ],
+    "group": 910678,
+    "owned_signals": [
+      "SIGINT"
+    ],
+    "exit_code": 0,
+    "remaining_group_pids": []
+  }
+}

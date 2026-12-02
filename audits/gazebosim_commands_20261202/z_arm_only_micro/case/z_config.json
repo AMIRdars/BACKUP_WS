@@ -1,0 +1,38 @@
+{
+  "phase": "1C",
+  "simulation_profile": "lightweight",
+  "displacement_xyz_m": [
+    0.0,
+    0.0,
+    0.005
+  ],
+  "speed_m_s": 0.001,
+  "base_assist": false,
+  "reach_dry_run": false,
+  "reach_limited_upward_reference": false,
+  "early_assist_validation": false,
+  "return_to_start": false,
+  "top_hold_s": 2.0,
+  "return_speed_m_s": 0.001,
+  "return_step_m": 0.005,
+  "return_continuous": false,
+  "ascent_step_m": 0.0,
+  "ascent_ramp_enabled": false,
+  "grip_position_hold_validation": false,
+  "require_base_assist_observed": true,
+  "x_admittance_profile": {
+    "mass_kg": 2.0,
+    "damping_ns_m": 2.0,
+    "stiffness_n_m": 0.0
+  },
+  "scope": "supervised Gazebo micro-trial; not autonomous hardware operation",
+  "controller_parameters": {
+    "z_mass_kg": 2.0,
+    "z_damping_ns_m": 10.0,
+    "z_force_deadband_n": 0.003,
+    "z_speed_m_s": 0.002,
+    "z_acceleration_m_s2": 0.05,
+    "z_offset_limit_m": 0.03,
+    "z_margin_off_m": 0.03
+  }
+}

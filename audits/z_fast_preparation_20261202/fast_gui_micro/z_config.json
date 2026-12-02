@@ -1,0 +1,70 @@
+{
+  "phase": "2C",
+  "simulation_profile": "lightweight",
+  "displacement_xyz_m": [
+    0.0,
+    0.0,
+    -0.005
+  ],
+  "speed_m_s": 0.0012,
+  "base_assist": true,
+  "reach_dry_run": true,
+  "reach_limited_upward_reference": false,
+  "early_assist_validation": false,
+  "return_to_start": true,
+  "top_hold_s": 2.0,
+  "return_speed_m_s": 0.0012,
+  "return_step_m": 0.005,
+  "return_continuous": true,
+  "ascent_step_m": 0.0,
+  "ascent_ramp_enabled": true,
+  "grip_position_hold_validation": true,
+  "require_base_assist_observed": false,
+  "x_admittance_profile": {
+    "mass_kg": 2.0,
+    "damping_ns_m": 2.0,
+    "stiffness_n_m": 0.0
+  },
+  "scope": "supervised Gazebo micro-trial; not autonomous hardware operation",
+  "controller_parameters": {
+    "z_mass_kg": 2.0,
+    "z_damping_ns_m": 5.0,
+    "z_force_deadband_n": 0.003,
+    "z_speed_m_s": 0.002,
+    "z_acceleration_m_s2": 0.05,
+    "z_offset_limit_m": 0.03,
+    "z_margin_off_m": 0.02,
+    "z_force_rate_limit_n_s": 0.01,
+    "z_force_direction_confirmation": true
+  },
+  "motion_order": "down_up",
+  "reach_limited_downward_reference": true,
+  "downward_preflight": {
+    "arms": {
+      "leader": {
+        "last_valid_depth_m": 0.396,
+        "limiting_reason": "stroke pose residual outside numerical acceptance",
+        "home_TCP_m": [
+          0.47498745342665516,
+          -1.7447263379971614e-06,
+          0.6569019237499536
+        ]
+      },
+      "follower": {
+        "last_valid_depth_m": 0.396,
+        "limiting_reason": "stroke pose residual outside numerical acceptance",
+        "home_TCP_m": [
+          0.47498745342665516,
+          -1.7447263379971614e-06,
+          0.6569019237499536
+        ]
+      }
+    },
+    "selected_depth_m": 0.376,
+    "endpoint_reserve_m": 0.02,
+    "resolution_m": 0.001,
+    "scope": "native fixed-orientation local IK; physical grasp/collision guards still required"
+  },
+  "preparation_profile": "fast",
+  "preparation_cache_directory": "/home/dars5070/ros2_humble_ws/src/humbleble_ws/cooperative_transport_bringup/config/native_preparation_cache"
+}

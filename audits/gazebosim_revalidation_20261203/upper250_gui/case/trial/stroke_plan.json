@@ -1,0 +1,76 @@
+{
+  "scope": "unchanged native URDF, numeric fixed-orientation XYZ preflight; not physical force qualification",
+  "displacement_xyz_m": [
+    0.0,
+    0.0,
+    0.25
+  ],
+  "duration_s": 169.01041666666666,
+  "arms": {
+    "leader": {
+      "peak_joint_speed_rad_s": 0.019875439031459725,
+      "peak_joint_acceleration_rad_s2": 0.016386279002266798,
+      "end_q": [
+        -7.295906471720513e-22,
+        1.1331112466683586,
+        -0.3750784005689926,
+        -0.7580328414698166,
+        1.570796
+      ],
+      "return": {
+        "peak_joint_speed_rad_s": 0.01987554201125008,
+        "peak_joint_acceleration_rad_s2": 0.01638638017683274,
+        "end_q": [
+          -6.506245477762677e-22,
+          1.4000004981635092,
+          -1.5999980270032077,
+          0.19999752828643297,
+          1.570796
+        ],
+        "end_position_error_m": 7.769714032564542e-07
+      }
+    },
+    "follower": {
+      "peak_joint_speed_rad_s": 0.019875439031459725,
+      "peak_joint_acceleration_rad_s2": 0.016386279002266798,
+      "end_q": [
+        -7.295906471720513e-22,
+        1.1331112466683586,
+        -0.3750784005689926,
+        -0.7580328414698166,
+        1.570796
+      ],
+      "return": {
+        "peak_joint_speed_rad_s": 0.01987554201125008,
+        "peak_joint_acceleration_rad_s2": 0.01638638017683274,
+        "end_q": [
+          -6.506245477762677e-22,
+          1.4000004981635092,
+          -1.5999980270032077,
+          0.19999752828643297,
+          1.570796
+        ],
+        "end_position_error_m": 7.769714032564542e-07
+      }
+    }
+  },
+  "return_duration_s": 169.01041666666666,
+  "return_profile": "continuous quintic velocity ramps and cruise, local follower settling at endpoint",
+  "return_segments": 1,
+  "return_local_settling_max_s": 30.0,
+  "round_trip_nominal_s_excluding_follower_settling": 344.0208333333333,
+  "ascent_profile": "quintic velocity ramps and cruise",
+  "speed_policy": {
+    "joint_speed_rad_s": 0.03,
+    "joint_acceleration_rad_s2": 0.15,
+    "tcp_acceleration_m_s2": 0.0012,
+    "selected_speed_m_s": 0.0015,
+    "return_speed_m_s": 0.0015,
+    "reverse_distance_limit_m": 0.25,
+    "trajectory_start_delay_s": 0.0,
+    "follower_acceleration_limit_m_s2": [
+      0.02,
+      0.02
+    ]
+  }
+}

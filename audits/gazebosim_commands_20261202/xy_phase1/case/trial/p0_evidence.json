@@ -1,0 +1,98 @@
+{
+  "folder": "/home/dars5070/ros2_humble_ws/audits/gazebosim_commands_20261202/xy_phase1/case/trial",
+  "result_source": "held_result.json",
+  "passed": true,
+  "checks": {
+    "result_passed": true,
+    "safe_stop_verified": true,
+    "base_cmd_all_zero": true,
+    "home_latched_once": true,
+    "e_arm_is_actual_minus_home": true,
+    "e_track_is_reference_minus_actual": true,
+    "adm_is_reference_minus_home": true,
+    "base_odom_drift_below_existing_1mm_guard": true,
+    "all_active_ARM_ONLY": true,
+    "all_active_rotation_tracking_disabled": true,
+    "single_writer:base_cmd": true,
+    "single_writer:rover_twist": true,
+    "single_writer:mecanum_drive_controller/reference_unstamped": true,
+    "single_writer:arm_controller/joint_trajectory": true,
+    "local_only:follower_arm_only": true,
+    "local_only:wrench_preprocessor": true,
+    "actual_final_reference_all_zero": true,
+    "grasp_held_after_stop": true,
+    "gripper_hold_verified": true,
+    "source_dt_inside_existing_guard": true,
+    "body_world_drift_below_existing_1mm_guard": true,
+    "leader_world_base_drift_below_1mm": true,
+    "native_contact:leader/left": true,
+    "native_force_band:leader/left": true,
+    "native_contact:leader/right": true,
+    "native_force_band:leader/right": true,
+    "native_contact:follower/left": true,
+    "native_force_band:follower/left": true,
+    "native_contact:follower/right": true,
+    "native_force_band:follower/right": true
+  },
+  "stage": "AF-2",
+  "error": null,
+  "fault": "none",
+  "endpoint_stop_reasons": {
+    "leader": "shared emergency stop",
+    "follower": "shared emergency stop"
+  },
+  "leader_distance_m": 1.2567724638756772e-13,
+  "leader_peak_speed_m_s": 0.014999999995358858,
+  "arm_actual_displacement_peak_m": 0.0025279800709214323,
+  "track_error_peak_m": 1.49051750275294e-05,
+  "base_odom_drift_peak_m": 1.0444479758275033e-08,
+  "base_odom_speed_peak_m_s": 2.6110654663393233e-06,
+  "force_increment_peak_N": 4.789484274816287,
+  "dt_control_range_s": [
+    0.01999999999999602,
+    0.020000000000010232
+  ],
+  "stop_latency_wall_s": null,
+  "scope": "native friction grasp; both bases stopped; leader arm drives payload; no base restraint fixture",
+  "leader_arm_actual_retraction_m": -0.001999431891251957,
+  "leader_world_base_displacement_xyz_m": [
+    -2.07124707651829e-06,
+    4.185077482694353e-07,
+    -1.3902768259520593e-08
+  ],
+  "leader_world_base_distance_xy_m": 2.113105105608123e-06,
+  "follower_world_base_drift_peak_m": 6.725681568318196e-06,
+  "object_world_displacement_xyz_m": [
+    0.0020050755520845415,
+    0.0017032771687192725,
+    7.552320372528065e-06
+  ],
+  "follower_base_fixture": false,
+  "follower_joint_actual_change_rad": [
+    -0.003039313402900143,
+    0.006507831564420696,
+    -0.007615273909119535,
+    0.0011074429831680888,
+    -1.5232259897857148e-12
+  ],
+  "minimum_joint_margin_rad": 0.9496342430621407,
+  "minimum_task_singular_value_m": 0.2515503122309201,
+  "maximum_height_error_m": 9.870406502576756e-06,
+  "maximum_orientation_error_rad": 0.0030415230327041015,
+  "leader_left_normal_force_range_N": [
+    15.816623704939138,
+    17.27121153484265
+  ],
+  "leader_right_normal_force_range_N": [
+    19.31883371645948,
+    20.22057550869529
+  ],
+  "follower_left_normal_force_range_N": [
+    16.429404535045684,
+    18.59685221437355
+  ],
+  "follower_right_normal_force_range_N": [
+    19.26693017494175,
+    21.45880156348781
+  ]
+}

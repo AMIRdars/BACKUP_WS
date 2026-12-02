@@ -1,0 +1,56 @@
+common:
+  floor: [10.0, 6.0]
+  gravity: 9.81
+  max_step_size: 0.001
+  # Exact local geometry/inertial/contact values of the native Z-trial payload.
+  payload_size: [1.20, 0.03, 0.08]
+  payload_mass: 0.5
+  payload_rpy: [1.5707963267948966, 0.0, 0.0]
+  payload_inertia:
+    ixx: 0.000304
+    iyy: 0.060267
+    izz: 0.060038
+    ixy: 0.0
+    ixz: 0.0
+    iyz: 0.0
+  payload_friction: {mu: 10.0, mu2: 10.0}
+  payload_contact: {kp: 100000.0, kd: 50.0, max_vel: 0.01, min_depth: 0.0001}
+  # Match compliance_z_lower_return's native payload center Z = 0.650 m.
+  # At roll=pi/2 the world vertical thickness is 0.03 m.
+  transport_bottom: 0.635
+  support_height: 0.635
+  payload_initial_gap: 0.0
+  start_center: [-3.5, 0.0]
+  goal_center: [3.5, 0.0]
+  robot_width_assumed: 0.45
+  clearance: 0.05
+  robot_spawn_z: 0.03  # Existing AMIR bringup value; not a changed URDF origin.
+  # World surfaces retain their existing friction; payload uses values above.
+  contact_mu: 1.0
+avoid:
+  aisle_width: 3.5
+  bypass_width: 1.25
+  obstacle_length: 0.60
+  obstacle_height: 0.80
+  obstacle_x: 0.0
+  bypass_lane_y: -1.125
+  spawn:
+    # 0.20 m transverse standoff avoids intersecting the raised payload.
+    leader: [-4.65, -0.20, 0.0]
+    follower: [-2.35, -0.20, 3.141592653589793]
+over:
+  aisle_width: 2.9
+  obstacle_size: [0.60, 0.65, 0.23]
+  obstacle_x: 0.0
+  robot_lane_y: 1.05
+  initial_spawn_x_offset_m: -0.20
+regrasp:
+  aisle_width: 4.0
+  gap: 0.70
+  gate_length: 1.50
+  gate_height: 1.60
+  gate_x: 1.0
+  support_x: -1.5
+  spawn:
+    leader: [-3.95, -0.65, 1.5707963267948966]
+    follower: [-3.05, 0.65, -1.5707963267948966]

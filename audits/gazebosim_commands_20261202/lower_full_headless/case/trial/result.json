@@ -1,0 +1,1054 @@
+{
+  "passed": true,
+  "stage": "AF-2",
+  "fault": "none",
+  "native_arm_stroke": true,
+  "follower_control_rate_hz": 50.0,
+  "kinematics_cache_enabled": true,
+  "observer_history_format": "shared_schema_values_v1",
+  "dual_arm_only": true,
+  "phase3_extended_travel": false,
+  "xy_phase2": false,
+  "xy_phase3": false,
+  "phase": 1,
+  "leader_base_world_xy_m": [
+    0.0,
+    0.0
+  ],
+  "dual_arm_return": false,
+  "dual_arm_xy": false,
+  "requested_world_xy_m": null,
+  "follower_tracking_tolerance_m": 0.01,
+  "dual_arm_stiffness_n_m": 0.0,
+  "native_contact_cfm": null,
+  "simulation_profile": "lightweight",
+  "leader_push_speed_m_s": 0.0012,
+  "leader_push_distance_m": 0.376,
+  "leader_arm_signed_strokes_m": [
+    0.376
+  ],
+  "grasp_fixture": "native friction contact",
+  "follower_base_fixture": false,
+  "z_experiment": {
+    "phase": "2C",
+    "simulation_profile": "lightweight",
+    "displacement_xyz_m": [
+      0.0,
+      0.0,
+      -0.376
+    ],
+    "speed_m_s": 0.0012,
+    "base_assist": true,
+    "reach_dry_run": true,
+    "reach_limited_upward_reference": false,
+    "early_assist_validation": false,
+    "return_to_start": true,
+    "top_hold_s": 2.0,
+    "return_speed_m_s": 0.0012,
+    "return_step_m": 0.005,
+    "return_continuous": true,
+    "ascent_step_m": 0.0,
+    "ascent_ramp_enabled": true,
+    "grip_position_hold_validation": true,
+    "require_base_assist_observed": false,
+    "x_admittance_profile": {
+      "mass_kg": 2.0,
+      "damping_ns_m": 2.0,
+      "stiffness_n_m": 0.0
+    },
+    "scope": "supervised Gazebo micro-trial; not autonomous hardware operation",
+    "controller_parameters": {
+      "z_mass_kg": 2.0,
+      "z_damping_ns_m": 5.0,
+      "z_force_deadband_n": 0.003,
+      "z_speed_m_s": 0.002,
+      "z_acceleration_m_s2": 0.05,
+      "z_offset_limit_m": 0.03,
+      "z_margin_off_m": 0.02,
+      "z_force_rate_limit_n_s": 0.01,
+      "z_force_direction_confirmation": true
+    },
+    "motion_order": "down_up",
+    "reach_limited_downward_reference": true,
+    "downward_preflight": {
+      "arms": {
+        "leader": {
+          "last_valid_depth_m": 0.396,
+          "limiting_reason": "stroke pose residual outside numerical acceptance",
+          "home_TCP_m": [
+            0.47498745342665516,
+            -1.7447263379971614e-06,
+            0.6569019237499536
+          ]
+        },
+        "follower": {
+          "last_valid_depth_m": 0.396,
+          "limiting_reason": "stroke pose residual outside numerical acceptance",
+          "home_TCP_m": [
+            0.47498745342665516,
+            -1.7447263379971614e-06,
+            0.6569019237499536
+          ]
+        }
+      },
+      "selected_depth_m": 0.376,
+      "endpoint_reserve_m": 0.02,
+      "resolution_m": 0.001,
+      "scope": "native fixed-orientation local IK; physical grasp/collision guards still required"
+    },
+    "preparation_profile": "fast",
+    "preparation_cache_directory": "/home/dars5070/ros2_humble_ws/src/humbleble_ws/cooperative_transport_bringup/config/native_preparation_cache"
+  },
+  "preparation_calibration_reuse": {
+    "requested": "fast",
+    "reused": true,
+    "fallback_to_full": false,
+    "source_trial": "audits/z_down_return_20261202/full376/trial",
+    "cache_manifest_sha256": "b5ac5412d15b4a236734f2e662a5d812e93df8ffdbc3809d230e7cf343a8462c",
+    "live_parameters": {
+      "leader": {
+        "position_proportional_gain": 0.1,
+        "update_rate": 250,
+        "open_loop_control": true
+      },
+      "follower": {
+        "position_proportional_gain": 0.1,
+        "update_rate": 250,
+        "open_loop_control": true
+      }
+    },
+    "fresh_stationary_confirmation_sim_s": 0.5,
+    "initial_home_envelope_rad": 0.028,
+    "exact_pregrasp_home_check_retained_rad": 0.0001,
+    "unloaded_qualification_movements_executed_this_run": false,
+    "grasp_and_tare_reused": false,
+    "live_grasp_and_tare_required": true
+  },
+  "physical_base_approach": {
+    "passed": true,
+    "sim_start_s": 17.932,
+    "sim_stopped_s": 34.32,
+    "stop_before_grasp": true,
+    "peak_command_m_s": {
+      "leader": 0.015,
+      "follower": 0.015
+    },
+    "final_world_x_m": {
+      "leader": -1.0648406647922313,
+      "follower": 1.0648428638681362
+    },
+    "position_input_scope": "own base world pose during preparation only; publishers retired before ARM_ONLY",
+    "pose_service_calls": 0,
+    "sample_count": 7944
+  },
+  "preparation_final": {
+    "leader": {
+      "state": "HOLDING",
+      "reason": "",
+      "sim_time": 54.732,
+      "q": -0.6538299161873112,
+      "local_ready": true,
+      "command": -0.6538298949001158,
+      "arm_q": {
+        "Joint_4": 0.19999999988225603,
+        "Joint_3": -1.600000000015732,
+        "Joint_5": 1.5707959999975627,
+        "Joint_1": 2.1088462474101927e-15,
+        "Joint_2": 1.399999999988701
+      },
+      "home_from_actual_urdf": {
+        "Joint_1": 0.0,
+        "Joint_2": 1.4,
+        "Joint_3": -1.6,
+        "Joint_4": 0.2,
+        "Joint_5": 1.570796
+      },
+      "own_sensors": {
+        "left_force": 17.14343370942235,
+        "right_force": 19.98827638778111,
+        "left_contact": true,
+        "right_contact": true
+      },
+      "mimic_healthy": true,
+      "measured_mimics": {
+        "left_inner_back_joint_mimic": -0.6538299184168361,
+        "right_outer_back_joint_mimic": -0.6538299178133342,
+        "left_outer_back_joint_mimic": -0.6538299178057566,
+        "right_inner_front_joint_mimic": -0.6538299162880965,
+        "left_inner_front_joint_mimic": -0.6538299163621808
+      },
+      "sent_gripper_goals": 204,
+      "accepted_gripper_goals": 203,
+      "source_sha256": "f9297985443153eebe0e18c2f8c918d97e1d0f231411dfbf5b5db359301ee1d9",
+      "base_arm_deactivation_response": null,
+      "first_fault_context": {},
+      "simulation_only": true,
+      "normal_force_target_N": 20.0,
+      "force_limits_hardware_verified": false
+    },
+    "follower": {
+      "state": "HOLDING",
+      "reason": "",
+      "sim_time": 54.728,
+      "q": -0.6558159072814131,
+      "local_ready": true,
+      "command": -0.6558158994576867,
+      "arm_q": {
+        "Joint_4": 0.19999999985726805,
+        "Joint_3": -1.600000000016239,
+        "Joint_5": 1.5707959999975605,
+        "Joint_1": 2.5654583911195587e-16,
+        "Joint_2": 1.3999999999884023
+      },
+      "home_from_actual_urdf": {
+        "Joint_1": 0.0,
+        "Joint_2": 1.4,
+        "Joint_3": -1.6,
+        "Joint_4": 0.2,
+        "Joint_5": 1.570796
+      },
+      "own_sensors": {
+        "left_contact": true,
+        "right_contact": true,
+        "left_force": 17.317919672679178,
+        "right_force": 20.27659682613781
+      },
+      "mimic_healthy": true,
+      "measured_mimics": {
+        "left_inner_back_joint_mimic": -0.6558159079666105,
+        "right_outer_back_joint_mimic": -0.655815907339887,
+        "left_outer_back_joint_mimic": -0.6558159073320663,
+        "right_inner_front_joint_mimic": -0.655815905747999,
+        "left_inner_front_joint_mimic": -0.6558159060123098
+      },
+      "sent_gripper_goals": 201,
+      "accepted_gripper_goals": 201,
+      "source_sha256": "f9297985443153eebe0e18c2f8c918d97e1d0f231411dfbf5b5db359301ee1d9",
+      "base_arm_deactivation_response": null,
+      "first_fault_context": {},
+      "simulation_only": true,
+      "normal_force_target_N": 20.0,
+      "force_limits_hardware_verified": false
+    }
+  },
+  "premature_takeover_rejected": {
+    "leader": true,
+    "follower": true
+  },
+  "handoff": {
+    "preparation_processes_exited": true,
+    "preparation_arm_writers_absent": true,
+    "monitor_healthy": true,
+    "replacement_monitor_holding_before_preparation_retirement": true,
+    "no_gripper_open_or_reclose": true,
+    "sim_time": 54.864
+  },
+  "position_tracking_tolerance_m": 0.01,
+  "native_grasp_translation_guard_m": 0.01,
+  "completed_waypoints": [
+    {
+      "leader_target_total_m": 0.376,
+      "leader_odom_x_m": 0.11014692369679821,
+      "follower_arm_actual_m": [
+        3.3393018350480475e-08,
+        -4.573172900113126e-09,
+        -0.37005218354893815
+      ],
+      "grasp_held": true,
+      "sim_time_s": 392.212
+    },
+    {
+      "motion": "raise_to_start",
+      "segment": 1,
+      "segments": 1,
+      "leader_signed_Z_stroke_m": 0.376,
+      "leader_cumulative_Z_return_m": 0.376,
+      "sim_time_s": 712.248,
+      "follower_arm_actual_m": [
+        3.344740906463528e-08,
+        -4.573177916322708e-09,
+        0.0063595633409776475
+      ]
+    }
+  ],
+  "z_ascent_review_started_sim_s": 394.416,
+  "z_ascent_review_started_wall_s": 164042.739385023,
+  "z_ascent_review_mode": "incremental_measured_rows",
+  "z_ascent_review_samples": 30221,
+  "z_ascent_review_wall_s": 4.7608016757294536e-05,
+  "z_ascent_review_finished_sim_s": 394.416,
+  "z_ascent_evidence": {
+    "passed": true,
+    "checks": {
+      "finite_measured_paths": true,
+      "leader_actual_arrival": true,
+      "follower_actual_arrival": true,
+      "object_actual_arrival": true,
+      "following_3D_inside_position_budget": true,
+      "follower_uses_measured_sensor": true,
+      "actual_Z_following_not_just_goal": true,
+      "measured_Fz_exceeds_configured_deadband": true,
+      "height_retained_during_hold": true,
+      "unused_assist_downward_margin_always_above_on": true,
+      "unused_assist_commands_recorded_zero": true
+    },
+    "end_displacements_m": {
+      "leader": [
+        -0.001311236828055562,
+        3.8029776569071056e-05,
+        -0.3760066027894837
+      ],
+      "follower": [
+        0.0013107207527170983,
+        -2.1848297945610754e-05,
+        -0.3700598770210004
+      ],
+      "object": [
+        -0.0009269303552618583,
+        8.977492334616132e-06,
+        -0.37307836291173535
+      ]
+    },
+    "max_following_error_m": 0.009614748230975334,
+    "assist_validation_profile": "normal",
+    "assist_observation_required": false,
+    "assist_observed": false,
+    "assist_qualification_checks": {
+      "base_assistance_actually_triggered": false,
+      "base_motion_measured_in_own_odometry": false,
+      "arm_moved_before_first_base_assist": false,
+      "first_assist_only_after_low_margin": false,
+      "assistance_recovered_and_stopped": true,
+      "measured_margin_recovered_above_off": false
+    },
+    "normal_15mm_assist_policy_qualified": false,
+    "scope": "measured Z transport; base-assist qualification requires observed activation, recovery and stop"
+  },
+  "z_lower_settling_sim_s": 0.5,
+  "z_lower_goal_clock_refreshes": [
+    {
+      "before_sim_s": 394.416,
+      "after_sim_s": 394.44
+    }
+  ],
+  "leader_lower_completed": true,
+  "leader_raise_completed": true,
+  "z_lowering_window_sim_s": [
+    394.416,
+    714.452
+  ],
+  "z_motion_window_end_sim_s": 714.452,
+  "z_stop_before_historical_review": {
+    "sim_time_s": 714.456,
+    "both_endpoints_safe_stop": true,
+    "both_base_commands_zero": true
+  },
+  "leader_pull_completed": true,
+  "leader_odom_peak_m_s": 0.014999999995358839,
+  "leader_command_peak_m_s": 0.0,
+  "leader_velocity_cap_m_s": 0.0012,
+  "required_speed_fraction": 0.0,
+  "leader_odom_distance_m": -3.104608083115412e-08,
+  "payload_model_gt_displacement_xyz_m": [
+    -0.0009167940752199184,
+    9.000272747527277e-06,
+    -0.37307816189823007
+  ],
+  "payload_model_gt_last_age_sim_s": 0.0,
+  "payload_model_gt_last_receipt_age_sim_s": 0.0,
+  "payload_model_gt_source_time_available": false,
+  "payload_model_gt_age_basis": "receipt in evaluator clock; zero TF source stamp is not reconstructed",
+  "z_motion_evidence": {
+    "passed": true,
+    "checks": {
+      "descent_measured_passed": true,
+      "finite_complete_measured_paths": true,
+      "following_3D_inside_budget_entire_round_trip": true,
+      "positive_measured_force_during_upward_return": true,
+      "leader_returned_to_initial_height": true,
+      "leader_actual_upward_return": true,
+      "follower_returned_to_initial_height": true,
+      "follower_actual_upward_return": true,
+      "object_returned_to_initial_height": true,
+      "object_actual_upward_return": true,
+      "same_Fz_reference_through_reversal": true,
+      "height_retained_after_return": true
+    },
+    "ascent": {
+      "passed": true,
+      "checks": {
+        "finite_measured_paths": true,
+        "leader_actual_arrival": true,
+        "follower_actual_arrival": true,
+        "object_actual_arrival": true,
+        "following_3D_inside_position_budget": true,
+        "follower_uses_measured_sensor": true,
+        "actual_Z_following_not_just_goal": true,
+        "measured_Fz_exceeds_configured_deadband": true,
+        "height_retained_during_hold": true,
+        "unused_assist_downward_margin_always_above_on": true,
+        "unused_assist_commands_recorded_zero": true
+      },
+      "end_displacements_m": {
+        "leader": [
+          -0.001311236828055562,
+          3.8029776569071056e-05,
+          -0.3760066027894837
+        ],
+        "follower": [
+          0.0013107207527170983,
+          -2.1848297945610754e-05,
+          -0.3700598770210004
+        ],
+        "object": [
+          -0.0009269303552618583,
+          8.977492334616132e-06,
+          -0.37307836291173535
+        ]
+      },
+      "max_following_error_m": 0.009614748230975334,
+      "assist_validation_profile": "normal",
+      "assist_observation_required": false,
+      "assist_observed": false,
+      "assist_qualification_checks": {
+        "base_assistance_actually_triggered": false,
+        "base_motion_measured_in_own_odometry": false,
+        "arm_moved_before_first_base_assist": false,
+        "first_assist_only_after_low_margin": false,
+        "assistance_recovered_and_stopped": true,
+        "measured_margin_recovered_above_off": false
+      },
+      "normal_15mm_assist_policy_qualified": false,
+      "scope": "measured Z transport; base-assist qualification requires observed activation, recovery and stop"
+    },
+    "descent": {
+      "passed": true,
+      "checks": {
+        "finite_measured_paths": true,
+        "leader_actual_arrival": true,
+        "follower_actual_arrival": true,
+        "object_actual_arrival": true,
+        "following_3D_inside_position_budget": true,
+        "follower_uses_measured_sensor": true,
+        "actual_Z_following_not_just_goal": true,
+        "measured_Fz_exceeds_configured_deadband": true,
+        "height_retained_during_hold": true,
+        "unused_assist_downward_margin_always_above_on": true,
+        "unused_assist_commands_recorded_zero": true
+      },
+      "end_displacements_m": {
+        "leader": [
+          -0.001311236828055562,
+          3.8029776569071056e-05,
+          -0.3760066027894837
+        ],
+        "follower": [
+          0.0013107207527170983,
+          -2.1848297945610754e-05,
+          -0.3700598770210004
+        ],
+        "object": [
+          -0.0009269303552618583,
+          8.977492334616132e-06,
+          -0.37307836291173535
+        ]
+      },
+      "max_following_error_m": 0.009614748230975334,
+      "assist_validation_profile": "normal",
+      "assist_observation_required": false,
+      "assist_observed": false,
+      "assist_qualification_checks": {
+        "base_assistance_actually_triggered": false,
+        "base_motion_measured_in_own_odometry": false,
+        "arm_moved_before_first_base_assist": false,
+        "first_assist_only_after_low_margin": false,
+        "assistance_recovered_and_stopped": true,
+        "measured_margin_recovered_above_off": false
+      },
+      "normal_15mm_assist_policy_qualified": false,
+      "scope": "measured Z transport; base-assist qualification requires observed activation, recovery and stop"
+    },
+    "motion_order": "down_up",
+    "assist_validation_profile": "normal",
+    "normal_15mm_assist_policy_qualified": false,
+    "upward_return_displacements_m": {
+      "leader": [
+        -0.001247404835977406,
+        2.4953478210211667e-07,
+        0.3760066297479857
+      ],
+      "follower": [
+        0.0012482779479749961,
+        9.384202027869101e-08,
+        0.3764194227459428
+      ],
+      "object": [
+        -0.0012533773002862598,
+        -3.685845411124801e-06,
+        0.3762079577810089
+      ]
+    },
+    "end_displacements_m": {
+      "leader": [
+        -0.0025586416647120913,
+        3.8279311351137e-05,
+        2.695460454837928e-08
+      ],
+      "follower": [
+        0.0025589987006779946,
+        -2.1754455925438586e-05,
+        0.006359546158260954
+      ],
+      "object": [
+        -0.002180307655548118,
+        5.291646923491331e-06,
+        0.0031295948692735553
+      ]
+    },
+    "max_following_error_m": 0.009614748230975334,
+    "scope": "measured descent below initial grasp height and upward return; reserved local IK limit, not hard-stop contact"
+  },
+  "z_ascent_incremental_matches_offline": true,
+  "leader_completed": true,
+  "follower_zero_command_samples": 248587,
+  "follower_max_abs_base_cmd": 0.0,
+  "cancelled": false,
+  "post_stop_controllers": {
+    "leader": {
+      "joint_state_broadcaster": "active",
+      "arm_controller": "inactive",
+      "gripper_controller": "active",
+      "mecanum_drive_controller": "inactive"
+    },
+    "follower": {
+      "joint_state_broadcaster": "active",
+      "arm_controller": "inactive",
+      "gripper_controller": "active",
+      "mecanum_drive_controller": "inactive"
+    }
+  },
+  "post_stop_joint_span_rad": {
+    "leader": [
+      2.6989775196864333e-16,
+      5.1275206303103005e-11,
+      6.993072787508936e-11,
+      4.706122158637527e-10,
+      5.7340798775840085e-12
+    ],
+    "follower": [
+      1.5140166007732863e-16,
+      5.257061452823564e-11,
+      7.33897387306115e-11,
+      5.963890492566293e-10,
+      5.74473801862041e-12
+    ]
+  },
+  "post_stop_odom_twist": {
+    "leader": [
+      -1.7964268843111564e-13,
+      4.2505338796433754e-16,
+      -1.1351755088917396e-15
+    ],
+    "follower": [
+      -1.79889066354876e-13,
+      4.1426427447913666e-16,
+      -9.382973776956051e-16
+    ]
+  },
+  "safe_stop_verified": true,
+  "base_stop_evidence": {
+    "leader": {
+      "odom_fresh": false,
+      "odom_age_sim_s": 1.4959999999999982,
+      "wheel_velocity_peak_rad_s": 2.373293351513156e-12,
+      "wheel_sample_age_sim_s": 0.003999999999998116,
+      "ground_truth_position_span_m": 1.0132020081356402e-06,
+      "ground_truth_receipt_age_sim_s": 0.004000000000019099,
+      "base_controller_inactive": true,
+      "ground_truth_span_bound_m": 0.001,
+      "stopped": true
+    },
+    "follower": {
+      "odom_fresh": false,
+      "odom_age_sim_s": 1.4959999999999982,
+      "wheel_velocity_peak_rad_s": 2.3739918433133037e-12,
+      "wheel_sample_age_sim_s": 0.003999999999998116,
+      "ground_truth_position_span_m": 1.0131693509086185e-06,
+      "ground_truth_receipt_age_sim_s": 0.004000000000019099,
+      "base_controller_inactive": true,
+      "ground_truth_span_bound_m": 0.001,
+      "stopped": true
+    }
+  },
+  "grasp_held_after_stop": true,
+  "last_native_monitor": {
+    "follower": {
+      "state": "FAULT",
+      "reason": "shared emergency stop",
+      "sim_time": 715.952,
+      "ever_permitted": true,
+      "own_forces_N": {
+        "left": 10.572759378317505,
+        "right": 13.52686727419685
+      },
+      "own_contacts": {
+        "left": true,
+        "right": true
+      },
+      "positions": {
+        "front_left_joint": 1.449264529250563,
+        "left_inner_front_joint_mimic": -0.6558159041329895,
+        "right_inner_front_joint_mimic": -0.6558159037687585,
+        "left_outer_back_joint_mimic": -0.6558159050745025,
+        "right_outer_back_joint_mimic": -0.6558159050823232,
+        "left_inner_back_joint_mimic": -0.6558159054922742,
+        "Gripper": -0.655815905078431,
+        "Joint_4": 0.17977223645461252,
+        "back_left_joint": 1.4492637238561203,
+        "Joint_3": -1.583645084692903,
+        "Joint_5": 1.570795999952882,
+        "Joint_1": -9.596966041724428e-09,
+        "front_right_joint": 1.4492646869935755,
+        "Joint_2": 1.403872842454422,
+        "back_right_joint": 1.4492635695325227
+      },
+      "healthy": true,
+      "readiness": "NOT_READY",
+      "first_fault_context": {
+        "sim_time": 714.452,
+        "reason": "shared emergency stop",
+        "source_ages_s": {
+          "left": 0.011999999999943611,
+          "left_contact": 0.007999999999924512,
+          "right": 0.011999999999943611,
+          "right_contact": 0.007999999999924512,
+          "joints": 0.004000000000019099
+        },
+        "source_ages_ns": {
+          "left": 12000000,
+          "left_contact": 8000000,
+          "right": 12000000,
+          "right_contact": 8000000,
+          "joints": 4000000
+        },
+        "receipt_ages_wall_s": {
+          "left": 0.018036702007520944,
+          "left_contact": 0.01641737000318244,
+          "right": 0.017840642016381025,
+          "right_contact": 0.016369356017094105,
+          "joints": 0.002321742009371519
+        },
+        "clock_age_wall_s": 0.007356596004683524,
+        "maintenance_heartbeat_age_wall_s": 0.0061374900105874985,
+        "maintenance_ready": true,
+        "joint_model_ok": true,
+        "forces_N": {
+          "left": 10.574570671901647,
+          "right": 13.528722855921618
+        },
+        "contacts": {
+          "left": true,
+          "right": true
+        }
+      },
+      "base_arm_deactivation_response": true,
+      "arm_motion_publisher_count": 0,
+      "maintenance_required": true,
+      "maintenance_ready": false,
+      "maintenance_heartbeat_age_wall_s": 0.018730968004092574,
+      "source_sha256": "4ebb209c0be4de6d6d9f1c72b8451709dd665e23d631a7e8ba62edb089efdc76",
+      "simulation_only": true
+    },
+    "leader": {
+      "state": "FAULT",
+      "reason": "shared emergency stop",
+      "sim_time": 715.9480000000001,
+      "ever_permitted": true,
+      "own_forces_N": {
+        "left": 13.759814253868036,
+        "right": 16.609224667885666
+      },
+      "own_contacts": {
+        "left": true,
+        "right": true
+      },
+      "positions": {
+        "front_left_joint": 1.4493019824797304,
+        "left_inner_front_joint_mimic": -0.6538299001660731,
+        "right_inner_front_joint_mimic": -0.6538298999925591,
+        "left_outer_back_joint_mimic": -0.6538299014349901,
+        "right_outer_back_joint_mimic": -0.6538299014428164,
+        "left_inner_back_joint_mimic": -0.6538299019895051,
+        "Gripper": -0.6538299014389071,
+        "Joint_4": 0.19999966552865686,
+        "back_left_joint": 1.449301272033477,
+        "Joint_3": -1.5999997555879062,
+        "Joint_5": 1.5707959996847898,
+        "Joint_1": 1.8369364561306196e-16,
+        "front_right_joint": 1.4493021376918853,
+        "Joint_2": 1.4000000625702813,
+        "back_right_joint": 1.4493011155702131
+      },
+      "healthy": true,
+      "readiness": "NOT_READY",
+      "first_fault_context": {
+        "sim_time": 714.452,
+        "reason": "shared emergency stop",
+        "source_ages_s": {
+          "left": 0.011999999999943611,
+          "right": 0.011999999999943611,
+          "left_contact": 0.007999999999924512,
+          "right_contact": 0.007999999999924512,
+          "joints": 0.004000000000019099
+        },
+        "source_ages_ns": {
+          "left": 12000000,
+          "right": 12000000,
+          "left_contact": 8000000,
+          "right_contact": 8000000,
+          "joints": 4000000
+        },
+        "receipt_ages_wall_s": {
+          "left": 0.017589077993761748,
+          "right": 0.01783726498251781,
+          "left_contact": 0.016416303988080472,
+          "right_contact": 0.016366233001463115,
+          "joints": 0.0023293639824260026
+        },
+        "clock_age_wall_s": 0.010595283994916826,
+        "maintenance_heartbeat_age_wall_s": 0.009476131992414594,
+        "maintenance_ready": true,
+        "joint_model_ok": true,
+        "forces_N": {
+          "left": 13.759836587845678,
+          "right": 16.609202702097754
+        },
+        "contacts": {
+          "left": true,
+          "right": true
+        }
+      },
+      "base_arm_deactivation_response": true,
+      "arm_motion_publisher_count": 0,
+      "maintenance_required": true,
+      "maintenance_ready": false,
+      "maintenance_heartbeat_age_wall_s": 0.019215890992200002,
+      "source_sha256": "4ebb209c0be4de6d6d9f1c72b8451709dd665e23d631a7e8ba62edb089efdc76",
+      "simulation_only": true
+    }
+  },
+  "last_native_maintenance": {
+    "leader": {
+      "state": "FAULT",
+      "reason": "shared emergency stop",
+      "sim_time": 715.9480000000001,
+      "tick_gap_wall_s": 0.019930766022298485,
+      "enabled": false,
+      "sent_goals": 0,
+      "accepted_goals": 0,
+      "last_command_rad": -0.6538299028915344,
+      "last_command_sim_s": null,
+      "initial_held_position_rad": -0.6538299028915344,
+      "low_force_since_sim_s": null,
+      "hold_safe_force_imbalance": true,
+      "position_hold_only": true,
+      "first_fault_context": {
+        "sim_time": 714.452,
+        "monitor_sim_time": 714.4440000000001,
+        "monitor_receipt_age_wall_s": 0.010171639994950965,
+        "monitor_healthy": true,
+        "clock_receipt_age_wall_s": 0.009899864991893992,
+        "permit_receipt_age_wall_s": 0.0047414060099981725
+      },
+      "source_sha256": "2f0ebd3b926c03a2637e3b94b47a358433c9ad83873760fc99f8e35702154c02",
+      "simulation_only": true
+    },
+    "follower": {
+      "state": "FAULT",
+      "reason": "shared emergency stop",
+      "sim_time": 715.952,
+      "tick_gap_wall_s": 0.020159512001555413,
+      "enabled": false,
+      "sent_goals": 0,
+      "accepted_goals": 0,
+      "last_command_rad": -0.6558159070615289,
+      "last_command_sim_s": null,
+      "initial_held_position_rad": -0.6558159070615289,
+      "low_force_since_sim_s": null,
+      "hold_safe_force_imbalance": true,
+      "position_hold_only": true,
+      "first_fault_context": {
+        "sim_time": 714.452,
+        "monitor_sim_time": 714.4480000000001,
+        "monitor_receipt_age_wall_s": 0.007010017987340689,
+        "monitor_healthy": true,
+        "clock_receipt_age_wall_s": 0.006410292990040034,
+        "permit_receipt_age_wall_s": 0.0047166720032691956
+      },
+      "source_sha256": "2f0ebd3b926c03a2637e3b94b47a358433c9ad83873760fc99f8e35702154c02",
+      "simulation_only": true
+    }
+  },
+  "native_stop_grasp_basis": "fresh bilateral finger contact and 8..26N inherited grip band; latched FAULT/detached does not mean physical release",
+  "gripper_hold_verified": true,
+  "final_safety": {
+    "armed": false,
+    "pending_arm": false,
+    "fault": "requested stop",
+    "ready": false,
+    "reason": "leader: local grasp detached"
+  },
+  "final_endpoints": {
+    "leader": {
+      "state": "SAFE_STOP",
+      "reason": "shared emergency stop",
+      "local_ready": false,
+      "local_reason": "local actuator acknowledgement not ready",
+      "role": "leader",
+      "prepared": true,
+      "homed": true,
+      "accepted_goals": 2,
+      "rejected_goals": 0,
+      "completed_goals": 2,
+      "last_rejection": "",
+      "command_vx": 0.0,
+      "command_vy": 0.0,
+      "command_wz": 0.0,
+      "sim_time": 715.948
+    },
+    "follower": {
+      "state": "SAFE_STOP",
+      "reason": "shared emergency stop",
+      "local_ready": false,
+      "local_reason": "local actuator acknowledgement not ready",
+      "role": "ARM_ONLY",
+      "prepared": true,
+      "homed": true,
+      "accepted_goals": 0,
+      "rejected_goals": 0,
+      "completed_goals": 0,
+      "last_rejection": "",
+      "command_vx": 0.0,
+      "command_vy": 0.0,
+      "command_wz": 0.0,
+      "sim_time": 715.948
+    }
+  },
+  "final_grasp": {
+    "follower": "detached",
+    "leader": "detached"
+  },
+  "rows": 62681,
+  "final_gate_debug": {
+    "follower": {
+      "sim_time": 715.944,
+      "coherent_sensor_history": true,
+      "simulation_source_watchdog": true,
+      "coherent_sample_stamps_s": {
+        "encoder": 714.448,
+        "Joint_3": 714.44,
+        "Joint_2": 714.44,
+        "Joint_4": 714.44,
+        "joints": 714.448,
+        "Joint_5": 714.44,
+        "Joint_1": 714.44
+      },
+      "active": false,
+      "fault": "local grasp detached",
+      "reason": "local grasp heartbeat missing/detached",
+      "first_fault_context": {
+        "sim_time": 714.456,
+        "reason": "local grasp detached",
+        "sample_stamps_s": {
+          "Joint_1": 714.452,
+          "Joint_2": 714.452,
+          "Joint_3": 714.452,
+          "Joint_4": 714.452,
+          "Joint_5": 714.452,
+          "joints": 714.452,
+          "encoder": 714.452
+        },
+        "sample_wall_ages_s": {
+          "Joint_1": 0.005217355006607249,
+          "Joint_2": 0.00506547000259161,
+          "Joint_3": 0.004949611000483856,
+          "Joint_4": 0.004845710995141417,
+          "Joint_5": 0.004738998017273843,
+          "joints": 0.006264324998483062,
+          "encoder": 0.006050095020327717
+        }
+      },
+      "tick_gap_wall_s": 0.020079606998478994,
+      "servo_streaming_model_enabled": false,
+      "servo_reference_URDF_velocity_ratio_peak": 0.0,
+      "reaction_torque_Nm": [
+        8.062775773149199e-06,
+        4.720847869274779,
+        3.7530119312944947,
+        0.5009595941205253,
+        0.005355010460980536
+      ],
+      "peak_reaction_torque_Nm": [
+        0.014963009621471759,
+        7.745051268719754,
+        3.775162413871957,
+        0.6332448070187733,
+        0.043982004380922764
+      ],
+      "effort_limit_Nm": [
+        33.0,
+        22.0,
+        26.0,
+        13.0,
+        4.0
+      ]
+    },
+    "leader": {
+      "sim_time": 715.948,
+      "coherent_sensor_history": true,
+      "simulation_source_watchdog": true,
+      "coherent_sample_stamps_s": {
+        "encoder": 714.448,
+        "Joint_3": 714.44,
+        "Joint_2": 714.44,
+        "joints": 714.448,
+        "Joint_1": 714.44,
+        "Joint_4": 714.44,
+        "Joint_5": 714.44
+      },
+      "active": false,
+      "fault": "local grasp detached",
+      "reason": "local grasp heartbeat missing/detached",
+      "first_fault_context": {
+        "sim_time": 714.456,
+        "reason": "local grasp detached",
+        "sample_stamps_s": {
+          "Joint_5": 714.452,
+          "Joint_1": 714.452,
+          "Joint_2": 714.452,
+          "Joint_3": 714.452,
+          "Joint_4": 714.452,
+          "joints": 714.452,
+          "encoder": 714.452
+        },
+        "sample_wall_ages_s": {
+          "Joint_5": 0.0027054179809056222,
+          "Joint_1": 0.0030278729973360896,
+          "Joint_2": 0.0035200889979023486,
+          "Joint_3": 0.0029053579783067107,
+          "Joint_4": 0.002805215975968167,
+          "joints": 0.004505823977524415,
+          "encoder": 0.004304983973270282
+        }
+      },
+      "tick_gap_wall_s": 0.02013561798958108,
+      "servo_streaming_model_enabled": false,
+      "servo_reference_URDF_velocity_ratio_peak": 0.0,
+      "reaction_torque_Nm": [
+        9.778568690619725e-06,
+        4.617685377490395,
+        3.626795075353853,
+        0.41653285477842356,
+        0.005333330992302606
+      ],
+      "peak_reaction_torque_Nm": [
+        0.018938433578604783,
+        7.676521160336849,
+        3.654433797670136,
+        0.5435988463101253,
+        0.04434628791427658
+      ],
+      "effort_limit_Nm": [
+        33.0,
+        22.0,
+        26.0,
+        13.0,
+        4.0
+      ]
+    }
+  },
+  "final_interlock_debug": {
+    "follower": {
+      "robot": "follower",
+      "ready": false,
+      "fault": "local safety gate not ready",
+      "reason": "local safety gate not ready",
+      "active": false,
+      "sequence": 61669,
+      "base_zero_only": false,
+      "request_writer_name": "follower_arm_only",
+      "ages_wall_s": {
+        "joint": 0.00463636897620745,
+        "clock": 0.004165723017649725,
+        "base": 0.014903169998433441,
+        "relay": 0.018897715985076502,
+        "gate": 0.014954261016100645,
+        "audit": 0.026667490019463003
+      },
+      "arm_deliveries": 32057
+    },
+    "leader": {
+      "robot": "leader",
+      "ready": false,
+      "fault": "local safety gate not ready",
+      "reason": "local safety gate not ready",
+      "active": false,
+      "sequence": 61668,
+      "base_zero_only": true,
+      "request_writer_name": "leader_trajectory_node",
+      "ages_wall_s": {
+        "joint": 0.006358287995681167,
+        "clock": 0.006841894006356597,
+        "base": 0.002275003003887832,
+        "relay": 0.01920941600110382,
+        "gate": 0.0019025419896934181,
+        "audit": 0.058495995006524026
+      },
+      "arm_deliveries": 59496
+    }
+  },
+  "z_observer_alignment": {
+    "source_past_bounds_s": {
+      "leader_joint": 0.05,
+      "leader_wrench": 0.05,
+      "leader_odom": 0.05,
+      "follower_joint": 0.05,
+      "follower_wrench": 0.05,
+      "follower_odom": 0.05,
+      "filtered_wrench": 0.05,
+      "leader_GT_receipt": 0.1,
+      "follower_GT_receipt": 0.1,
+      "cooperative_payload_GT_receipt": 0.1
+    },
+    "source_future_bound_s": 0.02,
+    "max_valid_gap_bound_s": 0.05,
+    "alignment_wall_timeout_s": 0.15,
+    "valid_samples": 57711,
+    "alignment_waits": 0,
+    "deferred_raw_snapshots": 0,
+    "max_wait_wall_s": 0.0,
+    "max_wait_sim_s": 0.0,
+    "max_valid_gap_sim_s": 0.02800000000002001,
+    "deferred_raw_inputs": "z_observer_unaligned.jsonl",
+    "deferred_event_index": "events.jsonl: z_observer_alignment_pending",
+    "scope": "wait for coherent inputs before assembling CSV rows; no timestamp changes/interpolation"
+  },
+  "requested_distance_m": 0.376,
+  "direction": "forward",
+  "signed_leader_goal_m": 0.376,
+  "timeseries_export_wall_s": 17.989924179011723,
+  "local_trace_export_wall_s": 25.76361727999756,
+  "observer_history_schemas": {
+    "timeseries": 26,
+    "events": 1
+  },
+  "cleanup_escalations": [],
+  "remaining_owned_pids": [],
+  "recorder_executor": {
+    "mode": "persistent_single_threaded_Z_recorder",
+    "node_additions": 1,
+    "node_removals": 1,
+    "spin_calls": 3344659,
+    "closed": true
+  }
+}

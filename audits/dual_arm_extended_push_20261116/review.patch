@@ -1,0 +1,281 @@
+--- audits/dual_arm_extended_push_20261116/source_before/tools/dual_arm_speed_policy.py	2026-11-16 21:38:47.643414617 +0900
++++ tools/dual_arm_speed_policy.py	2026-11-16 21:39:57.324410045 +0900
+@@ -31,19 +31,19 @@
+             'scope': 'explicit Gazebo exploration; contact and tracking must be measured separately'}
+ 
+ 
+-def select_speed(root, distance, requested_speed, joint_speed, joint_acceleration, tcp_acceleration):
++def select_speed(root, distance, requested_speed, joint_speed, joint_acceleration, tcp_acceleration, start_offset=0.):
+     from dual_arm_workspace import trajectory_rate_proof
+     policy = validate_speed_policy(root, joint_speed, joint_acceleration, tcp_acceleration)
+     if not math.isfinite(requested_speed) or not 0 < requested_speed <= .2:
+         raise ValueError('dual-arm requested speed must be positive and <=0.2 m/s; actual profile is URDF bounded')
+     selected = requested_speed
+     for _ in range(5):
+-        proof = trajectory_rate_proof(root, distance, selected, tcp_acceleration)
++        proof = trajectory_rate_proof(root, distance, selected, tcp_acceleration, start_offset=start_offset)
+         ratio = max(proof['peak_joint_speed_rad_s'] / (.95 * joint_speed),
+                     math.sqrt(proof['peak_joint_acceleration_rad_s2'] / (.95 * joint_acceleration)))
+         if ratio <= 1. + 1e-9:
+             policy.update(requested_speed_m_s=requested_speed, selected_speed_m_s=selected,
+-                          actual_profile_peak_speed_m_s=1.875 * distance / proof['duration_s'],
++                          actual_profile_peak_speed_m_s=1.875 * abs(distance) / proof['duration_s'],
+                           trajectory_start_delay_s=0.,
+                           servo_streaming_model_enabled=selected>.008)
+             return policy, proof
+--- audits/dual_arm_extended_push_20261116/source_before/tools/dual_arm_workspace.py	2026-11-16 21:38:47.643414617 +0900
++++ tools/dual_arm_workspace.py	2026-11-16 21:39:57.324410045 +0900
+@@ -8,37 +8,41 @@
+ from amir_compliance_control.arm_translation import duration,reference
+ 
+ 
+-def common_reach(root, step=.001):
++def common_reach(root, step=.001, direction=1):
++    if direction not in (-1,1):raise ValueError("reach direction must be +1 or -1")
+     proof={}
+     for robot,sign in (('leader',1.),('follower',-1.)):
+         path=Path(root)/SCENE/(robot+'.urdf');tree=ET.parse(path);model=LocalModel(path.read_text())
+         q=np.array([float(tree.find(f"ros2_control/joint[@name='{n}']/state_interface[@name='position']/param").text) for n in model.names])
+         home,sensor=model.frames(q);last=0.;reason='scan bound'
+         for value in np.arange(step,.601,step):
+-            try:next_q=solve_stroke_pose(model,q,home+[sign*value,0.,0.],sensor[:3,:3])
++            try:next_q=solve_stroke_pose(model,q,home+[direction*sign*value,0.,0.],sensor[:3,:3])
+             except ValueError as exc:
+                 reason=str(exc);break
+             q=next_q;last=float(value)
+         proof[robot]={'verified_horizontal_reach_m':last,'first_unverified_m':last+step,
+                       'last_q_rad':q.tolist(),'boundary_reason':reason}
+     return {'maximum_common_verified_m':min(p['verified_horizontal_reach_m'] for p in proof.values()),
+-            'resolution_m':step,'arms':proof,'scope':'same initial grasp, horizontal translation, fixed orientation; not collision/load qualification'}
++            'resolution_m':step,'direction':direction,'arms':proof,'scope':'same initial grasp, horizontal translation, fixed orientation; not collision/load qualification'}
+ 
+ 
+-def trajectory_rate_proof(root,distance,speed,acceleration=.0012):
+-    total=duration(distance,speed,acceleration);times=np.linspace(0,total,501);proof={}
++def trajectory_rate_proof(root,distance,speed,acceleration=.0012,start_offset=0.):
++    total=duration(abs(distance),speed,acceleration);times=np.linspace(0,total,501);proof={}
+     for robot,sign in (('leader',1.),('follower',-1.)):
+         path=Path(root)/SCENE/(robot+'.urdf');tree=ET.parse(path);model=LocalModel(path.read_text())
+         q=np.array([float(tree.find(f"ros2_control/joint[@name='{n}']/state_interface[@name='position']/param").text) for n in model.names])
+         home,sensor=model.frames(q);samples=[]
++        # Reach the actual segment start continuously on the original branch.
++        for value in np.linspace(0,start_offset,61):
++            q=solve_stroke_pose(model,q,home+[sign*value,0,0],sensor[:3,:3])
+         for t in times:
+             x,v,_=reference(t,distance,speed,acceleration)
+-            q=solve_stroke_pose(model,q,home+[sign*x,0,0],sensor[:3,:3])
++            q=solve_stroke_pose(model,q,home+[sign*(start_offset+x),0,0],sensor[:3,:3])
+             samples.append(stroke_pose_velocity(model,q,sign*v))
+         qdot=np.array(samples)
+         proof[robot]={'peak_joint_speed_rad_s':float(np.max(abs(qdot))),
+             'peak_joint_acceleration_rad_s2':float(np.max(abs(np.diff(qdot,axis=0)/(total/500))))}
+-    return {'duration_s':total,'arms':proof,
++    return {'duration_s':total,'start_offset_m':start_offset,'signed_distance_m':distance,'end_offset_m':start_offset+distance,'arms':proof,
+             'peak_joint_speed_rad_s':max(p['peak_joint_speed_rad_s'] for p in proof.values()),
+             'peak_joint_acceleration_rad_s2':max(p['peak_joint_acceleration_rad_s2'] for p in proof.values())}
+ 
+@@ -55,3 +59,16 @@
+     # This is a batch-runner deadline, not a controller/sensor watchdog.
+     # Native clock/permit/F/T/joint guards continue their original checks.
+     wait(ready,max(60.,budget*10.),True)
++
++
++def push_reach_proof(root,pull_distance,push_distance):
++    """Reject an unsafe reverse goal before Gazebo; never silently truncate it."""
++    import math
++    if not all(math.isfinite(v) and v>0 for v in (pull_distance,push_distance)):
++        raise ValueError('positive finite pull/push distances required')
++    reach=common_reach(root,direction=-1)
++    if push_distance-pull_distance>reach['maximum_common_verified_m']+1e-12:
++        raise ValueError('push endpoint exceeds common reverse URDF reach: '+str(reach['maximum_common_verified_m']))
++    return {**reach,'pull_distance_m':pull_distance,'push_distance_m':push_distance,
++            'end_offset_m':pull_distance-push_distance,
++            'scope':'continuous horizontal fixed-orientation IK envelope only; native grasp requires separate measured qualification'}
+--- audits/dual_arm_extended_push_20261116/source_before/tools/amir_af_trial.py	2026-11-16 21:38:47.643414617 +0900
++++ tools/amir_af_trial.py	2026-11-16 21:39:57.325410044 +0900
+@@ -176,21 +176,26 @@
+     if not np.isfinite(a.dual_arm_push_speed) or not 0<a.dual_arm_push_speed<=.2:
+         raise ValueError('positive finite push speed <=0.2 m/s required')
+     push_distance=a.distance if a.dual_arm_push_distance is None else a.dual_arm_push_distance
+-    if not np.isfinite(push_distance) or not 0<push_distance<=a.distance:
+-        raise ValueError('push distance must be positive and no greater than pull distance')
++    if not np.isfinite(push_distance) or not push_distance>0:
++        raise ValueError('push distance must be positive and finite')
+     if a.dual_arm_only and (not a.native_arm_stroke or a.follower_base_fixture or a.leader_base_distance_calibration
+             or a.progressive_stroke):
+         raise ValueError('dual arm experiment: native, no base fixture/calibration/progressive base stroke')
+     if a.dual_arm_only:
+-        from dual_arm_workspace import common_reach
++        from dual_arm_workspace import common_reach,push_reach_proof
+         if not 0<a.distance<=common_reach(ROOT)['maximum_common_verified_m']:
+             raise ValueError('dual arm distance exceeds actual common URDF horizontal reach')
++        push_reach=push_reach_proof(ROOT,a.distance,push_distance) if a.dual_arm_return else None
+         from dual_arm_speed_policy import select_speed
+         dual_speed_policy,dual_rate=select_speed(ROOT,a.distance,a.speed,a.dual_arm_joint_speed,
+             a.dual_arm_joint_acceleration,a.dual_arm_acceleration)
+         a.speed=dual_speed_policy['selected_speed_m_s']
+         push_speed=min(a.speed,a.dual_arm_push_speed)
++        push_policy,push_rate=select_speed(ROOT,-push_distance,push_speed,a.dual_arm_joint_speed,
++            a.dual_arm_joint_acceleration,a.dual_arm_acceleration,start_offset=a.distance) if a.dual_arm_return else (None,None)
++        if a.dual_arm_return:push_speed=push_policy['selected_speed_m_s']
+         dual_speed_policy['return_speed_m_s']=push_speed
++        dual_speed_policy['reverse_distance_limit_m']=push_distance if a.dual_arm_return else a.distance
+     elif (a.dual_arm_joint_speed,a.dual_arm_joint_acceleration,a.dual_arm_acceleration)!=(.03,.15,.0012):
+         raise ValueError('dual arm speed policy requires --dual-arm-only')
+     if a.follower_base_fixture and not a.native_arm_stroke:raise ValueError('post-grasp base fixture requires native arm stroke')
+@@ -840,6 +845,9 @@
+                 policy['dual_arm_return']=a.dual_arm_return
+                 policy['dual_arm_speed_policy']=dual_speed_policy
+                 (out/'trajectory_rate_proof.json').write_text(json.dumps(dual_rate,indent=2))
++                if a.dual_arm_return:
++                    (out/'push_trajectory_rate_proof.json').write_text(json.dumps(push_rate,indent=2))
++                    (out/'push_workspace_reach.json').write_text(json.dumps(push_reach,indent=2))
+                 policy['controller_parameters'].update(virtual_stiffness=[a.virtual_stiffness_n_m or 0.]*2,force_deadband_N=.003,
+                     arm_trajectory_start_delay_s=dual_speed_policy['trajectory_start_delay_s'],
+                     joint_request_speed_rad_s=a.dual_arm_joint_speed,
+--- audits/dual_arm_extended_push_20261116/source_before/tools/dual_arm_only_runtime.py	2026-11-16 21:38:47.643414617 +0900
++++ tools/dual_arm_only_runtime.py	2026-11-16 21:52:31.808360541 +0900
+@@ -8,7 +8,7 @@
+ from launch.event_handlers import OnProcessExit
+ from launch.events import Shutdown
+ from amir_native_arm_support import SCENE
+-from dual_arm_workspace import common_reach,trajectory_rate_proof
++from dual_arm_workspace import common_reach,trajectory_rate_proof,push_reach_proof
+ from dual_arm_speed_policy import select_speed
+ from amir_compliance_control.wrench import LocalModel
+ from amir_compliance_control.stroke_kinematics import solve_stroke_pose
+@@ -16,18 +16,21 @@
+ import numpy as np
+ 
+ 
+-def arm_plan(root,distance):
++def arm_plan(root,distance,start_offset=0.):
+     proof={}
+     for robot,sign in (('leader',1.),('follower',-1.)):
+         path=root/SCENE/(robot+'.urdf');tree=ET.parse(path);model=LocalModel(path.read_text())
+         q=np.array([float(tree.find(f"ros2_control/joint[@name='{n}']/state_interface[@name='position']/param").text) for n in model.names])
+         home,sensor=model.frames(q);samples=[]
+-        for value in np.linspace(0,distance,61):
++        for value in np.linspace(0,start_offset,61):
+             q=solve_stroke_pose(model,q,home+[sign*value,0.,0.],sensor[:3,:3])
++        for value in np.linspace(0,distance,61):
++            q=solve_stroke_pose(model,q,home+[sign*(start_offset+value),0.,0.],sensor[:3,:3])
+             samples.append({'distance_m':float(value),'q_rad':q.tolist(),
+                 'joint_margin_rad':float(np.min(np.minimum(q-model.lower,model.upper-q))),
+                 'sigma_xy_m':float(np.linalg.svd(model.jacobian(q)[:2],compute_uv=False)[-1])})
+-        proof[robot]={'local_direction_x':sign,'home_TCP_m':home.tolist(),'samples':samples}
++        proof[robot]={'local_direction_x':sign,'home_TCP_m':home.tolist(),'start_offset_m':start_offset,
++                      'signed_distance_m':distance,'end_offset_m':start_offset+distance,'samples':samples}
+     return proof
+ 
+ 
+@@ -40,10 +43,13 @@
+         raise ValueError('dual-arm distance exceeds common verified horizontal URDF reach: '+str(reach['maximum_common_verified_m']))
+     requested_speed=speed
+     return_enabled=config.get('dual_arm_return','true')=='true'
+-    push_request_distance=float(config.get('dual_arm_push_distance_m','0.213'))
++    push_setting=config.get('dual_arm_push_distance_m','auto')
++    push_request_distance=(distance+common_reach(root,direction=-1)['maximum_common_verified_m']
++                           if push_setting=='auto' else float(push_setting))
+     if not math.isfinite(push_request_distance) or push_request_distance<=0:
+         raise ValueError('positive finite push distance required')
+-    push_distance=min(distance,push_request_distance)
++    push_distance=push_request_distance
++    push_reach=push_reach_proof(root,distance,push_distance) if return_enabled else None
+     impedance=float(config.get('dual_arm_admittance_scale','0.125'))
+     if not math.isfinite(impedance) or not .125<=impedance<=1.:
+         raise ValueError('dual_arm_admittance_scale must be in [0.125,1] for bounded simulation comparison')
+@@ -60,11 +66,16 @@
+         float(config.get('dual_arm_joint_acceleration_rad_s2','.15')),
+         float(config.get('dual_arm_acceleration_m_s2','.0012')))
+     speed=speed_policy['selected_speed_m_s']
+-    push_request=float(config.get('dual_arm_push_speed_m_s','0.015'))
++    push_request=float(config.get('dual_arm_push_speed_m_s','0.005'))
+     if not math.isfinite(push_request) or not 0<push_request<=.2:
+         raise ValueError('positive finite push peak request <=0.2 m/s required')
+     push_speed=min(speed,push_request)
++    push_policy,push_rate=select_speed(root,-push_distance,push_speed,
++        speed_policy['joint_speed_rad_s'],speed_policy['joint_acceleration_rad_s2'],
++        speed_policy['tcp_acceleration_m_s2'],start_offset=distance) if return_enabled else (None,None)
++    if return_enabled:push_speed=push_policy['selected_speed_m_s']
+     speed_policy['return_speed_m_s']=push_speed
++    speed_policy['reverse_distance_limit_m']=push_distance if return_enabled else distance
+     if config.get('enable_base_assist','false')!='false':raise ValueError('dual arm requires enable_base_assist=false')
+     domain=int(config['ros_domain_id'])
+     if not 0<=domain<=232:raise ValueError('invalid ROS domain')
+@@ -76,6 +87,10 @@
+     if not out.is_absolute():out=root/out
+     if out.exists():raise ValueError('output already exists: '+str(out))
+     out.mkdir(parents=True);(out/'arm_plan.json').write_text(json.dumps(proof,indent=2))
++    if return_enabled:
++        (out/'push_workspace_reach.json').write_text(json.dumps(push_reach,indent=2))
++        (out/'push_trajectory_rate_proof.json').write_text(json.dumps(push_rate,indent=2))
++        (out/'push_arm_plan.json').write_text(json.dumps(arm_plan(root,-push_distance,start_offset=distance),indent=2))
+     (out/'workspace_reach.json').write_text(json.dumps(reach,indent=2))
+     (out/'trajectory_rate_proof.json').write_text(json.dumps(rate,indent=2))
+     (out/'speed_policy.json').write_text(json.dumps(speed_policy,indent=2))
+@@ -86,7 +101,8 @@
+         'leader_arm_push_speed_m_s':push_speed,
+         'leader_arm_push_distance_m':push_distance,
+         'leader_arm_signed_strokes_m':[distance,-push_distance] if return_enabled else [distance],
+-        'reverse_profile_basis':'same verified branch in reverse; push speed no greater than pull; unchanged acceleration bounds',
++        'leader_arm_final_offset_m':distance-push_distance if return_enabled else distance,
++        'reverse_profile_basis':'entire asymmetric segment independently verified for both arms; unchanged joint/acceleration bounds',
+         'leader_arm_speed_m_s':speed,'requested_arm_speed_m_s':requested_speed,
+         'base_fixture':False,'physical_base_approach':True,
+         'both_base_commands_after_approach':[0.,0.,0.],'follower_force_source':'own Gazebo wrist F/T',
+@@ -133,7 +149,7 @@
+         if event.returncode or not result.get('passed'):raise RuntimeError('dual arm experiment failed; '+str(path))
+         return [EmitEvent(event=Shutdown(reason='dual arm experiment stopped; grip retained'))]
+     return [LogInfo(msg='Physical base approach -> BOTH BASES ZERO -> native grasp -> leader ARM pull'
+-        + (f' -> hold -> push back {push_distance}m.' if return_enabled else '.')),
++        + (f' -> hold -> push {push_distance}m to final home offset {distance-push_distance}m.' if return_enabled else '.')),
+         LogInfo(msg=f'Legacy 1m/0.1m/s arguments do not move bases after grasp; arm {distance}m at <= {speed}m/s.'),
+         LogInfo(msg=f'Push back speed request <= {push_speed}m/s; all grasp/position/base guards unchanged.'),
+         LogInfo(msg=f'Measured follower tolerance {tolerance}m; native grasp slip guard remains 0.002m.'),
+--- audits/dual_arm_extended_push_20261116/source_before/src/humbleble_ws/cooperative_transport_bringup/launch/compliance_round_trip.launch.py	2026-11-16 21:38:47.643414617 +0900
++++ src/humbleble_ws/cooperative_transport_bringup/launch/compliance_round_trip.launch.py	2026-11-16 21:52:31.809360541 +0900
+@@ -63,9 +63,9 @@
+         DeclareLaunchArgument('dual_arm_speed_m_s',default_value='0.0536'),
+         DeclareLaunchArgument('dual_arm_return',default_value='true',choices=['true','false'],
+             description='After pulling and holding, execute the configured reverse arm stroke'),
+-        DeclareLaunchArgument('dual_arm_push_distance_m',default_value='0.213',
+-            description='Reverse stroke, capped by pull distance; default returns to the starting position'),
+-        DeclareLaunchArgument('dual_arm_push_speed_m_s',default_value='0.015',
++        DeclareLaunchArgument('dual_arm_push_distance_m',default_value='auto',
++            description='Total reverse stroke from the pull endpoint; default passes home to the opposite common URDF limit'),
++        DeclareLaunchArgument('dual_arm_push_speed_m_s',default_value='0.005',
+             description='Push peak request, capped by the selected pull speed; reversal is qualified separately'),
+         DeclareLaunchArgument('dual_arm_joint_speed_rad_s',default_value='0.75',
+             description='Explicit simulation joint request cap; must remain within both unchanged URDF velocity limits'),
+--- audits/dual_arm_extended_push_20261116/source_before/src/humbleble_ws/amir_compliance_control/launch/arm_only_af.launch.py	2026-11-16 21:38:47.643414617 +0900
++++ src/humbleble_ws/amir_compliance_control/launch/arm_only_af.launch.py	2026-11-16 21:39:57.325410044 +0900
+@@ -44,6 +44,7 @@
+                      'actuator_ack_required': True,
+                      **({'arm_acceleration_m_s2':motion['tcp_acceleration_m_s2'],
+                          'arm_return_speed_m_s':motion.get('return_speed_m_s',speed),
++                         'arm_reverse_distance_limit_m':motion.get('reverse_distance_limit_m',distance),
+                          'arm_joint_speed_rad_s':motion['joint_speed_rad_s'],
+                          'arm_joint_acceleration_rad_s2':motion['joint_acceleration_rad_s2'],
+                          'arm_trajectory_start_delay_s':motion.get('trajectory_start_delay_s',0.),
+--- audits/dual_arm_extended_push_20261116/source_before/src/humbleble_ws/amir_compliance_control/amir_compliance_control/arm_only_leader.py	2026-11-16 21:38:47.643414617 +0900
++++ src/humbleble_ws/amir_compliance_control/amir_compliance_control/arm_only_leader.py	2026-11-16 21:39:57.325410044 +0900
+@@ -39,6 +39,9 @@
+         self.declare_parameter('arm_return_speed_m_s',self.p('speed_m_s'))
+         if not np.isfinite(self.p('arm_return_speed_m_s')) or not 0<self.p('arm_return_speed_m_s')<=self.p('speed_m_s'):
+             raise ValueError('return arm speed must be positive and within the outward speed policy')
++        self.declare_parameter('arm_reverse_distance_limit_m',self.p('max_distance_m'))
++        if not np.isfinite(self.p('arm_reverse_distance_limit_m')) or not 0<self.p('arm_reverse_distance_limit_m')<=.5:
++            raise ValueError('positive reverse arm stroke limit <=0.5m required')
+         self.motion_speed=self.p('speed_m_s')
+         self.declare_parameter('arm_trajectory_start_delay_s',0.)
+         if not np.isfinite(self.p('arm_trajectory_start_delay_s')) or not 0<=self.p('arm_trajectory_start_delay_s')<=.1:
+@@ -81,7 +84,7 @@
+                     or self.pending_motion is not None or not self.homed or not self.local_health()[0]):
+                 raise ValueError('arm trajectory requires completed prior motion and local homed READY state')
+             value=finite([msg.vector.x,msg.vector.y,msg.vector.z],(3,))
+-            if (msg.header.frame_id!='leader/base_footprint' or not 0<abs(value[0])<=self.p('max_distance_m')
++            if (msg.header.frame_id!='leader/base_footprint' or not 0<abs(value[0])<=self.p('arm_reverse_distance_limit_m' if value[0]<0 else 'max_distance_m')
+                     or np.any(value[1:]!=0) or stamp(msg)<=self.last_goal_stamp
+                     or not -.02<=self.sim-stamp(msg)<=self.p('timeout_s')):
+                 raise ValueError('fresh bounded local arm translation required')

@@ -1,0 +1,135 @@
+{
+  "passed": false,
+  "runtime_error": "shared stop: requested stop",
+  "motion_order": "up_down",
+  "assist_validation_profile": "normal",
+  "normal_15mm_assist_policy_qualified": null,
+  "return_to_start": true,
+  "end_displacement_m": {
+    "leader": [
+      -0.00028793164795337667,
+      1.2534098086567106e-05,
+      0.24219256906970166
+    ],
+    "follower": [
+      0.0002883381524168005,
+      -7.724460538099283e-06,
+      0.2521933097025303
+    ],
+    "object": [
+      3.232440403899044e-05,
+      4.46254808115362e-06,
+      0.2471645965784527
+    ]
+  },
+  "measured_Z_range_m": {
+    "leader": [
+      -2.6067259462081438e-11,
+      0.24999551659735497
+    ],
+    "follower": [
+      0.0,
+      0.2521939620597846
+    ],
+    "object": [
+      0.0,
+      0.2499757288996558
+    ]
+  },
+  "following_difference_peak_m": 0.01001735049007939,
+  "Fz_increment_range_N": [
+    -0.3900097815776447,
+    0.14951771856844215
+  ],
+  "z_reference_change_m": 0.2521912009539422,
+  "safe_stop_verified": true,
+  "grasp_held_after_stop": true,
+  "gripper_hold_verified": true,
+  "follower_base_command_peak_m_s": 0.001000048933633939,
+  "follower_raw_odom_speed_peak_m_s": 0.0010000489466252228,
+  "scope": "actual saved run; base-assisted success requires observed margin-triggered movement, not only a dry-run prediction",
+  "observer_alignment": {
+    "source_past_bounds_s": {
+      "leader_joint": 0.05,
+      "leader_wrench": 0.05,
+      "leader_odom": 0.05,
+      "follower_joint": 0.05,
+      "follower_wrench": 0.05,
+      "follower_odom": 0.05,
+      "filtered_wrench": 0.05,
+      "leader_GT_receipt": 0.1,
+      "follower_GT_receipt": 0.1,
+      "cooperative_payload_GT_receipt": 0.1
+    },
+    "source_future_bound_s": 0.02,
+    "max_valid_gap_bound_s": 0.05,
+    "alignment_wall_timeout_s": 0.15,
+    "valid_samples": 22276,
+    "alignment_waits": 0,
+    "deferred_raw_snapshots": 0,
+    "max_wait_wall_s": 0.0,
+    "max_wait_sim_s": 0.0,
+    "max_valid_gap_sim_s": 0.012000000000000455,
+    "deferred_raw_inputs": "z_observer_unaligned.jsonl",
+    "deferred_event_index": "events.jsonl: z_observer_alignment_pending",
+    "scope": "wait for coherent inputs before assembling CSV rows; no timestamp changes/interpolation"
+  },
+  "deferred_raw_snapshot_count": 0,
+  "deferred_raw_inputs_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "base_assist_observed": true,
+  "assist_measured_raw_odom_speed_peak_m_s": 0.0010000489466252228,
+  "assist_evaluation_world_XY_displacement_m": 0.01925620470474195,
+  "predicted_margin_gain_min_m": 0.0029999999999999975,
+  "recovered_margin_braking_without_new_candidate_samples": 0,
+  "base_assist_observed_sim_interval_s": [
+    325.136,
+    344.572
+  ],
+  "measured_base_travel_peak_m": 0.019259513919190632,
+  "follower_world_XY_hold_peak_during_assist_m": 5.664019028359024e-05,
+  "analysis_checks": {
+    "active_observation_present": true,
+    "measured_3D_following_inside_budget": false,
+    "incremental_ascent_matches_complete_historical_review": false,
+    "coherent_observer_rows_all_accounted_for": true,
+    "coherent_observer_gap_bounded": true,
+    "coherent_observer_wait_deadlines": true,
+    "all_deferred_raw_inputs_preserved": true,
+    "leader_joint_stamp_s_fresh": true,
+    "leader_wrench_stamp_s_fresh": true,
+    "leader_gt_receipt_sim_time_fresh": true,
+    "leader_measured_joint_margin": true,
+    "leader_measured_URDF_velocity": true,
+    "follower_joint_stamp_s_fresh": true,
+    "follower_wrench_stamp_s_fresh": true,
+    "follower_gt_receipt_sim_time_fresh": true,
+    "follower_measured_joint_margin": true,
+    "follower_measured_URDF_velocity": true,
+    "static_Fz_reference_not_updated": true,
+    "follower_arm_home_not_relatched": true,
+    "base_Y_yaw_commands_zero": true,
+    "base_movement_measured_in_own_odometry": true,
+    "base_movement_observed_in_Gazebo_evaluation": true,
+    "arm_measured_motion_continues_during_base_assist": true,
+    "chosen_base_candidates_improve_directional_margin": true,
+    "world_XY_grasp_point_held_during_base_assist": true,
+    "recorded_source_snapshot_integrity": true
+  },
+  "analysis_passed": false,
+  "analysis_source_sha256": "48105f090bab038d7802d5c9c76289b4555fdd03b8a603eb8fcc09b5db614fb8",
+  "z_phase": "2C",
+  "overall_passed": false,
+  "assist_observation_required": true,
+  "ascent_profile": "quintic velocity ramps and cruise",
+  "recorded_observer_stop_event": {
+    "sim_time": 351.34,
+    "wall_time": 2633.438980916,
+    "phase": "z_lowering",
+    "kind": "z_following_budget_stop",
+    "robot": "recorder",
+    "value": {
+      "difference_m": 0.01000520532299255,
+      "tolerance_m": 0.01
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "runtime_error": "timeout at HOLD status={'armed': True, 'pending_arm': False, 'fault': '', 'ready': True, 'reason': ''} states={'follower': {'state': 'TRANSPORT', 'reason': '', 'local_ready': True, 'local_reason': '', 'role': 'ARM_ONLY', 'prepared': True, 'homed': True, 'accepted_goals': 0, 'rejected_goals': 0, 'completed_goals': 0, 'last_rejection': '', 'command_vx': 0.0, 'command_vy': 0.0, 'command_wz': 0.0, 'sim_time': 389.428}, 'leader': {'state': 'READY', 'reason': '', 'local_ready': True, 'local_reason': '', 'role': 'leader', 'prepared': True, 'homed': True, 'accepted_goals': 1, 'rejected_goals': 0, 'completed_goals': 1, 'last_rejection': '', 'command_vx': 0.0, 'command_vy': 0.0, 'command_wz': 0.0, 'sim_time': 389.428}}",
+  "hold_sample_sim_s": 390.132,
+  "measurements": {
+    "h_up_m": 0.015999999688957475,
+    "h_down_m": 0.054999999688957475,
+    "base_travel_m": 0.019921077530233536,
+    "base_cmd": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "margin_at_recovery_m": null,
+    "delta_Fz_N": 0.0013466485487132207,
+    "Fz_ref_N": -4.724194713684088,
+    "Fz_raw_N": -4.722847497913706,
+    "selected_candidate_json": "{\"dx_body_m\": 0.005, \"valid\": true, \"h_up_m\": 0.018999999688957478, \"h_down_m\": 0.054999999688957475, \"q_at_target\": [-2.1028668455082254e-07, 1.2439266025256726, -0.5190225946185953, -0.7249039987415543, 1.5707959999973615], \"joint_normalized_margin\": 0.18586126279838844, \"reach_resolution_m\": 0.001, \"reach_reserve_m\": 0.005, \"scope\": \"local URDF IK and fixed grasp orientation; external collision/grasp monitoring still required\"}"
+  },
+  "recorded_controller_parameters": {
+    "force_deadband_N": 0.003,
+    "z_force_deadband_n": 0.003,
+    "z_margin_off_m": 0.02
+  },
+  "limits_changed": false,
+  "status": "Upward endpoint reached; return not started; hold timed out; grasp held after safe stop."
+}

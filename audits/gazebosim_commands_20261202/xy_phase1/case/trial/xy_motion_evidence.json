@@ -1,0 +1,107 @@
+{
+  "passed": true,
+  "checks": {
+    "measured_motion_and_hold": true,
+    "leader_endpoint_within_position_tolerance": true,
+    "leader_same_direction_and_substantial_actual_progress": true,
+    "leader_cross_track_within_position_tolerance": true,
+    "follower_endpoint_within_position_tolerance": true,
+    "follower_same_direction_and_substantial_actual_progress": true,
+    "follower_cross_track_within_position_tolerance": true,
+    "object_endpoint_within_position_tolerance": true,
+    "object_same_direction_and_substantial_actual_progress": true,
+    "object_cross_track_within_position_tolerance": true,
+    "leader_evaluation_receipt_age_valid": true,
+    "follower_evaluation_receipt_age_valid": true,
+    "object_evaluation_receipt_age_valid": true,
+    "leader_measured_final_error_within_position_tolerance": true,
+    "measured_3D_following_within_user_tolerance": true,
+    "leader_grasp_translation_within_position_tolerance": true,
+    "leader_base_actual_drift_below_existing_1mm": true,
+    "leader_base_actual_yaw_below_existing_2mrad": true,
+    "leader_odom_speed_below_existing_guard": true,
+    "leader_base_cmd_all_zero": true,
+    "leader_rover_twist_all_zero": true,
+    "leader_base_final_reference_all_zero": true,
+    "leader_native_left_contact_continuous": true,
+    "leader_native_left_within_inherited_force_band": true,
+    "leader_native_right_contact_continuous": true,
+    "leader_native_right_within_inherited_force_band": true,
+    "follower_grasp_translation_within_position_tolerance": true,
+    "follower_base_actual_drift_below_existing_1mm": true,
+    "follower_base_actual_yaw_below_existing_2mrad": true,
+    "follower_odom_speed_below_existing_guard": true,
+    "follower_base_cmd_all_zero": true,
+    "follower_rover_twist_all_zero": true,
+    "follower_base_final_reference_all_zero": true,
+    "follower_native_left_contact_continuous": true,
+    "follower_native_left_within_inherited_force_band": true,
+    "follower_native_right_contact_continuous": true,
+    "follower_native_right_within_inherited_force_band": true,
+    "object_rotation_below_existing_0_01rad": true
+  },
+  "phase": 1,
+  "samples": 914,
+  "t0_sim_s": 101.212,
+  "end_sim_s": 108.996,
+  "requested_world_xy_m": [
+    0.002,
+    0.002
+  ],
+  "metrics": {
+    "leader": {
+      "world_displacement_xyz_m": [
+        0.002005076831577135,
+        0.001979620574548319,
+        -5.906234787911302e-07
+      ],
+      "projected_progress_m": 0.0028176065568477552,
+      "endpoint_error_m": 2.1010569642370783e-05,
+      "grasp_translation_residual_peak_m": 0.0002984948211573604,
+      "base_GT_drift_peak_m": 5.064659095597955e-06,
+      "base_GT_yaw_drift_peak_rad": 4.136688509965329e-05,
+      "left_force_range_N": [
+        17.240437262129937,
+        17.27121153484265
+      ],
+      "right_force_range_N": [
+        20.19057437679737,
+        20.22057550869529
+      ]
+    },
+    "follower": {
+      "world_displacement_xyz_m": [
+        0.0021030524405195594,
+        0.0013960583798664024,
+        -2.565111723029645e-07
+      ],
+      "projected_progress_m": 0.002474244989218137,
+      "endpoint_error_m": 0.0006126706715884265,
+      "grasp_translation_residual_peak_m": 0.0003248384773222063,
+      "base_GT_drift_peak_m": 5.872217008585293e-06,
+      "base_GT_yaw_drift_peak_rad": 2.259668548187932e-05,
+      "left_force_range_N": [
+        17.248795965625142,
+        18.594438924267255
+      ],
+      "right_force_range_N": [
+        20.10616249477269,
+        21.455872533705733
+      ]
+    },
+    "object": {
+      "world_displacement_xyz_m": [
+        0.0020184257082587545,
+        0.001704617513852945,
+        7.17907589009581e-06
+      ],
+      "projected_progress_m": 0.0026325891090057964,
+      "endpoint_error_m": 0.0002960436774833869,
+      "rotation_peak_rad": 0.0006059428240948088
+    }
+  },
+  "peak_3D_following_error_m": 0.0006184393081971493,
+  "position_tracking_tolerance_m": 0.01,
+  "follower_tolerance_m": 0.01,
+  "GT_usage": "evaluation only, asynchronous observer rows; receipt ages retained, no invented source timestamps"
+}

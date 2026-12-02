@@ -1,0 +1,178 @@
+[
+  {
+    "command": [
+      "ros2",
+      "node",
+      "list"
+    ],
+    "returncode": 0,
+    "stdout": "/finger_contact_aggregator\n/follower/actuator_interlock\n/follower/controller_audit\n/follower/safety_gate\n/leader/controller_audit\n/leader/leader_trajectory_node\n/leader/local_grip_maintenance\n/leader/native_grasp_monitor\n/leader/robot_state_publisher\n/leader/safety_gate\n/safety_supervisor\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "ros2",
+      "topic",
+      "list"
+    ],
+    "returncode": 0,
+    "stdout": "/clock\n/cooperative_transport/contact_metrics\n/follower/admittance/debug\n/follower/arm_controller/controller_state\n/follower/arm_controller/joint_trajectory\n/follower/arm_controller/state\n/follower/arm_controller/transition_event\n/follower/arm_joint_cmd\n/follower/base_cmd\n/follower/dynamic_joint_states\n/follower/finger_left_contact_detected\n/follower/finger_left_wrench\n/follower/finger_right_contact_detected\n/follower/finger_right_wrench\n/follower/ft_sensor\n/follower/grasp/debug\n/follower/grasp/maintenance_debug\n/follower/grasp/monitor_debug\n/follower/grasp/state\n/follower/gripper_controller/transition_event\n/follower/interlock/arm_request\n/follower/interlock/audit\n/follower/interlock/base_request\n/follower/interlock/debug\n/follower/joint_load/Joint_1\n/follower/joint_load/Joint_2\n/follower/joint_load/Joint_3\n/follower/joint_load/Joint_4\n/follower/joint_state_broadcaster/transition_event\n/follower/joint_states\n/follower/mecanum_drive_controller/controller_state\n/follower/mecanum_drive_controller/odometry\n/follower/mecanum_drive_controller/reference_unstamped\n/follower/mecanum_drive_controller/transition_event\n/follower/robot_description\n/follower/rover_twist\n/follower/safety_debug\n/follower/tf\n/follower/tf_static\n/follower/transport/state\n/follower/wrench_at_grasp_raw\n/follower/wrench_filtered\n/follower/wrench_status\n/leader/arm_compensation/debug\n/leader/arm_controller/controller_state\n/leader/arm_controller/joint_trajectory\n/leader/arm_controller/state\n/leader/arm_controller/transition_event\n/leader/arm_joint_cmd\n/leader/base_cmd\n/leader/dynamic_joint_states\n/leader/finger_left_contact_detected\n/leader/finger_left_wrench\n/leader/finger_right_contact_detected\n/leader/finger_right_wrench\n/leader/ft_sensor\n/leader/grasp/debug\n/leader/grasp/maintenance_debug\n/leader/grasp/monitor_debug\n/leader/grasp/state\n/leader/gripper_controller/transition_event\n/leader/interlock/arm_request\n/leader/interlock/audit\n/leader/interlock/base_request\n/leader/interlock/debug\n/leader/joint_load/Joint_1\n/leader/joint_load/Joint_2\n/leader/joint_load/Joint_3\n/leader/joint_load/Joint_4\n/leader/joint_state_broadcaster/transition_event\n/leader/joint_states\n/leader/mecanum_drive_controller/controller_state\n/leader/mecanum_drive_controller/odometry\n/leader/mecanum_drive_controller/reference_unstamped\n/leader/mecanum_drive_controller/transition_event\n/leader/robot_description\n/leader/rover_twist\n/leader/safety_debug\n/leader/tf\n/leader/tf_static\n/leader/transport/state\n/leader/transport_goal\n/parameter_events\n/rosout\n/transport/emergency_stop\n/transport/interlock/follower\n/transport/interlock/leader\n/transport/safety/follower\n/transport/safety/leader\n/transport/safety_permit\n/transport/safety_status\n/world/cooperative_transport/pose/info\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "ros2",
+      "topic",
+      "echo",
+      "/clock",
+      "--once"
+    ],
+    "returncode": 0,
+    "stdout": "A message was lost!!!\n\ttotal count change:1\n\ttotal count: 1---\nclock:\n  sec: 82\n  nanosec: 120000000\n---\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "ros2",
+      "topic",
+      "echo",
+      "/follower/joint_states",
+      "--once"
+    ],
+    "returncode": 0,
+    "stdout": "A message was lost!!!\n\ttotal count change:1\n\ttotal count: 1---\nheader:\n  stamp:\n    sec: 81\n    nanosec: 996000000\n  frame_id: base_link\nname:\n- front_left_joint\n- left_inner_front_joint_mimic\n- right_inner_front_joint_mimic\n- left_outer_back_joint_mimic\n- right_outer_back_joint_mimic\n- left_inner_back_joint_mimic\n- Gripper\n- Joint_4\n- back_left_joint\n- Joint_3\n- Joint_5\n- Joint_1\n- front_right_joint\n- Joint_2\n- back_right_joint\nposition:\n- 1.4492669758445718\n- -0.6537531971909927\n- -0.6537531970882445\n- -0.6537531986852044\n- -0.6537531986931395\n- -0.653753199354881\n- -0.6537531986891723\n- 0.21940356037336553\n- 1.4492669012786121\n- -1.6153032512454468\n- 1.5707959999750347\n- 1.3868676404875058e-13\n- 1.4492670138458075\n- 1.3958996881237256\n- 1.4492668614005966\nvelocity:\n- -7.077449656065285e-13\n- 1.4716419814535253e-11\n- -4.6178093741992946e-12\n- -5.340160280122019e-12\n- 1.2523221663233303e-12\n- -2.693569109077365e-12\n- 4.0605296902640475e-12\n- 0.006359506946530041\n- -7.078417713080043e-13\n- -0.0049540273605863045\n- -8.240551245051304e-15\n- 1.195057609457411e-15\n- -7.142230126007572e-13\n- -0.0014054795910369508\n- -7.173570819394431e-13\neffort:\n- .nan\n- .nan\n- .nan\n- .nan\n- .nan\n- .nan\n- .nan\n- .nan\n- .nan\n- .nan\n- .nan\n- .nan\n- .nan\n- .nan\n- .nan\n---\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "ros2",
+      "topic",
+      "echo",
+      "/follower/mecanum_drive_controller/odometry",
+      "--once"
+    ],
+    "returncode": 0,
+    "stdout": "A message was lost!!!\n\ttotal count change:1\n\ttotal count: 1---\nheader:\n  stamp:\n    sec: 82\n    nanosec: 600000000\n  frame_id: follower/odom\nchild_frame_id: follower/base_footprint\npose:\n  pose:\n    position:\n      x: 0.11014428729499924\n      y: 1.4797051022761299e-09\n      z: 0.0\n    orientation:\n      x: 0.0\n      y: 0.0\n      z: -7.428808376227509e-11\n      w: 1.0\n  covariance:\n  - 0.1\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.1\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.1\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.1\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.1\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.1\ntwist:\n  twist:\n    linear:\n      x: -3.681981466341854e-14\n      y: 1.692309148175995e-17\n      z: 0.0\n    angular:\n      x: 0.0\n      y: 0.0\n      z: -1.192584089727623e-15\n  covariance:\n  - 0.1\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.1\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.1\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.1\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.1\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.0\n  - 0.1\n---\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "ros2",
+      "topic",
+      "echo",
+      "/follower/ft_sensor",
+      "--once"
+    ],
+    "returncode": 0,
+    "stdout": "header:\n  stamp:\n    sec: 82\n    nanosec: 772000000\n  frame_id: follower/Joint_5/wrist_ft_sensor\nwrench:\n  force:\n    x: 4.6809409565641635\n    y: -0.004789194700115928\n    z: 1.3319144181604561e-05\n  torque:\n    x: 5.871747314954585e-06\n    y: -0.005736316484692487\n    z: -0.20145397213978916\n---\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "ros2",
+      "topic",
+      "echo",
+      "/follower/wrench_filtered",
+      "--once"
+    ],
+    "returncode": 0,
+    "stdout": "header:\n  stamp:\n    sec: 83\n    nanosec: 20000000\n  frame_id: follower/grasp_aligned\nwrench:\n  force:\n    x: -0.0033056437694646773\n    y: 1.5948026400680996e-05\n    z: -0.010573161796575192\n  torque:\n    x: 0.04907510244324801\n    y: -0.013441395612023621\n    z: 1.1753761473615463e-05\n---\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "ros2",
+      "topic",
+      "echo",
+      "/follower/admittance/debug",
+      "--once"
+    ],
+    "returncode": 0,
+    "stdout": "A message was lost!!!\n\ttotal count change:1\n\ttotal count: 1---\ndata: '{\"reach_candidates_json\": \"[{\\\"dx_body_m\\\": 0.0, \\\"valid\\\": true, \\\"h_up_m\\\": 0.05401543242013913, \\\"h_down_m\\\": 0.0540154324201...'\n---\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "ros2",
+      "topic",
+      "echo",
+      "/follower/finger_left_wrench",
+      "--once"
+    ],
+    "returncode": 0,
+    "stdout": "header:\n  stamp:\n    sec: 83\n    nanosec: 652000000\n  frame_id: follower/left_inner_front_joint/finger_left_force_sensor\nwrench:\n  force:\n    x: -17.204810113931753\n    y: 0.00561582526900418\n    z: 3.271456057893761e-05\n  torque:\n    x: -1.825106433290525e-06\n    y: -0.0057692745384942765\n    z: 0.5085205880035525\n---\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "ros2",
+      "topic",
+      "echo",
+      "/follower/finger_right_wrench",
+      "--once"
+    ],
+    "returncode": 0,
+    "stdout": "header:\n  stamp:\n    sec: 83\n    nanosec: 852000000\n  frame_id: follower/right_inner_front_joint/finger_right_force_sensor\nwrench:\n  force:\n    x: 20.11308566523531\n    y: -0.009075265798258812\n    z: -6.686576425427229e-05\n  torque:\n    x: 7.94641245686033e-07\n    y: 0.006212283794946922\n    z: -0.5230759779435141\n---\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "ros2",
+      "topic",
+      "info",
+      "/follower/base_cmd",
+      "--verbose"
+    ],
+    "returncode": 0,
+    "stdout": "Type: geometry_msgs/msg/TwistStamped\n\nPublisher count: 1\n\nNode name: follower_arm_only\nNode namespace: /follower\nTopic type: geometry_msgs/msg/TwistStamped\nEndpoint type: PUBLISHER\nGID: 01.0f.49.6d.45.4d.7a.63.00.00.00.00.00.00.12.03.00.00.00.00.00.00.00.00\nQoS profile:\n  Reliability: RELIABLE\n  History (Depth): UNKNOWN\n  Durability: VOLATILE\n  Lifespan: Infinite\n  Deadline: Infinite\n  Liveliness: AUTOMATIC\n  Liveliness lease duration: Infinite\n\nSubscription count: 2\n\nNode name: safety_gate\nNode namespace: /follower\nTopic type: geometry_msgs/msg/TwistStamped\nEndpoint type: SUBSCRIPTION\nGID: 01.0f.49.6d.3d.4d.84.9f.00.00.00.00.00.00.1e.04.00.00.00.00.00.00.00.00\nQoS profile:\n  Reliability: RELIABLE\n  History (Depth): UNKNOWN\n  Durability: VOLATILE\n  Lifespan: Infinite\n  Deadline: Infinite\n  Liveliness: AUTOMATIC\n  Liveliness lease duration: Infinite\n\nNode name: af_experiment_recorder\nNode namespace: /\nTopic type: geometry_msgs/msg/TwistStamped\nEndpoint type: SUBSCRIPTION\nGID: 01.0f.49.6d.66.48.55.c6.00.00.00.00.00.00.2d.04.00.00.00.00.00.00.00.00\nQoS profile:\n  Reliability: RELIABLE\n  History (Depth): UNKNOWN\n  Durability: VOLATILE\n  Lifespan: Infinite\n  Deadline: Infinite\n  Liveliness: AUTOMATIC\n  Liveliness lease duration: Infinite\n\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "ros2",
+      "topic",
+      "info",
+      "/follower/rover_twist",
+      "--verbose"
+    ],
+    "returncode": 0,
+    "stdout": "Type: geometry_msgs/msg/Twist\n\nPublisher count: 1\n\nNode name: actuator_interlock\nNode namespace: /follower\nTopic type: geometry_msgs/msg/Twist\nEndpoint type: PUBLISHER\nGID: 01.0f.49.6d.3f.4d.8d.3e.00.00.00.00.00.00.12.03.00.00.00.00.00.00.00.00\nQoS profile:\n  Reliability: RELIABLE\n  History (Depth): UNKNOWN\n  Durability: VOLATILE\n  Lifespan: Infinite\n  Deadline: Infinite\n  Liveliness: AUTOMATIC\n  Liveliness lease duration: Infinite\n\nSubscription count: 2\n\nNode name: rover_twist_relay_ign\nNode namespace: /follower\nTopic type: geometry_msgs/msg/Twist\nEndpoint type: SUBSCRIPTION\nGID: 01.0f.49.6d.33.4a.a6.b0.00.00.00.00.00.00.13.04.00.00.00.00.00.00.00.00\nQoS profile:\n  Reliability: RELIABLE\n  History (Depth): UNKNOWN\n  Durability: VOLATILE\n  Lifespan: Infinite\n  Deadline: Infinite\n  Liveliness: AUTOMATIC\n  Liveliness lease duration: Infinite\n\nNode name: af_experiment_recorder\nNode namespace: /\nTopic type: geometry_msgs/msg/Twist\nEndpoint type: SUBSCRIPTION\nGID: 01.0f.49.6d.66.48.55.c6.00.00.00.00.00.00.2e.04.00.00.00.00.00.00.00.00\nQoS profile:\n  Reliability: RELIABLE\n  History (Depth): UNKNOWN\n  Durability: VOLATILE\n  Lifespan: Infinite\n  Deadline: Infinite\n  Liveliness: AUTOMATIC\n  Liveliness lease duration: Infinite\n\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "ros2",
+      "topic",
+      "info",
+      "/follower/mecanum_drive_controller/reference_unstamped",
+      "--verbose"
+    ],
+    "returncode": 0,
+    "stdout": "Type: geometry_msgs/msg/Twist\n\nPublisher count: 1\n\nNode name: rover_twist_relay_ign\nNode namespace: /follower\nTopic type: geometry_msgs/msg/Twist\nEndpoint type: PUBLISHER\nGID: 01.0f.49.6d.33.4a.a6.b0.00.00.00.00.00.00.12.03.00.00.00.00.00.00.00.00\nQoS profile:\n  Reliability: RELIABLE\n  History (Depth): UNKNOWN\n  Durability: VOLATILE\n  Lifespan: Infinite\n  Deadline: Infinite\n  Liveliness: AUTOMATIC\n  Liveliness lease duration: Infinite\n\nSubscription count: 3\n\nNode name: actuator_interlock\nNode namespace: /follower\nTopic type: geometry_msgs/msg/Twist\nEndpoint type: SUBSCRIPTION\nGID: 01.0f.49.6d.3f.4d.8d.3e.00.00.00.00.00.00.1e.04.00.00.00.00.00.00.00.00\nQoS profile:\n  Reliability: BEST_EFFORT\n  History (Depth): UNKNOWN\n  Durability: VOLATILE\n  Lifespan: Infinite\n  Deadline: Infinite\n  Liveliness: AUTOMATIC\n  Liveliness lease duration: Infinite\n\nNode name: af_experiment_recorder\nNode namespace: /\nTopic type: geometry_msgs/msg/Twist\nEndpoint type: SUBSCRIPTION\nGID: 01.0f.49.6d.66.48.55.c6.00.00.00.00.00.00.2f.04.00.00.00.00.00.00.00.00\nQoS profile:\n  Reliability: RELIABLE\n  History (Depth): UNKNOWN\n  Durability: VOLATILE\n  Lifespan: Infinite\n  Deadline: Infinite\n  Liveliness: AUTOMATIC\n  Liveliness lease duration: Infinite\n\nNode name: mecanum_drive_controller\nNode namespace: /follower\nTopic type: geometry_msgs/msg/Twist\nEndpoint type: SUBSCRIPTION\nGID: 01.0f.49.6d.91.48.64.2d.00.00.00.00.00.01.22.04.00.00.00.00.00.00.00.00\nQoS profile:\n  Reliability: BEST_EFFORT\n  History (Depth): UNKNOWN\n  Durability: VOLATILE\n  Lifespan: Infinite\n  Deadline: Infinite\n  Liveliness: AUTOMATIC\n  Liveliness lease duration: Infinite\n\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "ros2",
+      "topic",
+      "info",
+      "/follower/arm_controller/joint_trajectory",
+      "--verbose"
+    ],
+    "returncode": 0,
+    "stdout": "Type: trajectory_msgs/msg/JointTrajectory\n\nPublisher count: 1\n\nNode name: actuator_interlock\nNode namespace: /follower\nTopic type: trajectory_msgs/msg/JointTrajectory\nEndpoint type: PUBLISHER\nGID: 01.0f.49.6d.3f.4d.8d.3e.00.00.00.00.00.00.13.03.00.00.00.00.00.00.00.00\nQoS profile:\n  Reliability: RELIABLE\n  History (Depth): UNKNOWN\n  Durability: VOLATILE\n  Lifespan: Infinite\n  Deadline: Infinite\n  Liveliness: AUTOMATIC\n  Liveliness lease duration: Infinite\n\nSubscription count: 2\n\nNode name: af_experiment_recorder\nNode namespace: /\nTopic type: trajectory_msgs/msg/JointTrajectory\nEndpoint type: SUBSCRIPTION\nGID: 01.0f.49.6d.66.48.55.c6.00.00.00.00.00.00.11.04.00.00.00.00.00.00.00.00\nQoS profile:\n  Reliability: RELIABLE\n  History (Depth): UNKNOWN\n  Durability: VOLATILE\n  Lifespan: Infinite\n  Deadline: Infinite\n  Liveliness: AUTOMATIC\n  Liveliness lease duration: Infinite\n\nNode name: arm_controller\nNode namespace: /follower\nTopic type: trajectory_msgs/msg/JointTrajectory\nEndpoint type: SUBSCRIPTION\nGID: 01.0f.49.6d.91.48.64.2d.00.00.00.00.00.01.04.04.00.00.00.00.00.00.00.00\nQoS profile:\n  Reliability: BEST_EFFORT\n  History (Depth): UNKNOWN\n  Durability: VOLATILE\n  Lifespan: Infinite\n  Deadline: Infinite\n  Liveliness: AUTOMATIC\n  Liveliness lease duration: Infinite\n\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "ros2",
+      "control",
+      "list_controllers",
+      "-c",
+      "/follower/controller_manager"
+    ],
+    "returncode": 0,
+    "stdout": "\u001b[92mjoint_state_broadcaster \u001b[0m joint_state_broadcaster/JointStateBroadcaster          \u001b[92mactive\u001b[0m\n\u001b[92marm_controller          \u001b[0m joint_trajectory_controller/JointTrajectoryController  \u001b[92mactive\u001b[0m\n\u001b[92mgripper_controller      \u001b[0m position_controllers/GripperActionController           \u001b[92mactive\u001b[0m\n\u001b[92mmecanum_drive_controller\u001b[0m mecanum_drive_controller/MecanumDriveController        \u001b[92mactive\u001b[0m\n",
+    "stderr": "[INFO] [1796221196.945447738] [_ros2cli_938075]: waiting for service /follower/controller_manager/list_controllers to become available...\n"
+  }
+]

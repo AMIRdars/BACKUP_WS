@@ -1,0 +1,124 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>AMIR Z実測結果</title><style>body{font:16px sans-serif;max-width:1400px;margin:25px auto;padding:12px}img{width:100%}pre{white-space:pre-wrap}</style><h1>Z方向：保存ログによる実測結果</h1><p><strong>総合判定：FAILED</strong></p><p>実行結果：False / 記録・安全確認：False。timeout at HOLD status={&#x27;armed&#x27;: True, &#x27;pending_arm&#x27;: False, &#x27;fault&#x27;: &#x27;&#x27;, &#x27;ready&#x27;: True, &#x27;reason&#x27;: &#x27;&#x27;} states={&#x27;follower&#x27;: {&#x27;state&#x27;: &#x27;TRANSPORT&#x27;, &#x27;reason&#x27;: &#x27;&#x27;, &#x27;local_ready&#x27;: True, &#x27;local_reason&#x27;: &#x27;&#x27;, &#x27;role&#x27;: &#x27;ARM_ONLY&#x27;, &#x27;prepared&#x27;: True, &#x27;homed&#x27;: True, &#x27;accepted_goals&#x27;: 0, &#x27;rejected_goals&#x27;: 0, &#x27;completed_goals&#x27;: 0, &#x27;last_rejection&#x27;: &#x27;&#x27;, &#x27;command_vx&#x27;: 0.0, &#x27;command_vy&#x27;: 0.0, &#x27;command_wz&#x27;: 0.0, &#x27;sim_time&#x27;: 389.428}, &#x27;leader&#x27;: {&#x27;state&#x27;: &#x27;READY&#x27;, &#x27;reason&#x27;: &#x27;&#x27;, &#x27;local_ready&#x27;: True, &#x27;local_reason&#x27;: &#x27;&#x27;, &#x27;role&#x27;: &#x27;leader&#x27;, &#x27;prepared&#x27;: True, &#x27;homed&#x27;: True, &#x27;accepted_goals&#x27;: 1, &#x27;rejected_goals&#x27;: 0, &#x27;completed_goals&#x27;: 1, &#x27;last_rejection&#x27;: &#x27;&#x27;, &#x27;command_vx&#x27;: 0.0, &#x27;command_vy&#x27;: 0.0, &#x27;command_wz&#x27;: 0.0, &#x27;sim_time&#x27;: 389.428}}。</p><p>動作順序：上昇 → 下降して初期位置へ復帰。</p><p>第1区間の軌道：quintic velocity ramps and cruise。観測側の停止記録：None</p><p><a href="z_selected_timeseries.csv">Z時系列CSV</a> / <a href="z_plot_summary.json">集計JSON</a> / <a href="result.json">元の結果</a></p><p>物体GTと台車間距離は評価専用で、フォロワー制御の入力ではありません。可動余裕未取得は空欄とし、推測で補っていません。</p><img src="z_measured.png"><img src="z_direction_response.png"><img src="z_joint_states.png"><img src="z_diagnostics.png"><pre>{
+  &quot;passed&quot;: false,
+  &quot;runtime_error&quot;: &quot;timeout at HOLD status={&#x27;armed&#x27;: True, &#x27;pending_arm&#x27;: False, &#x27;fault&#x27;: &#x27;&#x27;, &#x27;ready&#x27;: True, &#x27;reason&#x27;: &#x27;&#x27;} states={&#x27;follower&#x27;: {&#x27;state&#x27;: &#x27;TRANSPORT&#x27;, &#x27;reason&#x27;: &#x27;&#x27;, &#x27;local_ready&#x27;: True, &#x27;local_reason&#x27;: &#x27;&#x27;, &#x27;role&#x27;: &#x27;ARM_ONLY&#x27;, &#x27;prepared&#x27;: True, &#x27;homed&#x27;: True, &#x27;accepted_goals&#x27;: 0, &#x27;rejected_goals&#x27;: 0, &#x27;completed_goals&#x27;: 0, &#x27;last_rejection&#x27;: &#x27;&#x27;, &#x27;command_vx&#x27;: 0.0, &#x27;command_vy&#x27;: 0.0, &#x27;command_wz&#x27;: 0.0, &#x27;sim_time&#x27;: 389.428}, &#x27;leader&#x27;: {&#x27;state&#x27;: &#x27;READY&#x27;, &#x27;reason&#x27;: &#x27;&#x27;, &#x27;local_ready&#x27;: True, &#x27;local_reason&#x27;: &#x27;&#x27;, &#x27;role&#x27;: &#x27;leader&#x27;, &#x27;prepared&#x27;: True, &#x27;homed&#x27;: True, &#x27;accepted_goals&#x27;: 1, &#x27;rejected_goals&#x27;: 0, &#x27;completed_goals&#x27;: 1, &#x27;last_rejection&#x27;: &#x27;&#x27;, &#x27;command_vx&#x27;: 0.0, &#x27;command_vy&#x27;: 0.0, &#x27;command_wz&#x27;: 0.0, &#x27;sim_time&#x27;: 389.428}}&quot;,
+  &quot;motion_order&quot;: &quot;up_down&quot;,
+  &quot;assist_validation_profile&quot;: &quot;normal&quot;,
+  &quot;normal_15mm_assist_policy_qualified&quot;: null,
+  &quot;return_to_start&quot;: true,
+  &quot;end_displacement_m&quot;: {
+    &quot;leader&quot;: [
+      -0.0007025209191059423,
+      -3.4160394670026784e-06,
+      0.24999514782818688
+    ],
+    &quot;follower&quot;: [
+      0.0007036321609923402,
+      -1.0110306750655507e-06,
+      0.25523298931889915
+    ],
+    &quot;object&quot;: [
+      -0.00030902507418439137,
+      -3.01009529988327e-06,
+      0.2525706964802431
+    ]
+  },
+  &quot;measured_Z_range_m&quot;: {
+    &quot;leader&quot;: [
+      -2.954092526152863e-11,
+      0.24999639078988622
+    ],
+    &quot;follower&quot;: [
+      0.0,
+      0.2590659384095486
+    ],
+    &quot;object&quot;: [
+      0.0,
+      0.25451125253007056
+    ]
+  },
+  &quot;following_difference_peak_m&quot;: 0.00910116228983197,
+  &quot;Fz_increment_range_N&quot;: [
+    -0.3718610406260412,
+    0.4215121127583705
+  ],
+  &quot;z_reference_change_m&quot;: 0.2552339263453923,
+  &quot;safe_stop_verified&quot;: true,
+  &quot;grasp_held_after_stop&quot;: true,
+  &quot;gripper_hold_verified&quot;: true,
+  &quot;follower_base_command_peak_m_s&quot;: 0.0010000570127109655,
+  &quot;follower_raw_odom_speed_peak_m_s&quot;: 0.0010000570127043878,
+  &quot;scope&quot;: &quot;actual saved run; base-assisted success requires observed margin-triggered movement, not only a dry-run prediction&quot;,
+  &quot;observer_alignment&quot;: {
+    &quot;source_past_bounds_s&quot;: {
+      &quot;leader_joint&quot;: 0.05,
+      &quot;leader_wrench&quot;: 0.05,
+      &quot;leader_odom&quot;: 0.05,
+      &quot;follower_joint&quot;: 0.05,
+      &quot;follower_wrench&quot;: 0.05,
+      &quot;follower_odom&quot;: 0.05,
+      &quot;filtered_wrench&quot;: 0.05,
+      &quot;leader_GT_receipt&quot;: 0.1,
+      &quot;follower_GT_receipt&quot;: 0.1,
+      &quot;cooperative_payload_GT_receipt&quot;: 0.1
+    },
+    &quot;source_future_bound_s&quot;: 0.02,
+    &quot;max_valid_gap_bound_s&quot;: 0.05,
+    &quot;alignment_wall_timeout_s&quot;: 0.15,
+    &quot;valid_samples&quot;: 26065,
+    &quot;alignment_waits&quot;: 0,
+    &quot;deferred_raw_snapshots&quot;: 0,
+    &quot;max_wait_wall_s&quot;: 0.0,
+    &quot;max_wait_sim_s&quot;: 0.0,
+    &quot;max_valid_gap_sim_s&quot;: 0.016000000000019554,
+    &quot;deferred_raw_inputs&quot;: &quot;z_observer_unaligned.jsonl&quot;,
+    &quot;deferred_event_index&quot;: &quot;events.jsonl: z_observer_alignment_pending&quot;,
+    &quot;scope&quot;: &quot;wait for coherent inputs before assembling CSV rows; no timestamp changes/interpolation&quot;
+  },
+  &quot;deferred_raw_snapshot_count&quot;: 0,
+  &quot;deferred_raw_inputs_sha256&quot;: &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;,
+  &quot;base_assist_observed&quot;: true,
+  &quot;assist_measured_raw_odom_speed_peak_m_s&quot;: 0.0010000570127043878,
+  &quot;assist_evaluation_world_XY_displacement_m&quot;: 0.01979910294096734,
+  &quot;predicted_margin_gain_min_m&quot;: 0.0029999999999999957,
+  &quot;recovered_margin_braking_without_new_candidate_samples&quot;: 0,
+  &quot;base_assist_observed_sim_interval_s&quot;: [
+    325.656,
+    345.744
+  ],
+  &quot;measured_base_travel_peak_m&quot;: 0.01992108965513735,
+  &quot;follower_world_XY_hold_peak_during_assist_m&quot;: 0.00016744081482471474,
+  &quot;analysis_checks&quot;: {
+    &quot;active_observation_present&quot;: true,
+    &quot;measured_3D_following_inside_budget&quot;: true,
+    &quot;coherent_observer_rows_all_accounted_for&quot;: false,
+    &quot;coherent_observer_gap_bounded&quot;: true,
+    &quot;coherent_observer_wait_deadlines&quot;: true,
+    &quot;all_deferred_raw_inputs_preserved&quot;: true,
+    &quot;leader_joint_stamp_s_fresh&quot;: true,
+    &quot;leader_wrench_stamp_s_fresh&quot;: true,
+    &quot;leader_gt_receipt_sim_time_fresh&quot;: true,
+    &quot;leader_measured_joint_margin&quot;: true,
+    &quot;leader_measured_URDF_velocity&quot;: true,
+    &quot;follower_joint_stamp_s_fresh&quot;: true,
+    &quot;follower_wrench_stamp_s_fresh&quot;: true,
+    &quot;follower_gt_receipt_sim_time_fresh&quot;: true,
+    &quot;follower_measured_joint_margin&quot;: true,
+    &quot;follower_measured_URDF_velocity&quot;: true,
+    &quot;static_Fz_reference_not_updated&quot;: true,
+    &quot;follower_arm_home_not_relatched&quot;: true,
+    &quot;base_Y_yaw_commands_zero&quot;: true,
+    &quot;base_movement_measured_in_own_odometry&quot;: true,
+    &quot;base_movement_observed_in_Gazebo_evaluation&quot;: true,
+    &quot;arm_measured_motion_continues_during_base_assist&quot;: true,
+    &quot;chosen_base_candidates_improve_directional_margin&quot;: true,
+    &quot;world_XY_grasp_point_held_during_base_assist&quot;: true,
+    &quot;recorded_source_snapshot_integrity&quot;: true
+  },
+  &quot;analysis_passed&quot;: false,
+  &quot;analysis_source_sha256&quot;: &quot;48105f090bab038d7802d5c9c76289b4555fdd03b8a603eb8fcc09b5db614fb8&quot;,
+  &quot;z_phase&quot;: &quot;2C&quot;,
+  &quot;overall_passed&quot;: false,
+  &quot;assist_observation_required&quot;: true,
+  &quot;ascent_profile&quot;: &quot;quintic velocity ramps and cruise&quot;,
+  &quot;recorded_observer_stop_event&quot;: null
+}</pre></html>

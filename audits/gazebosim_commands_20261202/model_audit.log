@@ -1,0 +1,93 @@
+{
+  "robot_model_source": "amir_description/urdf/amir_mecanum3_sim.xacro",
+  "joint_names": [
+    "Joint_1",
+    "Joint_2",
+    "Joint_3",
+    "Joint_4",
+    "Joint_5"
+  ],
+  "q_home_rad": [
+    0.0,
+    1.4,
+    -1.6,
+    0.2,
+    1.570796
+  ],
+  "tcp_home_in_base_m": [
+    0.47498745342665516,
+    -1.7447263379971614e-06,
+    0.6569019237499536
+  ],
+  "base_collision_width_m": 0.27400143989455217,
+  "base_collision_XY_radius_m": 0.23913385373049967,
+  "robot_width_assumed_m": 0.45,
+  "monitored_pad_open_gap_along_opposition_m": 0.04789518670052695,
+  "pad_opposition_in_base": [
+    0.0072106229016762795,
+    -3.5327249782862723e-07,
+    -0.9999740031207037
+  ],
+  "payload_extent_along_home_pad_opposition_m": 0.038651995837432465,
+  "reference_support_height_m": 0.635,
+  "support_height_aligning_home_TCP_to_payload_center_m": 0.6419019237499536,
+  "fixed_orientation_local_IK_trials": [
+    {
+      "target_height_m": 0.65,
+      "local_solve_succeeded": true,
+      "q": [
+        -4.44188428928087e-22,
+        1.3953361527997536,
+        -1.6172836176425616,
+        0.22194714843900404,
+        1.570796
+      ]
+    }
+  ],
+  "IK_scope": "local existing solver from home; failure is not a proof of global reachability/nonreachability",
+  "scene_placements": {
+    "avoid": {
+      "initial_conservative_collision_free": true,
+      "overlaps": [],
+      "minimum_initial_AABB_clearance_m": 0.14899413953492555,
+      "chassis_floor_edge_margin_m": {
+        "leader": 0.14940002769132388,
+        "follower": 2.453999496772223
+      },
+      "all_chassis_on_floor_with_requested_clearance": true,
+      "scope": "initial home posture only; not swept-volume, self-collision or trajectory validation"
+    },
+    "over": {
+      "initial_conservative_collision_free": true,
+      "overlaps": [],
+      "minimum_initial_AABB_clearance_m": 0.11220154122198808,
+      "chassis_floor_edge_margin_m": {
+        "leader": 1.1629992800527238,
+        "follower": 1.1629992800527238
+      },
+      "all_chassis_on_floor_with_requested_clearance": true,
+      "scope": "initial home posture only; not swept-volume, self-collision or trajectory validation"
+    },
+    "regrasp": {
+      "initial_conservative_collision_free": true,
+      "overlaps": [],
+      "minimum_initial_AABB_clearance_m": 0.12390136398882387,
+      "chassis_floor_edge_margin_m": {
+        "leader": 0.9129992800527233,
+        "follower": 1.8129992800527241
+      },
+      "all_chassis_on_floor_with_requested_clearance": true,
+      "scope": "initial home posture only; not swept-volume, self-collision or trajectory validation"
+    }
+  },
+  "grasp_transport_qualified": false,
+  "assumption_changes": {
+    "robot_width_for_checks": "use measured collision geometry instead of 0.45 m assumption",
+    "support_height": "support top 0.635 m; payload center matches native Z-trial 0.650 m for the default configuration"
+  },
+  "remaining": [
+    "native payload grasp approach and in-world qualification",
+    "continuous collision checks and all three transport trials",
+    "support reaction frame and unload-before-transport interlock"
+  ]
+}

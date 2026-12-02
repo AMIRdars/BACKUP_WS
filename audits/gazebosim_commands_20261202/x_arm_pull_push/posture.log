@@ -1,0 +1,157 @@
+{
+  "case": "/home/dars5070/ros2_humble_ws/audits/gazebosim_commands_20261202/x_arm_pull_push/case/trial",
+  "source_csv_sha256": "3ee1bddab0c5a7de9d5432439c1ef86a27e78e883fc77c0ccac75150527721ca",
+  "result_source": "held_result.json",
+  "procedure_passed": true,
+  "leader_completed": true,
+  "error": null,
+  "scope": "leader_translation + leader_push",
+  "scope_sim_time_s": [
+    105.936,
+    147.272
+  ],
+  "plot_epoch_sim_time_s": 101.212,
+  "TCP_orientation_source": "measured JointState q + generated URDF full TCP FK in own base_footprint",
+  "base_orientation_available": "recorded planar yaw only; roll/pitch and full quaternion were not saved",
+  "arms": {
+    "leader": {
+      "URDF_sha256": "f093f73f8caf2321b7f13237300c2bb0d389805e601bc12f1991ee3269748120",
+      "joint_names": [
+        "Joint_1",
+        "Joint_2",
+        "Joint_3",
+        "Joint_4",
+        "Joint_5"
+      ],
+      "distinct_joint_samples": 10615,
+      "scope_joint_stamp_s": [
+        105.932,
+        147.272
+      ],
+      "joint_stamp_minus_observer_sim_range_s": [
+        -0.01999999999999602,
+        0.0040000000000048885
+      ],
+      "joint_stamp_ahead_of_observer_count": 142,
+      "joint_start_deg": [
+        5.865895778405178e-17,
+        80.21409131764784,
+        -91.67324722186054,
+        11.45915589444439,
+        89.99998127588646
+      ],
+      "joint_end_deg": [
+        -0.00014375112219799788,
+        122.37019073502671,
+        -125.68525148833393,
+        3.315068796888424,
+        89.99998126317927
+      ],
+      "joint_change_deg": [
+        -0.00014375112219805654,
+        42.15609941737887,
+        -34.012004266473404,
+        -8.144087097555966,
+        -1.2707193785538833e-08
+      ],
+      "joint_min_deg": [
+        -0.00014375112221951867,
+        25.390238321538785,
+        -125.68525148833393,
+        -20.977344944678634,
+        89.99981352068785
+      ],
+      "joint_max_deg": [
+        6.400429944989344e-05,
+        122.37019073503892,
+        -4.4128847903168555,
+        12.311173523729146,
+        89.99998127622182
+      ],
+      "minimum_URDF_margin_deg": 4.4128847903168555,
+      "minimum_URDF_margin_joint": "Joint_3",
+      "TCP_displacement_mm": [
+        -212.99929935086143,
+        0.00012125897192760774,
+        -6.443576072712176e-05
+      ],
+      "TCP_rotation_change_from_first_active_peak_deg": 0.008417172733065484,
+      "FK_vs_logged_TCP_position_max_residual_m": 4.742874840269438e-16,
+      "base_GT_yaw_change_peak_deg": 0.0008001697000390345,
+      "base_GT_xy_drift_peak_mm": 0.10632019401577893
+    },
+    "follower": {
+      "URDF_sha256": "a956f6d8f5b9ae3e2f0a5198f899c2e44b9cafbac400d5a442635fe76ce29211",
+      "joint_names": [
+        "Joint_1",
+        "Joint_2",
+        "Joint_3",
+        "Joint_4",
+        "Joint_5"
+      ],
+      "distinct_joint_samples": 10616,
+      "scope_joint_stamp_s": [
+        105.932,
+        147.272
+      ],
+      "joint_stamp_minus_observer_sim_range_s": [
+        -0.01999999999999602,
+        0.0040000000000048885
+      ],
+      "joint_stamp_ahead_of_observer_count": 51,
+      "joint_start_deg": [
+        4.824253476698139e-16,
+        80.21409131766418,
+        -91.67324722183288,
+        11.459155895813014,
+        89.99998127588836
+      ],
+      "joint_end_deg": [
+        -0.0016173100568689467,
+        28.470513493130216,
+        -10.375304547863836,
+        -18.051943280044092,
+        89.99998028778252
+      ],
+      "joint_change_deg": [
+        -0.0016173100568694291,
+        -51.74357782453397,
+        81.29794267396905,
+        -29.511099175857108,
+        -9.88105836278359e-07
+      ],
+      "joint_min_deg": [
+        -0.024071848213484737,
+        28.106210271689054,
+        -125.6639447043431,
+        -18.391114467761053,
+        89.9998908587799
+      ],
+      "joint_max_deg": [
+        4.909199640455947e-16,
+        122.32432202033239,
+        -9.604445242886555,
+        12.310995343220084,
+        89.99999132452139
+      ],
+      "minimum_URDF_margin_deg": 9.604445242886555,
+      "minimum_URDF_margin_joint": "Joint_3",
+      "TCP_displacement_mm": [
+        210.666834660303,
+        -0.02017104072970976,
+        0.25273708993345245
+      ],
+      "TCP_rotation_change_from_first_active_peak_deg": 0.20989995875463724,
+      "FK_vs_logged_TCP_position_max_residual_m": 4.577566800528445e-16,
+      "base_GT_yaw_change_peak_deg": 0.0012457885157496993,
+      "base_GT_xy_drift_peak_mm": 0.07773548984884919
+    }
+  },
+  "artifacts": [
+    "joints.png",
+    "tcp_base.png",
+    "arm_shapes.png",
+    "index.html"
+  ],
+  "object_rotation_change_peak_deg": 0.0670876772960114
+}

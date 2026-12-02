@@ -1,0 +1,729 @@
+{
+  "passed": true,
+  "condition": "transport",
+  "fault_test": "none",
+  "distance_m": 3.0,
+  "speed_m_s": 0.1,
+  "control_mode": "WHOLE_BODY",
+  "axis": "forward",
+  "angle_rad": 0.0002,
+  "yaw_profile": "filtered",
+  "translation_profile": "speed_trial",
+  "settle_seconds": 12.0,
+  "delay_s": 0.0,
+  "native_contact_only": true,
+  "hardware_motion_gate_open": false,
+  "cooperative_contact_transport_verified": true,
+  "grip_maintenance_enabled": true,
+  "native_world_plugins": [
+    "ignition::gazebo::systems::Physics",
+    "ignition::gazebo::systems::UserCommands",
+    "ignition::gazebo::systems::SceneBroadcaster",
+    "ignition::gazebo::systems::Contact",
+    "ignition::gazebo::systems::Sensors",
+    "ignition::gazebo::systems::ForceTorque",
+    "cooperative_transport::DartContactParameters"
+  ],
+  "generated_hashes": {
+    "display_only_equivalence.json": "048ed79beab3b7c2f23adb6ed24201e4b1f014ef1d41261dfe8a42d0edd0d8bd",
+    "follower_controllers.yaml": "fcd93cc1c0ce250aa0512aa36ef18bdde3423993f24630aff12a09d8ace5910b",
+    "mimic_initialization.json": "9b809c3b52268fe18a6116681d77fe9773de7306aadfefc4f7d318311080da13",
+    "follower.urdf": "a956f6d8f5b9ae3e2f0a5198f899c2e44b9cafbac400d5a442635fe76ce29211",
+    "world.sdf": "20dec714b5e12a0f24489f9afdcd86367d67a3f536d7a89bfd1b6255ea006513",
+    "scene_staging.json": "a69313ec9387bdefbb25d1458bcadab0f2d159e10a05084c6b2df06ec769613a",
+    "follower_base_controller.yaml": "1734ebf0c81082e3416585176537d4099af0d743449b1440b7705c7a45a08915",
+    "leader_safety.json": "dabb98627f36fd06b67d4ecf7a97064c85afda855449236ac4522356d76a82c5",
+    "leader.urdf": "f093f73f8caf2321b7f13237300c2bb0d389805e601bc12f1991ee3269748120",
+    "leader_controllers.yaml": "a1b6f42ebf6260e864143b8fce6e174c21ef16680aee5e426d88067c24512f33",
+    "leader_base_controller.yaml": "2246c8f8e69b7fccc8ee6b022e9ac64885dc3bea70f139e8ecbf27f8ad753a9e",
+    "follower_safety.json": "a326c8db52ce51b541d6a21f1005ee22b7f964bbae7808aeb1c7818eae81208b",
+    ".cp9_scene.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "preparation_final": {
+    "leader": {
+      "state": "HOLDING",
+      "reason": "",
+      "sim_time": 39.632,
+      "q": -0.6537319119425697,
+      "local_ready": true,
+      "command": -0.6537318903239784,
+      "arm_q": {
+        "Joint_4": 0.19999999988184744,
+        "Joint_3": -1.6000000000159031,
+        "Joint_5": 1.570795999997435,
+        "Joint_1": -3.47423179165368e-15,
+        "Joint_2": 1.3999999999888464
+      },
+      "home_from_actual_urdf": {
+        "Joint_1": 0.0,
+        "Joint_2": 1.4,
+        "Joint_3": -1.6,
+        "Joint_4": 0.2,
+        "Joint_5": 1.570796
+      },
+      "own_sensors": {
+        "left_force": 17.288600765338508,
+        "right_force": 20.190357884932986,
+        "left_contact": true,
+        "right_contact": true
+      },
+      "mimic_healthy": true,
+      "measured_mimics": {
+        "left_inner_back_joint_mimic": -0.6537319142060418,
+        "right_outer_back_joint_mimic": -0.6537319135972981,
+        "left_outer_back_joint_mimic": -0.6537319135897192,
+        "right_inner_front_joint_mimic": -0.6537319120574033,
+        "left_inner_front_joint_mimic": -0.6537319121583283
+      },
+      "sent_gripper_goals": 206,
+      "accepted_gripper_goals": 205,
+      "source_sha256": "78c746a6a959e6ab43874a06649423ce2327069377424d6ab2784cbc52f66fd1",
+      "base_arm_deactivation_response": null,
+      "first_fault_context": {},
+      "simulation_only": true,
+      "normal_force_target_N": 20.0,
+      "force_limits_hardware_verified": false
+    },
+    "follower": {
+      "state": "HOLDING",
+      "reason": "",
+      "sim_time": 39.632,
+      "q": -0.6537327540155793,
+      "local_ready": true,
+      "command": -0.6537327323823765,
+      "arm_q": {
+        "Joint_4": 0.1999999998818163,
+        "Joint_3": -1.6000000000159018,
+        "Joint_5": 1.5707959999974317,
+        "Joint_1": -3.46944936601835e-15,
+        "Joint_2": 1.3999999999888468
+      },
+      "home_from_actual_urdf": {
+        "Joint_1": 0.0,
+        "Joint_2": 1.4,
+        "Joint_3": -1.6,
+        "Joint_4": 0.2,
+        "Joint_5": 1.570796
+      },
+      "own_sensors": {
+        "left_contact": true,
+        "right_contact": true,
+        "left_force": 17.287210621940243,
+        "right_force": 20.18898147543729
+      },
+      "mimic_healthy": true,
+      "measured_mimics": {
+        "left_inner_back_joint_mimic": -0.6537327562806841,
+        "right_outer_back_joint_mimic": -0.6537327556719902,
+        "left_outer_back_joint_mimic": -0.6537327556644107,
+        "right_inner_front_joint_mimic": -0.6537327541322144,
+        "left_inner_front_joint_mimic": -0.6537327542331327
+      },
+      "sent_gripper_goals": 206,
+      "accepted_gripper_goals": 205,
+      "source_sha256": "78c746a6a959e6ab43874a06649423ce2327069377424d6ab2784cbc52f66fd1",
+      "base_arm_deactivation_response": null,
+      "first_fault_context": {},
+      "simulation_only": true,
+      "normal_force_target_N": 20.0,
+      "force_limits_hardware_verified": false
+    }
+  },
+  "premature_takeover_rejected": {
+    "leader": true,
+    "follower": true
+  },
+  "handoff": {
+    "preparation_processes_exited": true,
+    "preparation_arm_writers_absent": true,
+    "monitor_healthy": true,
+    "replacement_monitor_holding_before_preparation_retirement": true,
+    "no_gripper_open_or_reclose": true,
+    "sim_time": 39.708
+  },
+  "static_check": {
+    "mass_kg": 0.5,
+    "expected_weight_N": 4.905,
+    "measured_weight_N": 4.905099467546869,
+    "late_drift_xyz_m": [
+      8.259425821979203e-10,
+      4.473119236842401e-09,
+      1.0006030880527206e-06
+    ]
+  },
+  "relative_goal_xy_yaw": [
+    3.0,
+    0.0,
+    0.0
+  ],
+  "rotation_centre_local_xy_m": null,
+  "gt_delta_xy_yaw": {
+    "leader": [
+      3.000013000970217,
+      -0.00018929555904286782,
+      -1.245112379892919e-05
+    ],
+    "follower": [
+      3.004288270975435,
+      -0.00016751643054487426,
+      -1.3897992963141093e-05
+    ],
+    "cooperative_payload": [
+      3.002191254545493,
+      -0.00017780640071081313,
+      1.573906685888287e-05
+    ]
+  },
+  "final_arm_offset_x_m": 2.7603294941169754e-05,
+  "final_arm_offset_xy_m": 2.7603298212172173e-05,
+  "final_follower_speed_m_s": 0.0,
+  "tracking_ratios": {
+    "leader": 1.000004333656739,
+    "follower": 1.0014294236584782,
+    "cooperative_payload": 1.000730418181831
+  },
+  "independent_speed_evaluation": {
+    "leader": {
+      "peak_one_second_gt_speed_m_s": 0.1011895649398726,
+      "one_second_windows": 2306,
+      "steady_gt_mean_m_s": 0.0999946449642877,
+      "steady_interval_s": 7.483999999999995
+    },
+    "follower": {
+      "peak_one_second_gt_speed_m_s": 0.10120549865811486,
+      "one_second_windows": 2306,
+      "steady_gt_mean_m_s": 0.10000385650927801,
+      "steady_interval_s": 7.483999999999995
+    },
+    "cooperative_payload": {
+      "peak_one_second_gt_speed_m_s": 0.10118860511635128,
+      "one_second_windows": 2306,
+      "steady_gt_mean_m_s": 0.09999391134198422,
+      "steady_interval_s": 7.483999999999995
+    }
+  },
+  "last_preparation_debug": {
+    "leader": {
+      "state": "RELEASED",
+      "reason": "explicit retirement after live local monitor takeover",
+      "sim_time": 39.644,
+      "source_sha256": "78c746a6a959e6ab43874a06649423ce2327069377424d6ab2784cbc52f66fd1",
+      "arm_writer_released": true,
+      "replacement_monitor_holding": true
+    },
+    "follower": {
+      "state": "RELEASED",
+      "reason": "explicit retirement after live local monitor takeover",
+      "sim_time": 39.648,
+      "source_sha256": "78c746a6a959e6ab43874a06649423ce2327069377424d6ab2784cbc52f66fd1",
+      "arm_writer_released": true,
+      "replacement_monitor_holding": true
+    }
+  },
+  "last_endpoint_states": {
+    "follower": {
+      "state": "TRANSPORT",
+      "reason": "",
+      "local_ready": true,
+      "local_reason": "",
+      "role": "WHOLE_BODY",
+      "prepared": true,
+      "homed": true,
+      "accepted_goals": 0,
+      "rejected_goals": 0,
+      "completed_goals": 0,
+      "last_rejection": "",
+      "command_vx": 0.0,
+      "command_vy": 0.0,
+      "command_wz": 0.0,
+      "sim_time": 124.116
+    },
+    "leader": {
+      "state": "READY",
+      "reason": "",
+      "local_ready": true,
+      "local_reason": "",
+      "role": "leader",
+      "prepared": true,
+      "homed": true,
+      "accepted_goals": 1,
+      "rejected_goals": 0,
+      "completed_goals": 1,
+      "last_rejection": "",
+      "command_vx": 0.0,
+      "command_vy": 0.0,
+      "command_wz": 0.0,
+      "sim_time": 124.116
+    }
+  },
+  "last_grasp_monitor": {
+    "follower": {
+      "state": "HOLDING",
+      "reason": "",
+      "sim_time": 124.11600000000001,
+      "ever_permitted": true,
+      "own_forces_N": {
+        "left": 17.12255441602021,
+        "right": 20.024459222789798
+      },
+      "own_contacts": {
+        "left": true,
+        "right": true
+      },
+      "positions": {
+        "front_left_joint": -39.52978797370495,
+        "left_inner_front_joint_mimic": -0.6511328969592147,
+        "right_inner_front_joint_mimic": -0.6511328966611201,
+        "left_outer_back_joint_mimic": -0.6511328985047757,
+        "right_outer_back_joint_mimic": -0.6511328985126361,
+        "left_inner_back_joint_mimic": -0.6511328991862896,
+        "Gripper": -0.6511328985087709,
+        "Joint_4": 0.19998485513444336,
+        "back_left_joint": -39.53088221744566,
+        "Joint_3": -1.5998975502509571,
+        "Joint_5": 1.5707959999725227,
+        "Joint_1": 2.841206825796825e-08,
+        "front_right_joint": -39.53091153453399,
+        "Joint_2": 1.3999126947876905,
+        "back_right_joint": -39.52981872545393
+      },
+      "healthy": true,
+      "readiness": "READY",
+      "first_fault_context": {},
+      "base_arm_deactivation_response": null,
+      "arm_motion_publisher_count": 0,
+      "source_sha256": "386e2c9794f8b368235d3884a94d9148526f62ef1954e458ba708a5026c4c114",
+      "simulation_only": true
+    },
+    "leader": {
+      "state": "HOLDING",
+      "reason": "",
+      "sim_time": 124.12,
+      "ever_permitted": true,
+      "own_forces_N": {
+        "left": 17.100897489291516,
+        "right": 20.002510205610143
+      },
+      "own_contacts": {
+        "left": true,
+        "right": true
+      },
+      "positions": {
+        "front_left_joint": 39.4737096174876,
+        "left_inner_front_joint_mimic": -0.6511320289717302,
+        "right_inner_front_joint_mimic": -0.6511320286733225,
+        "left_outer_back_joint_mimic": -0.6511320305172291,
+        "right_outer_back_joint_mimic": -0.6511320305251662,
+        "left_inner_back_joint_mimic": -0.6511320311983362,
+        "Gripper": -0.651132030521211,
+        "Joint_4": 0.1999999998558841,
+        "back_left_joint": 39.473710252616705,
+        "Joint_3": -1.600000000016156,
+        "Joint_5": 1.570795999997602,
+        "Joint_1": 5.5907891530647225e-18,
+        "front_right_joint": 39.47370966423426,
+        "Joint_2": 1.3999999999883892,
+        "back_right_joint": 39.47371020584578
+      },
+      "healthy": true,
+      "readiness": "READY",
+      "first_fault_context": {},
+      "base_arm_deactivation_response": null,
+      "arm_motion_publisher_count": 0,
+      "source_sha256": "386e2c9794f8b368235d3884a94d9148526f62ef1954e458ba708a5026c4c114",
+      "simulation_only": true
+    }
+  },
+  "last_grip_maintenance": {
+    "leader": {
+      "state": "ACTIVE",
+      "reason": "",
+      "enabled": true,
+      "sim_time": 124.11600000000001,
+      "sent_goals": 13,
+      "accepted_goals": 13,
+      "last_command_rad": -0.6511320223992966,
+      "last_command_sim_s": 98.796,
+      "initial_held_position_rad": -0.6537318983889763,
+      "low_force_since_sim_s": null,
+      "first_fault_context": {},
+      "source_sha256": "6d8aeee636b0fc564b4205772d6f33e633dde903c9dbfb02083dfcfe7fedd9a2",
+      "simulation_only": true
+    },
+    "follower": {
+      "state": "ACTIVE",
+      "reason": "",
+      "enabled": true,
+      "sim_time": 124.11600000000001,
+      "sent_goals": 13,
+      "accepted_goals": 13,
+      "last_command_rad": -0.6511328903829221,
+      "last_command_sim_s": 99.792,
+      "initial_held_position_rad": -0.6537327404494712,
+      "low_force_since_sim_s": null,
+      "first_fault_context": {},
+      "source_sha256": "6d8aeee636b0fc564b4205772d6f33e633dde903c9dbfb02083dfcfe7fedd9a2",
+      "simulation_only": true
+    }
+  },
+  "safety_before_teardown": {
+    "armed": true,
+    "pending_arm": false,
+    "fault": "",
+    "ready": true,
+    "reason": ""
+  },
+  "monitor_before_teardown": {
+    "follower": {
+      "state": "HOLDING",
+      "reason": "",
+      "sim_time": 124.11600000000001,
+      "ever_permitted": true,
+      "own_forces_N": {
+        "left": 17.12255441602021,
+        "right": 20.024459222789798
+      },
+      "own_contacts": {
+        "left": true,
+        "right": true
+      },
+      "positions": {
+        "front_left_joint": -39.52978797370495,
+        "left_inner_front_joint_mimic": -0.6511328969592147,
+        "right_inner_front_joint_mimic": -0.6511328966611201,
+        "left_outer_back_joint_mimic": -0.6511328985047757,
+        "right_outer_back_joint_mimic": -0.6511328985126361,
+        "left_inner_back_joint_mimic": -0.6511328991862896,
+        "Gripper": -0.6511328985087709,
+        "Joint_4": 0.19998485513444336,
+        "back_left_joint": -39.53088221744566,
+        "Joint_3": -1.5998975502509571,
+        "Joint_5": 1.5707959999725227,
+        "Joint_1": 2.841206825796825e-08,
+        "front_right_joint": -39.53091153453399,
+        "Joint_2": 1.3999126947876905,
+        "back_right_joint": -39.52981872545393
+      },
+      "healthy": true,
+      "readiness": "READY",
+      "first_fault_context": {},
+      "base_arm_deactivation_response": null,
+      "arm_motion_publisher_count": 0,
+      "source_sha256": "386e2c9794f8b368235d3884a94d9148526f62ef1954e458ba708a5026c4c114",
+      "simulation_only": true
+    },
+    "leader": {
+      "state": "HOLDING",
+      "reason": "",
+      "sim_time": 124.12,
+      "ever_permitted": true,
+      "own_forces_N": {
+        "left": 17.100897489291516,
+        "right": 20.002510205610143
+      },
+      "own_contacts": {
+        "left": true,
+        "right": true
+      },
+      "positions": {
+        "front_left_joint": 39.4737096174876,
+        "left_inner_front_joint_mimic": -0.6511320289717302,
+        "right_inner_front_joint_mimic": -0.6511320286733225,
+        "left_outer_back_joint_mimic": -0.6511320305172291,
+        "right_outer_back_joint_mimic": -0.6511320305251662,
+        "left_inner_back_joint_mimic": -0.6511320311983362,
+        "Gripper": -0.651132030521211,
+        "Joint_4": 0.1999999998558841,
+        "back_left_joint": 39.473710252616705,
+        "Joint_3": -1.600000000016156,
+        "Joint_5": 1.570795999997602,
+        "Joint_1": 5.5907891530647225e-18,
+        "front_right_joint": 39.47370966423426,
+        "Joint_2": 1.3999999999883892,
+        "back_right_joint": 39.47371020584578
+      },
+      "healthy": true,
+      "readiness": "READY",
+      "first_fault_context": {},
+      "base_arm_deactivation_response": null,
+      "arm_motion_publisher_count": 0,
+      "source_sha256": "386e2c9794f8b368235d3884a94d9148526f62ef1954e458ba708a5026c4c114",
+      "simulation_only": true
+    }
+  },
+  "actual_final_controller_states": {
+    "leader": {
+      "joint_state_broadcaster": "active",
+      "arm_controller": "inactive",
+      "gripper_controller": "active",
+      "mecanum_drive_controller": "inactive"
+    },
+    "follower": {
+      "joint_state_broadcaster": "active",
+      "arm_controller": "inactive",
+      "gripper_controller": "active",
+      "mecanum_drive_controller": "inactive"
+    }
+  },
+  "both_arm_base_inactive": true,
+  "rows": 4332,
+  "final_safety_state": {
+    "armed": false,
+    "pending_arm": false,
+    "fault": "requested stop",
+    "ready": false,
+    "reason": "leader: local grasp detached"
+  },
+  "last_received_safety_state": {
+    "armed": false,
+    "pending_arm": false,
+    "fault": "requested stop",
+    "ready": false,
+    "reason": "leader: local grasp detached"
+  },
+  "endpoint_states": {
+    "follower": {
+      "state": "SAFE_STOP",
+      "reason": "shared emergency stop",
+      "local_ready": false,
+      "local_reason": "local actuator acknowledgement not ready",
+      "role": "WHOLE_BODY",
+      "prepared": true,
+      "homed": true,
+      "accepted_goals": 0,
+      "rejected_goals": 0,
+      "completed_goals": 0,
+      "last_rejection": "",
+      "command_vx": 0.0,
+      "command_vy": 0.0,
+      "command_wz": 0.0,
+      "sim_time": 124.24
+    },
+    "leader": {
+      "state": "SAFE_STOP",
+      "reason": "shared emergency stop",
+      "local_ready": false,
+      "local_reason": "local actuator acknowledgement not ready",
+      "role": "leader",
+      "prepared": true,
+      "homed": true,
+      "accepted_goals": 1,
+      "rejected_goals": 0,
+      "completed_goals": 1,
+      "last_rejection": "",
+      "command_vx": 0.0,
+      "command_vy": 0.0,
+      "command_wz": 0.0,
+      "sim_time": 124.236
+    }
+  },
+  "last_admittance_state": {
+    "state": "SAFE_STOP",
+    "reason": "shared emergency stop",
+    "enabled": false,
+    "sim_time": 124.24,
+    "force_xy_N": [
+      0.00011311463033915753,
+      5.690240209772139e-06
+    ],
+    "reference_xyz_m": [
+      0.4749874534284735,
+      -1.7447263380087001e-06,
+      0.6569019237225562
+    ],
+    "displacement_xy_m": null,
+    "velocity_xy_m_s": null,
+    "saturated_xy": null
+  },
+  "last_base_state": {
+    "mode": "WHOLE_BODY",
+    "sim_time": 124.24,
+    "enabled": false,
+    "state": "SAFE_STOP",
+    "reason": "shared emergency stop",
+    "measured_error_xy_yaw": [
+      2.7603294940281575e-05,
+      1.343803922291914e-08,
+      2.84120682400055e-08
+    ],
+    "base_twist": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "low_error_xy_yaw": null,
+    "integral_velocity_xy_yaw": null,
+    "force_memory_velocity_xy_yaw": null,
+    "stationary_hold_axes": null
+  },
+  "last_wrench_status": "INVALID: local sensor/clock watchdog",
+  "interlock_states": {
+    "leader": {
+      "robot": "leader",
+      "ready": false,
+      "fault": "local safety gate not ready",
+      "reason": "local safety gate not ready",
+      "active": false,
+      "sequence": 9379,
+      "ages_wall_s": {
+        "joint": 0.008261296001364826,
+        "clock": 0.0077437130003090715,
+        "base": 0.007677469999180175,
+        "relay": 0.019071390999670257,
+        "gate": 0.007794327000738122,
+        "audit": 0.07260199399934208
+      },
+      "arm_deliveries": 1
+    },
+    "follower": {
+      "robot": "follower",
+      "ready": false,
+      "fault": "local safety gate not ready",
+      "reason": "local safety gate not ready",
+      "active": false,
+      "sequence": 9378,
+      "ages_wall_s": {
+        "joint": 0.00585267600035877,
+        "clock": 0.005516840999916894,
+        "base": 0.019746074000067892,
+        "relay": 0.019256769999628887,
+        "gate": 0.019905102999473456,
+        "audit": 0.06219408399920212
+      },
+      "arm_deliveries": 10028
+    }
+  },
+  "controller_states": {
+    "leader": {
+      "joint_state_broadcaster": "active",
+      "arm_controller": "inactive",
+      "gripper_controller": "active",
+      "mecanum_drive_controller": "inactive"
+    },
+    "follower": {
+      "joint_state_broadcaster": "active",
+      "arm_controller": "inactive",
+      "gripper_controller": "active",
+      "mecanum_drive_controller": "inactive"
+    }
+  },
+  "gate_states": {
+    "leader": {
+      "sim_time": 124.232,
+      "active": false,
+      "fault": "local grasp detached",
+      "reason": "local grasp heartbeat missing/detached",
+      "first_fault_context": {
+        "sim_time": 124.132,
+        "reason": "local grasp detached",
+        "sample_stamps_s": {
+          "Joint_1": 124.12,
+          "Joint_2": 124.12,
+          "Joint_3": 124.12,
+          "Joint_4": 124.12,
+          "joints": 124.128,
+          "encoder": 124.128,
+          "Joint_5": 124.12
+        },
+        "sample_wall_ages_s": {
+          "Joint_1": 0.014421256000787253,
+          "Joint_2": 0.01432972200018412,
+          "Joint_3": 0.014267804001065088,
+          "Joint_4": 0.014211854000677704,
+          "joints": 0.0013273820004542358,
+          "encoder": 0.0011055920003855135,
+          "Joint_5": 0.014152638999803457
+        }
+      },
+      "tick_gap_wall_s": 0.020062782999957562,
+      "reaction_torque_Nm": [
+        1.6420456353423727e-07,
+        4.69207643780235,
+        3.6899909030270033,
+        0.4655569163705709,
+        0.005347302910649043
+      ],
+      "peak_reaction_torque_Nm": [
+        0.12479272913436391,
+        8.230928025182568,
+        3.782044725776905,
+        0.6452043243626645,
+        0.05611623900061952
+      ],
+      "effort_limit_Nm": [
+        33.0,
+        22.0,
+        26.0,
+        13.0,
+        4.0
+      ]
+    },
+    "follower": {
+      "sim_time": 124.236,
+      "active": false,
+      "fault": "local grasp detached",
+      "reason": "local grasp heartbeat missing/detached",
+      "first_fault_context": {
+        "sim_time": 124.136,
+        "reason": "local grasp detached",
+        "sample_stamps_s": {
+          "Joint_1": 124.132,
+          "Joint_2": 124.132,
+          "Joint_3": 124.132,
+          "Joint_4": 124.132,
+          "joints": 124.132,
+          "encoder": 124.132,
+          "Joint_5": 124.132
+        },
+        "sample_wall_ages_s": {
+          "Joint_1": 0.005282334999719751,
+          "Joint_2": 0.005188504001125693,
+          "Joint_3": 0.0051292450007167645,
+          "Joint_4": 0.005057706999650691,
+          "joints": 0.005845350000527105,
+          "encoder": 0.005674490001183585,
+          "Joint_5": 0.005002115000024787
+        }
+      },
+      "tick_gap_wall_s": 0.02004751899949042,
+      "reaction_torque_Nm": [
+        1.57088974395755e-07,
+        4.692766782279175,
+        3.6900232937314073,
+        0.4654925383578504,
+        0.005353556508935854
+      ],
+      "peak_reaction_torque_Nm": [
+        0.1257514974250684,
+        8.252090028595825,
+        3.748631542304612,
+        0.6463630699220159,
+        0.056123449284840754
+      ],
+      "effort_limit_Nm": [
+        33.0,
+        22.0,
+        26.0,
+        13.0,
+        4.0
+      ]
+    }
+  },
+  "peak_joint_reaction_torque_Nm": {
+    "leader": [
+      0.12479272913436391,
+      8.230928025182568,
+      3.782044725776905,
+      0.6452043243626645,
+      0.05611623900061952
+    ],
+    "follower": [
+      0.1257514974250684,
+      8.252090028595825,
+      3.748631542304612,
+      0.6463630699220159,
+      0.056123449284840754
+    ]
+  },
+  "follower_input_boundary_passed": true
+}

@@ -1,0 +1,51 @@
+{
+  "policy": {
+    "joint_speed_rad_s": 0.75,
+    "joint_acceleration_rad_s2": 0.5,
+    "tcp_acceleration_m_s2": 0.05,
+    "URDF_velocity_rad_s": {
+      "leader": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        2.0
+      ],
+      "follower": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        2.0
+      ]
+    },
+    "follower_acceleration_limit_m_s2": [
+      0.1,
+      0.02
+    ],
+    "scope": "explicit Gazebo exploration; contact and tracking must be measured separately",
+    "requested_speed_m_s": 0.015,
+    "selected_speed_m_s": 0.015,
+    "actual_profile_peak_speed_m_s": 0.015,
+    "trajectory_start_delay_s": 0.0,
+    "servo_streaming_model_enabled": true
+  },
+  "proof": {
+    "duration_s": 53.25,
+    "start_offset_m": 0.213,
+    "signed_distance_m": -0.426,
+    "end_offset_m": -0.213,
+    "arms": {
+      "leader": {
+        "peak_joint_speed_rad_s": 0.06963471770401117,
+        "peak_joint_acceleration_rad_s2": 0.015092304136152427
+      },
+      "follower": {
+        "peak_joint_speed_rad_s": 0.06963471767709828,
+        "peak_joint_acceleration_rad_s2": 0.01508333105028364
+      }
+    },
+    "peak_joint_speed_rad_s": 0.06963471770401117,
+    "peak_joint_acceleration_rad_s2": 0.015092304136152427
+  }
+}

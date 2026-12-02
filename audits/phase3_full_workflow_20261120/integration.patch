@@ -1,0 +1,51 @@
+--- a/tools/amir_af_trial.py
++++ b/tools/amir_af_trial.py
+@@ -322,7 +322,7 @@
+             if a.xy_phase2:sources += [ROOT/'tools'/n for n in ('phase2_xy_plan.py','phase2_xy_preparation.py','phase2_xy_evidence.py','amir_phase2_xy_report.py')]
+             if a.xy_phase3:sources += [ROOT/'tools'/n for n in ('phase3_xy_plan.py','phase3_base_metrology.py','phase3_xy_evidence.py','amir_phase3_xy_report.py','phase3_local_replay.py','extended_grip_evidence.py','observer_gc.py','deferred_xy_evidence.py')]
+             if a.dual_arm_xy:sources += [ROOT/'tools'/n for n in ('dual_arm_xy_plan.py','dual_arm_xy_runtime.py','dual_arm_xy_evidence.py','amir_xy_report.py')]
+-            if a.phase3_extended_travel:sources += [ROOT/'tools'/n for n in ('xy_motion_progress.py','xy_motion_progress_gui.py')]
++            if a.phase3_extended_travel:sources += [ROOT/'tools'/n for n in ('xy_motion_progress.py','xy_motion_progress_gui.py','compact_history.py')]
+             sources += [ROOT/'src/humbleble_ws/cooperative_transport_bringup/config/compliance_dual_arm_gui.config']
+             if a.phase3_extended_travel:sources += [ROOT/'src/humbleble_ws/cooperative_transport_bringup/config/compliance_extended_xy_gui.config']
+         sources += list((ROOT/'src/vendor/joint_trajectory_controller').rglob('*.cpp'))
+@@ -336,6 +336,9 @@
+         copy=out/'source_snapshot'/source.relative_to(ROOT)
+         copy.parent.mkdir(parents=True,exist_ok=True);copy.write_bytes(source.read_bytes())
+     processes=[];logs=[];paused=[];rows=[];events=[];latest={};state={};gates={};interlocks={};poses={};adm={};status={}
++    if a.phase3_extended_travel:
++        from compact_history import CompactHistory
++        rows=CompactHistory();events=CompactHistory()
+     deferred_xy=None
+     motion_progress=None
+     if a.phase3_extended_travel:
+@@ -495,6 +498,7 @@
+     attach={r:n.create_publisher(Empty,f'/{r}/grasp/attach',1) for r in ('leader','follower')}
+     report={'passed':False,'stage':a.stage,'fault':a.fault,'native_arm_stroke':a.native_arm_stroke,
+             'follower_control_rate_hz':a.follower_control_rate_hz,'kinematics_cache_enabled':a.kinematics_cache_enabled,
++            'observer_history_format':'shared_schema_values_v1' if a.phase3_extended_travel else 'dictionaries',
+             'dual_arm_only':a.dual_arm_only,
+             'phase3_extended_travel':a.phase3_extended_travel,'xy_phase2':a.xy_phase2,'xy_phase3':a.xy_phase3,'phase':3 if a.xy_phase3 else 2 if a.xy_phase2 else 1,
+             'leader_base_world_xy_m':[a.leader_base_world_x,a.leader_base_world_y] if a.xy_phase2 else [0.,0.],
+@@ -1368,11 +1372,19 @@
+                 leader_base_raw_odom_xy_motion_peak_m_s=max((np.hypot(r.get('leader_odom_twist_0',0.),r.get('leader_odom_twist_1',0.)) for r in motion_rows),default=0.),
+                 leader_base_cmd_xy_motion_peak_m_s=max((np.hypot(r.get('leader_base_cmd_0',0.),r.get('leader_base_cmd_1',0.)) for r in motion_rows),default=0.),
+                 legacy_peak_fields_scope='legacy scalar X and preparation-inclusive odom; use Phase 2 motion-only XY fields')
++        export_start=time.monotonic()
+         if rows:
+-            keys=sorted(set().union(*(r.keys() for r in rows)))
+             with (out/'timeseries.csv').open('w') as f:
+-                w=csv.DictWriter(f,fieldnames=keys);w.writeheader();w.writerows(rows)
++                if a.phase3_extended_travel:rows.write_csv(f)
++                else:
++                    keys=sorted(set().union(*(r.keys() for r in rows)))
++                    w=csv.DictWriter(f,fieldnames=keys);w.writeheader();w.writerows(rows)
++        report['timeseries_export_wall_s']=time.monotonic()-export_start
++        export_start=time.monotonic()
+         trace.close();jtc_trace.close();local_trace.close()
++        report['local_trace_export_wall_s']=time.monotonic()-export_start
++        if a.phase3_extended_travel:
++            report['observer_history_schemas']={'timeseries':rows.schema_count,'events':events.schema_count}
+         if observer_gc is not None:observer_gc.save()
+         from deferred_xy_evidence import allow_stopped_review
+         if a.keep_gui_open and allow_stopped_review(report,a.phase3_extended_travel) and not cancel_requested[0]:

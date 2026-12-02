@@ -1,0 +1,44 @@
+{
+  "leader_ungrasped_cartesian_probe.json": {
+    "original_sha256": "899e9ac5464e812577bf1ac177f80ad6d56b66ca8a504c131cad73fa4387822e",
+    "result": {
+      "passed": true,
+      "ungrasped": true,
+      "payload_contact": false,
+      "scope": "arm/controller Cartesian qualification only; not single-arm object handling",
+      "requested_distance_m": 0.01,
+      "measured_peak_x_m": 0.00999998676666175,
+      "returned_home": true
+    }
+  },
+  "z_ungrasped_evidence.json": {
+    "original_sha256": "70d347d31a5c01675833daa9a85e8654fb529dae53c21a52794c7332ed25b8d8",
+    "result": {
+      "leader": {
+        "passed": true,
+        "checks": {
+          "up_measured": true,
+          "down_measured": true,
+          "returned_home": true
+        },
+        "scope": "ungrasped actual JointState/FK; position test, not force following"
+      },
+      "follower": {
+        "passed": true,
+        "checks": {
+          "up_measured": true,
+          "down_measured": true,
+          "returned_home": true
+        },
+        "scope": "ungrasped actual JointState/FK; position test, not force following"
+      }
+    }
+  },
+  "phase3_follower_unloaded.json": {
+    "original_sha256": "264d14f30a27c4f280acd3ae139dee7e22179a59c6f1c6129240caae709ae068",
+    "result": {
+      "passed": true,
+      "unloaded_only": true
+    }
+  }
+}

@@ -1,0 +1,36 @@
+digraph planar {
+
+  graph [rankdir=TB, bgcolor="white", fontname="Noto Sans CJK JP", fontsize=19,
+         labelloc=t, pad=.3, nodesep=.35, ranksep=.4, splines=polyline];
+  node [shape=box, style="rounded,filled", fillcolor="#eaf2ff", color="#42638b",
+        fontname="Noto Sans CJK JP", fontsize=12, margin=".14,.10"];
+  edge [fontname="Noto Sans CJK JP", fontsize=10, color="#42638b", arrowsize=.7];
+
+  graph [label="既存XY搬送モード：Xはアーム先行、Yは台車を主軸に配分\n上下用launchとは別モード。X/Y/Zの同時力覚追従を示す図ではない。", size="11.7,16.5"];
+  ft [label="フォロワ自身のF/T\nセンサ座標変換・静止基準・LPF・有効軸選択"];
+  adm [label="XYアドミッタンス\nMxy・Δp_ddot + Dxy・Δp_dot + Kxy・Δp = Fxy\n不感帯・速度／加速度／変位制限\n実行時のパラメータを使用"];
+  reference [label="開始時基準 ＋ アドミッタンス変位\n自分のodomで現在ベース座標へ変換\n実測台車移動量を補正した手先目標"];
+  track [label="実測FKとの差を負帰還\ne_track = p_ref − p_actual\n手先速度 = 目標変位の変化率 + Kp・e_track"];
+  compensate [label="実測台車の並進・yaw速度を減算\nアームが受け持つ手先速度を算出\n台車の指令値を実速度の代用にしない"];
+  dls [label="2×5のJ_xyでDLS → 5関節速度\n零空間で高さ・姿勢の残差を低減\n関節・高さ・姿勢・特異点を監視"];
+  stream [label="関節制限・位置軌道ストリーミング\n既存JointTrajectory API"];
+  gate [label="安全ゲート → 最終単一writer\nアームと台車の安全監視・共通停止", fillcolor="#fdecec"];
+  arm [label="arm_controller → アーム実運動", fillcolor="#fff0d7"];
+  base_policy [label="自分のFKによる e_arm = p_actual^B − p_home^B\nX：実測アーム偏差のヒステリシスで再中心化\nY：局所の目標手先速度＋偏差補正を台車へ優先配分\nARM_ONLYでは補助を無効化し、台車指令ゼロ", fillcolor="#e7f6ec"];
+  drive [label="mecanum_drive_controller → 台車実運動\nXY速度の飽和・加速度ランプ\nアーム追従は停止しない", fillcolor="#e7f6ec"];
+  fk [label="実測関節＋自分のodom\nFK・ベース座標変換・実測速度"];
+  payload [label="リーダーと把持する共通搬送物\n物体を介した力がフォロワへ伝わる", fillcolor="#fff0d7"];
+  note [shape=note, label="3種類の量は区別する\nΔp_adm：力から生成する変位目標\ne_track：目標と実測手先の差\ne_arm：基準アーム姿勢からの実測偏差\nZモードの台車始動はe_armでなくIK余裕 h を使用", fillcolor="#f4f4f4"];
+  ft -> adm -> reference -> track -> compensate -> dls -> stream -> gate -> arm -> fk;
+  fk -> reference [constraint=false, label="自分のodom"];
+  fk -> track [constraint=false, label="実測位置の負帰還"];
+  fk -> compensate [constraint=false, label="実測台車速度"];
+  track -> base_policy [label="局所Y速度"];
+  fk -> base_policy [constraint=false, label="実測e_arm"];
+  base_policy -> gate [label="base_cmd", color="#43845a"];
+  gate -> drive -> fk [constraint=false, color="#43845a"];
+  arm -> payload [constraint=false];drive -> payload [constraint=false];
+  payload -> ft [constraint=false, label="局所相互作用力", color="#b17b22"];
+  {rank=same; dls; base_policy; note;}
+  {rank=same; arm; drive;}
+}

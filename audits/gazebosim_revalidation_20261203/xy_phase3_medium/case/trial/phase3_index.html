@@ -1,0 +1,52 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>AMIR Phase 3</title><style>body{font:16px sans-serif;max-width:1300px;margin:25px auto}img{width:100%}pre{white-space:pre-wrap}</style><h1>Phase 3: Xアーム先行・Y台車主軸</h1><p>実測判定: False / 検査 98/103</p><p><a href="phase3_evidence.json">判定JSON</a> / <a href="timeseries.csv">時系列CSV</a> / <a href="phase3_measured.pdf">PDF</a></p><img src="phase3_measured.png"><h2>Actual wrist force / local admittance</h2><img src="phase3_wrench.png"><h2>Actual arm joints</h2><img src="phase3_joints.png"><h2>X台車補助の遷移（Y主軸とは独立）</h2><pre>[
+  {
+    "sim_time_s": 280.912,
+    "state": "BASE_ASSIST",
+    "e_arm_m": 0.04042394648871303
+  },
+  {
+    "sim_time_s": 289.632,
+    "state": "ARM_PRIORITY",
+    "e_arm_m": 0.019449292933546053
+  },
+  {
+    "sim_time_s": 297.592,
+    "state": "BASE_ASSIST",
+    "e_arm_m": 0.0405382872663877
+  },
+  {
+    "sim_time_s": 308.592,
+    "state": "ARM_PRIORITY",
+    "e_arm_m": 0.019776627430399277
+  },
+  {
+    "sim_time_s": 315.572,
+    "state": "BASE_ASSIST",
+    "e_arm_m": 0.04057384829347885
+  },
+  {
+    "sim_time_s": 326.752,
+    "state": "ARM_PRIORITY",
+    "e_arm_m": 0.01964213823431337
+  },
+  {
+    "sim_time_s": 334.552,
+    "state": "BASE_ASSIST",
+    "e_arm_m": 0.04044382817817087
+  },
+  {
+    "sim_time_s": 343.432,
+    "state": "ARM_PRIORITY",
+    "e_arm_m": 0.019188204970120568
+  },
+  {
+    "sim_time_s": 355.192,
+    "state": "BASE_ASSIST",
+    "e_arm_m": 0.040252028894595206
+  },
+  {
+    "sim_time_s": 361.692,
+    "state": "ARM_PRIORITY",
+    "e_arm_m": 0.018454738553451255
+  }
+]</pre><p>GTは評価のみ。フォロワーの入力は自身のF/T・関節・odom。停止後のGUI一時停止表示は把持耐久試験ではない。</p></html>

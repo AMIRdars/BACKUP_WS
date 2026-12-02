@@ -1,0 +1,108 @@
+{
+  "case": "/home/dars5070/ros2_humble_ws/audits/dual_arm_extended_push_20261116/gui_inertia/trial",
+  "source_csv_sha256": "f99d54ed15925fc6ab4af5e3cd071290e9d25bf88ee098cafef11d04a7597a32",
+  "samples": 4457,
+  "t0_sim_s": 97.268,
+  "end_sim_s": 140.6,
+  "end_scope": "recorded final-position evaluation time, excludes shared stop",
+  "reference": "first active leader_translation observer row",
+  "frame": "world",
+  "definition": "delta_i(t)=p_i_world(t)-p_i_world(t0); e=norm(delta_follower-delta_leader)",
+  "tcp_source": "measured q FK transformed by recorded base GT pose; evaluation only",
+  "object_source": "Gazebo payload model GT; evaluation only, never a follower control input",
+  "time_basis": "observer simulation time; latest recorded values, no interpolation or invented GT timestamps",
+  "GT_receipt_age_range_s": {
+    "leader": [
+      0.0,
+      0.016000000000005343
+    ],
+    "follower": [
+      0.0,
+      0.016000000000005343
+    ],
+    "object": [
+      0.0,
+      0.016000000000005343
+    ]
+  },
+  "joint_source_age_range_s": {
+    "leader": [
+      0.0,
+      0.008000000000009777
+    ],
+    "follower": [
+      0.0,
+      0.008000000000009777
+    ]
+  },
+  "object_GT_zero_source_stamp_rows": 4457,
+  "initial_world_position_m": {
+    "leader": [
+      -0.590548601609485,
+      -1.2124756851001113e-05,
+      0.6568814860526949
+    ],
+    "follower": [
+      0.5905484042608746,
+      1.6728683343407138e-05,
+      0.6568816512810483
+    ],
+    "object": [
+      -0.00023520087015464452,
+      -4.653203277363136e-06,
+      0.6566993243654609
+    ]
+  },
+  "final_world_displacement_m": {
+    "leader": [
+      -0.21296178605858895,
+      -1.2268721681577598e-06,
+      9.8991067603027e-06
+    ],
+    "follower": [
+      -0.21085576464588252,
+      -9.753490114078526e-05,
+      -0.0003120980284558872
+    ],
+    "object": [
+      -0.21191331711440103,
+      -5.627403541505314e-05,
+      -0.00018643394194339802
+    ]
+  },
+  "peak_3D_following_error_m": 0.0025108928394326777,
+  "peak_sim_s": 138.908,
+  "RMS_3D_following_error_m": 0.0011876231755945164,
+  "RMS_basis": "observer samples; not time-weighted or claimed independent measurements",
+  "final_3D_following_error_m": 0.002132670528307185,
+  "tolerance_m": 0.01,
+  "within_recorded_tolerance": true,
+  "matches_original_peak": true,
+  "spans": [
+    {
+      "phase": "leader_translation",
+      "start_s": 0.0,
+      "end_s": 9.587999999999994
+    },
+    {
+      "phase": "HOLD",
+      "start_s": 9.596000000000004,
+      "end_s": 11.591999999999999
+    },
+    {
+      "phase": "pull_hold",
+      "start_s": 11.596000000000004,
+      "end_s": 12.587999999999994
+    },
+    {
+      "phase": "leader_push",
+      "start_s": 12.596000000000004,
+      "end_s": 41.331999999999994
+    },
+    {
+      "phase": "HOLD",
+      "start_s": 41.34,
+      "end_s": 43.331999999999994
+    }
+  ]
+}

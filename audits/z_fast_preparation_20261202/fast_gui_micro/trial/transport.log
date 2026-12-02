@@ -1,0 +1,143 @@
+[INFO] [launch]: All log files can be found below /home/dars5070/.ros/log/2026-12-02-21-36-34-823867-dars5070-Katana-15-HX-B14WGK-885543
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [leader_xyz-1]: process started with pid [885547]
+[INFO] [follower_xyz_mobile-2]: process started with pid [885549]
+[INFO] [wrench_preprocessor-3]: process started with pid [885551]
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [wrench_preprocessor-3]: sending signal 'SIGINT' to process[wrench_preprocessor-3]
+[INFO] [follower_xyz_mobile-2]: sending signal 'SIGINT' to process[follower_xyz_mobile-2]
+[INFO] [leader_xyz-1]: sending signal 'SIGINT' to process[leader_xyz-1]
+[leader_xyz-1] Process SpawnProcess-1:
+[follower_xyz_mobile-2] Process SpawnProcess-1:
+[wrench_preprocessor-3] Traceback (most recent call last):
+[wrench_preprocessor-3]   File "/home/dars5070/ros2_humble_ws/build/amir_compliance_control/amir_compliance_control/wrench_preprocessor.py", line 231, in main
+[wrench_preprocessor-3]     rclpy.spin(node)
+[wrench_preprocessor-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[wrench_preprocessor-3]     executor.spin_once()
+[wrench_preprocessor-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 776, in spin_once
+[wrench_preprocessor-3]     self._spin_once_impl(timeout_sec)
+[wrench_preprocessor-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 765, in _spin_once_impl
+[wrench_preprocessor-3]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[wrench_preprocessor-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 748, in wait_for_ready_callbacks
+[wrench_preprocessor-3]     return next(self._cb_iter)
+[wrench_preprocessor-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 645, in _wait_for_ready_callbacks
+[wrench_preprocessor-3]     wait_set.wait(timeout_nsec)
+[wrench_preprocessor-3] KeyboardInterrupt
+[wrench_preprocessor-3] 
+[wrench_preprocessor-3] During handling of the above exception, another exception occurred:
+[wrench_preprocessor-3] 
+[wrench_preprocessor-3] Traceback (most recent call last):
+[wrench_preprocessor-3]   File "/home/dars5070/ros2_humble_ws/install/amir_compliance_control/lib/amir_compliance_control/wrench_preprocessor", line 33, in <module>
+[wrench_preprocessor-3]     sys.exit(load_entry_point('amir-compliance-control', 'console_scripts', 'wrench_preprocessor')())
+[wrench_preprocessor-3]   File "/home/dars5070/ros2_humble_ws/build/amir_compliance_control/amir_compliance_control/wrench_preprocessor.py", line 233, in main
+[wrench_preprocessor-3]     node.destroy_node()
+[wrench_preprocessor-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1685, in destroy_node
+[wrench_preprocessor-3]     self.destroy_publisher(self._publishers[0])
+[wrench_preprocessor-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1568, in destroy_publisher
+[wrench_preprocessor-3]     self._wake_executor()
+[wrench_preprocessor-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 289, in _wake_executor
+[follower_xyz_mobile-2] Traceback (most recent call last):
+[follower_xyz_mobile-2]   File "/home/dars5070/ros2_humble_ws/build/amir_compliance_control/amir_compliance_control/xyz_follower.py", line 387, in run
+[leader_xyz-1] Traceback (most recent call last):
+[leader_xyz-1]   File "/home/dars5070/ros2_humble_ws/build/amir_compliance_control/amir_compliance_control/xyz_leader.py", line 213, in main
+[wrench_preprocessor-3]     executor.wake()
+[wrench_preprocessor-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 288, in wake
+[wrench_preprocessor-3]     self._guard.trigger()
+[wrench_preprocessor-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/guard_condition.py", line 33, in trigger
+[wrench_preprocessor-3]     with self.__gc:
+[wrench_preprocessor-3] KeyboardInterrupt
+[follower_xyz_mobile-2]     try:rclpy.spin(node)
+[follower_xyz_mobile-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[follower_xyz_mobile-2]     executor.spin_once()
+[follower_xyz_mobile-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 776, in spin_once
+[leader_xyz-1]     try:rclpy.spin(node)
+[leader_xyz-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[leader_xyz-1]     executor.spin_once()
+[leader_xyz-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 776, in spin_once
+[follower_xyz_mobile-2]     self._spin_once_impl(timeout_sec)
+[follower_xyz_mobile-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 765, in _spin_once_impl
+[leader_xyz-1]     self._spin_once_impl(timeout_sec)
+[leader_xyz-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 765, in _spin_once_impl
+[leader_xyz-1]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[leader_xyz-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 748, in wait_for_ready_callbacks
+[leader_xyz-1]     return next(self._cb_iter)
+[leader_xyz-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 588, in _wait_for_ready_callbacks
+[leader_xyz-1]     context_stack.enter_context(srv.handle)
+[leader_xyz-1]   File "/usr/lib/python3.10/contextlib.py", line 492, in enter_context
+[leader_xyz-1] Traceback (most recent call last):
+[leader_xyz-1]   File "/usr/lib/python3.10/multiprocessing/process.py", line 314, in _bootstrap
+[leader_xyz-1]     self.run()
+[leader_xyz-1]   File "/usr/lib/python3.10/multiprocessing/process.py", line 108, in run
+[leader_xyz-1]     self._target(*self._args, **self._kwargs)
+[leader_xyz-1]   File "/usr/lib/python3.10/concurrent/futures/process.py", line 240, in _process_worker
+[leader_xyz-1]     call_item = call_queue.get(block=True)
+[leader_xyz-1]   File "/usr/lib/python3.10/multiprocessing/queues.py", line 103, in get
+[leader_xyz-1]     res = self._recv_bytes()
+[leader_xyz-1]   File "/usr/lib/python3.10/multiprocessing/connection.py", line 216, in recv_bytes
+[leader_xyz-1]     buf = self._recv_bytes(maxlength)
+[leader_xyz-1]   File "/usr/lib/python3.10/multiprocessing/connection.py", line 414, in _recv_bytes
+[leader_xyz-1]     buf = self._recv(4)
+[leader_xyz-1]   File "/usr/lib/python3.10/multiprocessing/connection.py", line 379, in _recv
+[leader_xyz-1]     chunk = read(handle, remaining)
+[leader_xyz-1] KeyboardInterrupt
+[follower_xyz_mobile-2]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[follower_xyz_mobile-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 748, in wait_for_ready_callbacks
+[follower_xyz_mobile-2]     return next(self._cb_iter)
+[follower_xyz_mobile-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 613, in _wait_for_ready_callbacks
+[follower_xyz_mobile-2]     entity_count += waitable.get_num_entities()
+[follower_xyz_mobile-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/waitable.py", line 41, in __add__
+[follower_xyz_mobile-2]     right = getattr(other, attr)
+[follower_xyz_mobile-2] KeyboardInterrupt
+[follower_xyz_mobile-2] 
+[follower_xyz_mobile-2] During handling of the above exception, another exception occurred:
+[follower_xyz_mobile-2] 
+[follower_xyz_mobile-2] Traceback (most recent call last):
+[follower_xyz_mobile-2]   File "/home/dars5070/ros2_humble_ws/install/amir_compliance_control/lib/amir_compliance_control/follower_xyz_mobile", line 33, in <module>
+[follower_xyz_mobile-2]     sys.exit(load_entry_point('amir-compliance-control', 'console_scripts', 'follower_xyz_mobile')())
+[follower_xyz_mobile-2]   File "/home/dars5070/ros2_humble_ws/build/amir_compliance_control/amir_compliance_control/xyz_follower.py", line 394, in mobile_main
+[follower_xyz_mobile-2]     def mobile_main(args=None):run(True,args)
+[follower_xyz_mobile-2]   File "/home/dars5070/ros2_humble_ws/build/amir_compliance_control/amir_compliance_control/xyz_follower.py", line 390, in run
+[follower_xyz_mobile-2] Traceback (most recent call last):
+[follower_xyz_mobile-2]     node.destroy_node();rclpy.try_shutdown()
+[follower_xyz_mobile-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1685, in destroy_node
+[follower_xyz_mobile-2]   File "/usr/lib/python3.10/multiprocessing/process.py", line 314, in _bootstrap
+[follower_xyz_mobile-2]     self.run()
+[follower_xyz_mobile-2]   File "/usr/lib/python3.10/multiprocessing/process.py", line 108, in run
+[follower_xyz_mobile-2]     self._target(*self._args, **self._kwargs)
+[follower_xyz_mobile-2]   File "/usr/lib/python3.10/concurrent/futures/process.py", line 240, in _process_worker
+[follower_xyz_mobile-2]     call_item = call_queue.get(block=True)
+[follower_xyz_mobile-2]   File "/usr/lib/python3.10/multiprocessing/queues.py", line 103, in get
+[follower_xyz_mobile-2]     res = self._recv_bytes()
+[follower_xyz_mobile-2]   File "/usr/lib/python3.10/multiprocessing/connection.py", line 216, in recv_bytes
+[follower_xyz_mobile-2]     buf = self._recv_bytes(maxlength)
+[follower_xyz_mobile-2]   File "/usr/lib/python3.10/multiprocessing/connection.py", line 414, in _recv_bytes
+[follower_xyz_mobile-2]     buf = self._recv(4)
+[follower_xyz_mobile-2]   File "/usr/lib/python3.10/multiprocessing/connection.py", line 379, in _recv
+[follower_xyz_mobile-2]     chunk = read(handle, remaining)
+[follower_xyz_mobile-2] KeyboardInterrupt
+[follower_xyz_mobile-2]     self.destroy_publisher(self._publishers[0])
+[follower_xyz_mobile-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1565, in destroy_publisher
+[leader_xyz-1]     result = _cm_type.__enter__(cm)
+[leader_xyz-1] KeyboardInterrupt
+[leader_xyz-1] 
+[leader_xyz-1] During handling of the above exception, another exception occurred:
+[leader_xyz-1] 
+[leader_xyz-1] Traceback (most recent call last):
+[leader_xyz-1]   File "/home/dars5070/ros2_humble_ws/install/amir_compliance_control/lib/amir_compliance_control/leader_xyz", line 33, in <module>
+[leader_xyz-1]     sys.exit(load_entry_point('amir-compliance-control', 'console_scripts', 'leader_xyz')())
+[leader_xyz-1]   File "/home/dars5070/ros2_humble_ws/build/amir_compliance_control/amir_compliance_control/xyz_leader.py", line 216, in main
+[leader_xyz-1]     node.destroy_node();rclpy.try_shutdown()
+[leader_xyz-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1685, in destroy_node
+[leader_xyz-1]     self.destroy_publisher(self._publishers[0])
+[leader_xyz-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1565, in destroy_publisher
+[follower_xyz_mobile-2]     publisher.destroy()
+[follower_xyz_mobile-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/publisher.py", line 99, in destroy
+[follower_xyz_mobile-2]     self.__publisher.destroy_when_not_in_use()
+[follower_xyz_mobile-2] KeyboardInterrupt
+[leader_xyz-1]     publisher.destroy()
+[leader_xyz-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/publisher.py", line 99, in destroy
+[leader_xyz-1]     self.__publisher.destroy_when_not_in_use()
+[leader_xyz-1] KeyboardInterrupt
+[ERROR] [wrench_preprocessor-3]: process has died [pid 885551, exit code -2, cmd '/home/dars5070/ros2_humble_ws/install/amir_compliance_control/lib/amir_compliance_control/wrench_preprocessor --ros-args -r __ns:=/follower --params-file /tmp/launch_params_k5scas3x'].
+[ERROR] [follower_xyz_mobile-2]: process has died [pid 885549, exit code -2, cmd '/home/dars5070/ros2_humble_ws/install/amir_compliance_control/lib/amir_compliance_control/follower_xyz_mobile --ros-args -r __ns:=/follower --params-file /tmp/launch_params_cs8mp82z'].
+[ERROR] [leader_xyz-1]: process has died [pid 885547, exit code -2, cmd '/home/dars5070/ros2_humble_ws/install/amir_compliance_control/lib/amir_compliance_control/leader_xyz --ros-args -r __ns:=/leader --params-file /tmp/launch_params_iplm23sb'].

@@ -1,0 +1,58 @@
+{
+  "source_csv_sha256": "f99d54ed15925fc6ab4af5e3cd071290e9d25bf88ee098cafef11d04a7597a32",
+  "samples": 4457,
+  "t0_sim_s": 97.268,
+  "end_sim_s": 140.6,
+  "definition": "NativeGraspMonitor own_forces_N = abs(local finger force sensor Fx), separately for left/right; N",
+  "time_basis": "latest monitor values in each observer sim-time CSV row; no interpolation",
+  "finger_force_source_timestamps": "not saved in this timeseries CSV; do not infer freshness from joint or observer timestamps",
+  "contact_source_timestamps": "Bool API has no source timestamp",
+  "inherited_simulation_monitor_band_N": [
+    8.0,
+    26.0
+  ],
+  "band_source": "amir_compliance_control/native_grasp.py NativeGraspMonitor.holding; not a hardware force rating",
+  "missing_values": "JSON null / empty CSV field; never replaced with zero",
+  "channels": {
+    "leader_left": {
+      "range_N": [
+        13.789100179389441,
+        18.33441419258424
+      ],
+      "missing_force_rows": 0,
+      "contact_false_rows": 0,
+      "contact_unknown_rows": 0,
+      "outside_inherited_band_rows": 0
+    },
+    "leader_right": {
+      "range_N": [
+        16.70024809255045,
+        21.227695391483536
+      ],
+      "missing_force_rows": 0,
+      "contact_false_rows": 0,
+      "contact_unknown_rows": 0,
+      "outside_inherited_band_rows": 0
+    },
+    "follower_left": {
+      "range_N": [
+        13.748273689097463,
+        18.434582982638105
+      ],
+      "missing_force_rows": 0,
+      "contact_false_rows": 0,
+      "contact_unknown_rows": 0,
+      "outside_inherited_band_rows": 0
+    },
+    "follower_right": {
+      "range_N": [
+        16.666743062928727,
+        21.289241928939095
+      ],
+      "missing_force_rows": 0,
+      "contact_false_rows": 0,
+      "contact_unknown_rows": 0,
+      "outside_inherited_band_rows": 0
+    }
+  }
+}

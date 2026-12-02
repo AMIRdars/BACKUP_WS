@@ -1,0 +1,26 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>AMIR740 制御ブロック線図</title>
+<style>body{font:16px/1.75 sans-serif;color:#172a3d;max-width:1400px;margin:32px auto;padding:0 24px}object{width:100%;height:auto;min-height:1100px;border:1px solid #ddd}img{max-width:100%}pre{padding:16px;background:#eef3f8;white-space:pre-wrap}table{border-collapse:collapse}td,th{padding:10px;border:1px solid #ccc;text-align:left}</style>
+<h1>AMIR740 追従制御のブロック線図</h1><p>2026-12-01 JST：現在の実コードを読んで作成。制御ソフトや設定の変更・シミュレーションの再実行は行っていません。</p>
+<p><a href="AMIR740_追従制御_ブロック線図.pdf">3ページのPDFを開く</a> ／ <a href="overview.mmd">全体構成のMermaidソース</a> ／ <a href="source_manifest.json">参照コードとハッシュ</a></p>
+<p>直前の <code>compliance_z_round_trip.launch.py</code> はXYZ位置タスクを制御しますが、力覚入力で自由移動する軸はZです。
+<code>z_x_follow_enabled=false</code>、Y方向アドミッタンス入力もゼロです。既存XY搬送と現在のZ搬送を区別して示しています。</p>
+<table><tr><th>量</th><th>意味</th></tr><tr><td>Δp_adm</td><td>局所相互作用力から生成する目標変位。実測変位ではありません。</td></tr>
+<tr><td>e_track = p_ref − p_actual</td><td>同じ座標系にそろえた目標手先と実測手先の差。</td></tr>
+<tr><td>e_arm = FK(q_actual) − p_home^B</td><td>自機ベース座標での、基準アーム位置からの実測偏差。XYモードのX再中心化で使用。</td></tr>
+<tr><td>h_up、h_down</td><td>現在の把持点・姿勢を保って推定する上下方向のIK可動余裕。Zモードの台車始動判定で使用。</td></tr></table>
+<p>追従用のFKと目標は自機のodom座標へそろえます。world物体GTは記録・評価・共通停止監視に限定し、フォロワの追従目標の生成には使いません。
+5DoFアームのため、3位置＋任意3姿勢の完全な独立制御を保証する図ではありません。</p>
+<h2>全体構成</h2><p>リーダーの運動は共通搬送物を介してフォロワに伝わります。フォロワにはリーダー目標・位置・速度を送信しません。</p><p><a href="01_system.svg">SVGを開く</a> ／ <a href="01_system.pdf">PDF</a> ／ <a href="01_system.dot">編集用DOT</a></p><object type="image/svg+xml" data="01_system.svg"><img src="01_system.png"></object><h2>現在の上下用コマンド</h2><p>FzでZアドミッタンスを駆動し、X/Yは開始位置の保持と台車運動の補償に使います。Zの可動余裕に応じて台車が水平X方向に補助します。</p><p><a href="02_current_z.svg">SVGを開く</a> ／ <a href="02_current_z.pdf">PDF</a> ／ <a href="02_current_z.dot">編集用DOT</a></p><object type="image/svg+xml" data="02_current_z.svg"><img src="02_current_z.png"></object><h2>既存のXY搬送モード</h2><p>Xはアーム先行、Yは台車を主軸に配分する別の制御経路です。この図と上下用の図を、同時に有効な1個のXYZ力覚制御として扱わないでください。</p><p><a href="03_xy_mode.svg">SVGを開く</a> ／ <a href="03_xy_mode.pdf">PDF</a> ／ <a href="03_xy_mode.dot">編集用DOT</a></p><object type="image/svg+xml" data="03_xy_mode.svg"><img src="03_xy_mode.png"></object><h2>数式と実装の対応（現在の純Z設定）</h2>
+<pre>ΔFz = Fz_filtered − Fz_ref
+Mz・v_dot + Dz・v = Fz_drive,  Kz = 0
+Δz = ∫v dt（実装は離散積分・飽和・速度/加速度制限付き）
+p_ref^O = p_home^O + [0, 0, Δz]^T
+p_actual^O = t_OB + R_OB FK(q_actual)
+e_track^O = p_ref^O − p_actual^O
+v_des^O = (p_adm[k] − p_adm[k−1]) / Δt + Kp e_track^O（軸別飽和）
+v_arm^B = R_OB^T v_des^O − [vx − wz py, vy + wz px, 0]^T
+q_dot_primary = J_xyz^T (J_xyz J_xyz^T + λ² I)^−1 v_arm^B
+→ 零空間で姿勢残差を低減 → 関節制限 → 位置軌道 → 安全ゲート → 既存controller</pre>
+<p>v_desの送り項には、50 Hz周期中に実際に積分されたアドミッタンス変位の変化率を使います。
+Fz_driveは不感帯と、指定時に有効となる力変化率制限・反転確認の影響を受けます。
+そのため、Mz・v_dot + Dz・v の線形方程式だけで実装全体を表すものではありません。</p></html>

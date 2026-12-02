@@ -1,0 +1,126 @@
+{
+  "passed": true,
+  "checks": {
+    "measured_motion_and_hold": true,
+    "leader_compensation_diagnostics_present": true,
+    "leader_diagnostics_cover_base_motion_within_existing_watchdog": true,
+    "leader_diagnostic_sim_time_fresh": true,
+    "leader_diagnostic_odom_source_stamp_s_fresh": true,
+    "leader_endpoint_within_position_tolerance": true,
+    "leader_same_direction_and_substantial_actual_progress": true,
+    "leader_cross_track_within_position_tolerance": true,
+    "leader_actual_X_progress_80_to_120_percent": true,
+    "leader_actual_Y_progress_80_to_120_percent": true,
+    "follower_endpoint_within_position_tolerance": true,
+    "follower_same_direction_and_substantial_actual_progress": true,
+    "follower_cross_track_within_position_tolerance": true,
+    "follower_actual_X_progress_80_to_120_percent": true,
+    "follower_actual_Y_progress_80_to_120_percent": true,
+    "object_endpoint_within_position_tolerance": true,
+    "object_same_direction_and_substantial_actual_progress": true,
+    "object_cross_track_within_position_tolerance": true,
+    "object_actual_X_progress_80_to_120_percent": true,
+    "object_actual_Y_progress_80_to_120_percent": true,
+    "leader_evaluation_receipt_age_valid": true,
+    "follower_evaluation_receipt_age_valid": true,
+    "object_evaluation_receipt_age_valid": true,
+    "leader_measured_final_error_within_position_tolerance": true,
+    "measured_3D_following_within_user_tolerance": true,
+    "leader_grasp_translation_within_position_tolerance": true,
+    "leader_base_actual_yaw_below_existing_2mrad": true,
+    "leader_base_actual_endpoint_within_position_tolerance": true,
+    "leader_base_actual_moves_in_requested_direction": true,
+    "leader_base_cmd_bounded_translation_zero_yaw": true,
+    "leader_rover_twist_bounded_translation_zero_yaw": true,
+    "leader_base_final_reference_bounded_translation_zero_yaw": true,
+    "leader_measured_metric_speed_below_0_006": true,
+    "leader_base_path_tracking_within_position_tolerance": true,
+    "leader_velocity_residual_matches_measured_compensation": true,
+    "leader_native_left_contact_continuous": true,
+    "leader_native_left_within_inherited_force_band": true,
+    "leader_native_right_contact_continuous": true,
+    "leader_native_right_within_inherited_force_band": true,
+    "follower_grasp_translation_within_position_tolerance": true,
+    "follower_base_actual_yaw_below_existing_2mrad": true,
+    "follower_base_actual_drift_below_existing_1mm": true,
+    "follower_odom_speed_below_existing_guard": true,
+    "follower_base_cmd_all_zero": true,
+    "follower_rover_twist_all_zero": true,
+    "follower_base_final_reference_all_zero": true,
+    "follower_native_left_contact_continuous": true,
+    "follower_native_left_within_inherited_force_band": true,
+    "follower_native_right_contact_continuous": true,
+    "follower_native_right_within_inherited_force_band": true,
+    "object_rotation_below_existing_0_01rad": true
+  },
+  "phase": 2,
+  "samples": 2653,
+  "t0_sim_s": 198.22,
+  "end_sim_s": 221.124,
+  "requested_world_xy_m": [
+    0.03,
+    0.002
+  ],
+  "metrics": {
+    "leader": {
+      "world_displacement_xyz_m": [
+        0.029973772845947266,
+        0.001974966546475847,
+        -7.271081159387904e-07
+      ],
+      "projected_progress_m": 0.030038758491140762,
+      "endpoint_error_m": 3.6263839996116746e-05,
+      "legacy_world_offset_change_peak_m": 6.370370546007383e-05,
+      "grasp_translation_residual_peak_m": 6.370370546007383e-05,
+      "base_GT_drift_peak_m": 0.019990671241791377,
+      "base_GT_yaw_drift_peak_rad": 4.9090454640847755e-05,
+      "base_world_displacement_xy_m": [
+        0.019976554436679228,
+        -0.0007511388259012501
+      ],
+      "left_force_range_N": [
+        15.811700444347403,
+        17.25761033768686
+      ],
+      "right_force_range_N": [
+        19.296000839416337,
+        20.206630644995005
+      ]
+    },
+    "follower": {
+      "world_displacement_xyz_m": [
+        0.03011392344354813,
+        0.0019729285872279057,
+        2.032230199677798e-06
+      ],
+      "projected_progress_m": 0.030178463114258976,
+      "endpoint_error_m": 0.00011711337386876748,
+      "legacy_world_offset_change_peak_m": 0.0001035544867176429,
+      "grasp_translation_residual_peak_m": 0.0001035544867176429,
+      "base_GT_drift_peak_m": 3.016496275121074e-05,
+      "base_GT_yaw_drift_peak_rad": 2.243474738161666e-05,
+      "left_force_range_N": [
+        16.42735473188719,
+        18.532608023086617
+      ],
+      "right_force_range_N": [
+        19.255944184280196,
+        21.47718314457271
+      ]
+    },
+    "object": {
+      "world_displacement_xyz_m": [
+        0.030022203380184614,
+        0.0020163334015674632,
+        4.681921217386531e-07
+      ],
+      "projected_progress_m": 0.030089833441659025,
+      "endpoint_error_m": 2.7567903479398184e-05,
+      "rotation_peak_rad": 0.0003085439045641655
+    }
+  },
+  "peak_3D_following_error_m": 0.00014036787007085008,
+  "position_tracking_tolerance_m": 0.01,
+  "follower_tolerance_m": 0.01,
+  "GT_usage": "evaluation only, asynchronous observer rows; receipt ages retained, no invented source timestamps"
+}

@@ -1,0 +1,55 @@
+{
+  "scope": "simulation_position_servo_response_only",
+  "passed": true,
+  "ungrasped": true,
+  "joint_names": [
+    "Joint_1",
+    "Joint_2",
+    "Joint_3",
+    "Joint_4",
+    "Joint_5"
+  ],
+  "normalized_urdf_sha256": "6256ca3c3415d82ab20f5cd84c9b7defe1871c2fd8025106445494874ec87409",
+  "position_proportional_gain": 0.1,
+  "controller_update_rate_hz": 250,
+  "open_loop_control": true,
+  "joint_response": {
+    "Joint_1": {
+      "samples": 582,
+      "velocity_gain_s_inv": 24.957951047678375,
+      "verified": true
+    },
+    "Joint_2": {
+      "samples": 674,
+      "velocity_gain_s_inv": 24.720311818689286,
+      "verified": true
+    },
+    "Joint_3": {
+      "samples": 685,
+      "velocity_gain_s_inv": 24.720098503126735,
+      "verified": true
+    },
+    "Joint_4": {
+      "samples": 515,
+      "velocity_gain_s_inv": 24.715989950544692,
+      "verified": true
+    },
+    "Joint_5": {
+      "samples": 0,
+      "velocity_gain_s_inv": null,
+      "verified": false
+    }
+  },
+  "joint_compensation_s": [
+    0.04,
+    0.04,
+    0.04,
+    0.04,
+    0.0
+  ],
+  "probe": "/home/dars5070/ros2_humble_ws/audits/arm_only_speed_20261109/servo_probe_01",
+  "jtc_samples_sha256": "516ad84700e57fbf6053142fb251982b8b0689d1657b87f93d9c288fee814b56",
+  "plugin_library_sha256": "67d4edf1790a1aec2570d59d6ed8cee8b98e8a4f1a579fb826133b823c437b35",
+  "source": "https://github.com/ros-controls/gz_ros2_control/blob/0.7.20/gz_ros2_control/src/gz_system.cpp",
+  "limitations": "Unexcited joints have zero compensation; this is not a force/load certification."
+}

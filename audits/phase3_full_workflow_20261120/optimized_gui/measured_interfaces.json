@@ -1,0 +1,126 @@
+{
+  "/follower/base_cmd": [
+    {
+      "node": "/follower/follower_arm_only",
+      "types": "geometry_msgs/msg/TwistStamped"
+    }
+  ],
+  "/follower/rover_twist": [
+    {
+      "node": "/follower/actuator_interlock",
+      "types": "geometry_msgs/msg/Twist"
+    }
+  ],
+  "/follower/mecanum_drive_controller/reference_unstamped": [
+    {
+      "node": "/follower/rover_twist_relay_ign",
+      "types": "geometry_msgs/msg/Twist"
+    }
+  ],
+  "/follower/arm_controller/joint_trajectory": [
+    {
+      "node": "/follower/actuator_interlock",
+      "types": "trajectory_msgs/msg/JointTrajectory"
+    }
+  ],
+  "/leader/base_cmd": [
+    {
+      "node": "/leader/leader_trajectory_node",
+      "types": "geometry_msgs/msg/TwistStamped"
+    }
+  ],
+  "/leader/arm_controller/joint_trajectory": [
+    {
+      "node": "/leader/actuator_interlock",
+      "types": "trajectory_msgs/msg/JointTrajectory"
+    }
+  ],
+  "/follower/follower_arm_only/subscriptions": [
+    [
+      "/clock",
+      [
+        "rosgraph_msgs/msg/Clock"
+      ]
+    ],
+    [
+      "/follower/grasp/state",
+      [
+        "std_msgs/msg/String"
+      ]
+    ],
+    [
+      "/follower/joint_states",
+      [
+        "sensor_msgs/msg/JointState"
+      ]
+    ],
+    [
+      "/follower/mecanum_drive_controller/odometry",
+      [
+        "nav_msgs/msg/Odometry"
+      ]
+    ],
+    [
+      "/follower/wrench_filtered",
+      [
+        "geometry_msgs/msg/WrenchStamped"
+      ]
+    ],
+    [
+      "/follower/wrench_status",
+      [
+        "std_msgs/msg/String"
+      ]
+    ],
+    [
+      "/transport/emergency_stop",
+      [
+        "std_msgs/msg/Bool"
+      ]
+    ],
+    [
+      "/transport/interlock/follower",
+      [
+        "std_msgs/msg/String"
+      ]
+    ],
+    [
+      "/transport/safety/follower",
+      [
+        "std_msgs/msg/String"
+      ]
+    ],
+    [
+      "/transport/safety_permit",
+      [
+        "std_msgs/msg/Bool"
+      ]
+    ]
+  ],
+  "/follower/wrench_preprocessor/subscriptions": [
+    [
+      "/clock",
+      [
+        "rosgraph_msgs/msg/Clock"
+      ]
+    ],
+    [
+      "/follower/ft_sensor",
+      [
+        "geometry_msgs/msg/WrenchStamped"
+      ]
+    ],
+    [
+      "/follower/joint_states",
+      [
+        "sensor_msgs/msg/JointState"
+      ]
+    ],
+    [
+      "/follower/mecanum_drive_controller/odometry",
+      [
+        "nav_msgs/msg/Odometry"
+      ]
+    ]
+  ]
+}

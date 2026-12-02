@@ -1,0 +1,66 @@
+[INFO] [launch]: All log files can be found below /home/dars5070/.ros/log/2026-12-02-11-21-36-694089-dars5070-Katana-15-HX-B14WGK-663168
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [native_grasp_monitor-1]: process started with pid [663188]
+[INFO] [native_grasp_monitor-2]: process started with pid [663190]
+[INFO] [z_grip_position_hold-3]: process started with pid [663192]
+[INFO] [z_grip_position_hold-4]: process started with pid [663194]
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [z_grip_position_hold-4]: sending signal 'SIGINT' to process[z_grip_position_hold-4]
+[INFO] [z_grip_position_hold-3]: sending signal 'SIGINT' to process[z_grip_position_hold-3]
+[INFO] [native_grasp_monitor-2]: sending signal 'SIGINT' to process[native_grasp_monitor-2]
+[INFO] [native_grasp_monitor-1]: sending signal 'SIGINT' to process[native_grasp_monitor-1]
+[z_grip_position_hold-4] Traceback (most recent call last):
+[z_grip_position_hold-4]   File "/home/dars5070/ros2_humble_ws/install/amir_compliance_control/lib/amir_compliance_control/z_grip_position_hold", line 33, in <module>
+[z_grip_position_hold-4]     sys.exit(load_entry_point('amir-compliance-control', 'console_scripts', 'z_grip_position_hold')())
+[z_grip_position_hold-4]   File "/home/dars5070/ros2_humble_ws/build/amir_compliance_control/amir_compliance_control/z_grip_position_hold.py", line 68, in main
+[z_grip_position_hold-4]     node.destroy_node()
+[z_grip_position_hold-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1687, in destroy_node
+[z_grip_position_hold-4]     self.destroy_subscription(self._subscriptions[0])
+[z_grip_position_hold-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1583, in destroy_subscription
+[z_grip_position_hold-4]     subscription.destroy()
+[z_grip_position_hold-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/subscription.py", line 80, in destroy
+[z_grip_position_hold-4]     self.handle.destroy_when_not_in_use()
+[z_grip_position_hold-4] KeyboardInterrupt
+[z_grip_position_hold-3] Traceback (most recent call last):
+[z_grip_position_hold-3]   File "/home/dars5070/ros2_humble_ws/install/amir_compliance_control/lib/amir_compliance_control/z_grip_position_hold", line 33, in <module>
+[z_grip_position_hold-3]     sys.exit(load_entry_point('amir-compliance-control', 'console_scripts', 'z_grip_position_hold')())
+[z_grip_position_hold-3]   File "/home/dars5070/ros2_humble_ws/build/amir_compliance_control/amir_compliance_control/z_grip_position_hold.py", line 68, in main
+[z_grip_position_hold-3]     node.destroy_node()
+[z_grip_position_hold-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1691, in destroy_node
+[z_grip_position_hold-3]     self.destroy_service(self._services[0])
+[z_grip_position_hold-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1615, in destroy_service
+[z_grip_position_hold-3]     service.destroy()
+[z_grip_position_hold-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/service.py", line 93, in destroy
+[z_grip_position_hold-3]     self.__service.destroy_when_not_in_use()
+[z_grip_position_hold-3] KeyboardInterrupt
+[native_grasp_monitor-1] Traceback (most recent call last):
+[native_grasp_monitor-1]   File "/home/dars5070/ros2_humble_ws/install/amir_compliance_control/lib/amir_compliance_control/native_grasp_monitor", line 33, in <module>
+[native_grasp_monitor-1]     sys.exit(load_entry_point('amir-compliance-control', 'console_scripts', 'native_grasp_monitor')())
+[native_grasp_monitor-1]   File "/home/dars5070/ros2_humble_ws/build/amir_compliance_control/amir_compliance_control/native_grasp.py", line 302, in main
+[native_grasp_monitor-1]     node.destroy_node()
+[native_grasp_monitor-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1691, in destroy_node
+[native_grasp_monitor-1]     self.destroy_service(self._services[0])
+[native_grasp_monitor-1] KeyboardInterrupt
+[native_grasp_monitor-2] Exception ignored in: <coroutine object Executor._make_handler.<locals>.handler at 0x7369d5458cf0>
+[native_grasp_monitor-2] Traceback (most recent call last):
+[native_grasp_monitor-2]   File "/usr/lib/python3.10/warnings.py", line 506, in _warn_unawaited_coroutine
+[native_grasp_monitor-2]     warn(msg, category=RuntimeWarning, stacklevel=2, source=coro)
+[native_grasp_monitor-2]   File "/usr/lib/python3.10/warnings.py", line 112, in _showwarnmsg
+[native_grasp_monitor-2]     _showwarnmsg_impl(msg)
+[native_grasp_monitor-2]   File "/usr/lib/python3.10/warnings.py", line 28, in _showwarnmsg_impl
+[native_grasp_monitor-2]     text = _formatwarnmsg(msg)
+[native_grasp_monitor-2]   File "/usr/lib/python3.10/warnings.py", line 128, in _formatwarnmsg
+[native_grasp_monitor-2]     return _formatwarnmsg_impl(msg)
+[native_grasp_monitor-2]   File "/usr/lib/python3.10/warnings.py", line 56, in _formatwarnmsg_impl
+[native_grasp_monitor-2]     import tracemalloc
+[native_grasp_monitor-2]   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+[native_grasp_monitor-2]   File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+[native_grasp_monitor-2]   File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+[native_grasp_monitor-2]   File "<frozen importlib._bootstrap_external>", line 879, in exec_module
+[native_grasp_monitor-2]   File "<frozen importlib._bootstrap_external>", line 975, in get_code
+[native_grasp_monitor-2]   File "<frozen importlib._bootstrap_external>", line 1074, in get_data
+[native_grasp_monitor-2] KeyboardInterrupt: 
+[ERROR] [native_grasp_monitor-1]: process has died [pid 663188, exit code -2, cmd '/home/dars5070/ros2_humble_ws/install/amir_compliance_control/lib/amir_compliance_control/native_grasp_monitor --ros-args -r __ns:=/leader --params-file /tmp/launch_params_4mr1d47h'].
+[ERROR] [z_grip_position_hold-3]: process has died [pid 663192, exit code -2, cmd '/home/dars5070/ros2_humble_ws/install/amir_compliance_control/lib/amir_compliance_control/z_grip_position_hold --ros-args -r __ns:=/leader --params-file /tmp/launch_params_7376obns'].
+[ERROR] [z_grip_position_hold-4]: process has died [pid 663194, exit code -2, cmd '/home/dars5070/ros2_humble_ws/install/amir_compliance_control/lib/amir_compliance_control/z_grip_position_hold --ros-args -r __ns:=/follower --params-file /tmp/launch_params_wbyhh9op'].
+[INFO] [native_grasp_monitor-2]: process has finished cleanly [pid 663190]

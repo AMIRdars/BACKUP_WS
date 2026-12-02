@@ -1,0 +1,47 @@
+{
+  "scope": "unchanged native URDF, numeric fixed-orientation XYZ preflight; not physical force qualification",
+  "displacement_xyz_m": [
+    0.0,
+    0.0,
+    0.005
+  ],
+  "duration_s": 9.375,
+  "arms": {
+    "leader": {
+      "peak_joint_speed_rad_s": 0.0031805562364256865,
+      "peak_joint_acceleration_rad_s2": 0.0010437263060958768,
+      "end_q": [
+        -1.2300048083849558e-21,
+        1.4030789084839546,
+        -1.5871784522533048,
+        0.1840995464115314,
+        1.570796
+      ]
+    },
+    "follower": {
+      "peak_joint_speed_rad_s": 0.0031805562364256865,
+      "peak_joint_acceleration_rad_s2": 0.0010437263060958768,
+      "end_q": [
+        -1.2300048083849558e-21,
+        1.4030789084839546,
+        -1.5871784522533048,
+        0.1840995464115314,
+        1.570796
+      ]
+    }
+  },
+  "ascent_profile": "quintic position",
+  "speed_policy": {
+    "joint_speed_rad_s": 0.03,
+    "joint_acceleration_rad_s2": 0.15,
+    "tcp_acceleration_m_s2": 0.0012,
+    "selected_speed_m_s": 0.001,
+    "return_speed_m_s": 0.001,
+    "reverse_distance_limit_m": 0.005,
+    "trajectory_start_delay_s": 0.0,
+    "follower_acceleration_limit_m_s2": [
+      0.02,
+      0.02
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+digraph system {
+
+  graph [rankdir=TB, bgcolor="white", fontname="Noto Sans CJK JP", fontsize=19,
+         labelloc=t, pad=.3, nodesep=.35, ranksep=.4, splines=polyline];
+  node [shape=box, style="rounded,filled", fillcolor="#eaf2ff", color="#42638b",
+        fontname="Noto Sans CJK JP", fontsize=12, margin=".14,.10"];
+  edge [fontname="Noto Sans CJK JP", fontsize=10, color="#42638b", arrowsize=.7];
+
+  graph [label="AMIR740：アーム先行・台車補助の全体構成\n現在の上下用launchを基準（追従指令はリーダーだけ）", size="16.5,11.7"];
+  goal [label="操作者の搬送指令\n直前の設定：Z +250 mm → 開始高さへ下降"];
+  lead [label="リーダー目標生成・アーム制御\n自分の関節・FK・odomを使用\n搬送中のリーダー台車指令はゼロ"];
+  payload [label="共通搬送物・摩擦接触把持\nリーダーの運動が物体を介して相互作用力を発生", fillcolor="#fff0d7"];
+  ft [label="フォロワ自身のF/T\nセンサ変換・静止基準・LPF\n有効な軸の相互作用力を取り出す"];
+  adm [label="局所アドミッタンス\n力 → 速度 → 変位目標\n現在のZモード：Kz = 0、X/Yは位置保持"];
+  track [label="手先位置フィードバック\np_ref − p_actual = e_track\n目標手先速度を生成"];
+  alloc [label="アーム優先の運動配分\n実測台車速度成分を引く\nDLS → 5関節の位置軌道"];
+  arm [label="安全ゲート → 最終単一writer\n既存arm_controller\nフォロワのアームが連続追従"];
+  base_policy [label="姿勢・可動域の余裕から台車補助を判定\nZ：上下IK余裕と水平移動候補を比較\nX/Y搬送の配分は別モード（図3）", fillcolor="#e7f6ec"];
+  base [label="同じ安全構成 → 最終単一writer\n既存mecanum_drive_controller\nZモード：必要時だけ低速X移動", fillcolor="#e7f6ec"];
+  local [label="フォロワの実測関節角・速度＋自身のodom\nFK・座標変換 → p_actual、台車実速度"];
+  monitor [label="共通の安全停止監視\n接触・F/T・関節・特異点・時刻・台車移動\n評価用GTの変位差監視はここだけ", fillcolor="#fdecec", color="#ad4b4b"];
+  stop [label="異常時：両機停止・把持保持", fillcolor="#fdecec", color="#ad4b4b"];
+  note [shape=note, label="情報境界\nリーダーの位置・速度・目標をフォロワへ送らない。\n物体GTは追従目標を生成せず、記録・評価・共通停止に限定。", fillcolor="#f4f4f4"];
+  goal -> lead -> payload -> ft -> adm -> track -> alloc -> arm;
+  arm -> payload [constraint=false, label="実運動・接触", color="#b17b22"];
+  track -> base_policy [label="目標把持点"];
+  local -> base_policy [label="自分の姿勢・可動域"];
+  base_policy -> base -> payload [constraint=false];
+  local -> track [constraint=false, label="実測位置の負帰還"];
+  local -> alloc [constraint=false, label="実測台車速度"];
+  arm -> local [style=dashed, constraint=false];
+  base -> local [style=dashed, constraint=false];
+  payload -> monitor [style=dashed, label="接触・反力・評価記録"];
+  monitor -> stop [color="#ad4b4b"];
+  stop -> lead [style=dashed, color="#ad4b4b", constraint=false];
+  stop -> arm [style=dashed, color="#ad4b4b", constraint=false];
+  stop -> base [style=dashed, color="#ad4b4b", constraint=false];
+  {rank=same; arm; base; note;}
+}

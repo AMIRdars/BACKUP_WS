@@ -1,0 +1,112 @@
+{
+  "scenarios": [
+    "avoid",
+    "over",
+    "regrasp"
+  ],
+  "payload_mass_kg": 1.0,
+  "payload_initial_center_z_m": 0.65,
+  "assumed_not_calibrated": [
+    "robot_width_assumed",
+    "support_height",
+    "transport_bottom",
+    "contact_mu"
+  ],
+  "automatic_transport": false,
+  "over_required_bottom_m": 0.28,
+  "over_reference_lift_m": 0.0,
+  "configuration": {
+    "common": {
+      "floor": [
+        10.0,
+        6.0
+      ],
+      "gravity": 9.81,
+      "max_step_size": 0.001,
+      "payload_size": [
+        1.5,
+        0.2,
+        0.1
+      ],
+      "payload_mass": 1.0,
+      "transport_bottom": 0.6,
+      "support_height": 0.6,
+      "payload_initial_gap": 0.0,
+      "start_center": [
+        -3.5,
+        0.0
+      ],
+      "goal_center": [
+        3.5,
+        0.0
+      ],
+      "robot_width_assumed": 0.45,
+      "clearance": 0.05,
+      "robot_spawn_z": 0.03,
+      "contact_mu": 1.0
+    },
+    "avoid": {
+      "aisle_width": 3.5,
+      "bypass_width": 1.25,
+      "obstacle_length": 0.6,
+      "obstacle_height": 0.8,
+      "obstacle_x": 0.0,
+      "bypass_lane_y": -1.125,
+      "spawn": {
+        "leader": [
+          -4.65,
+          -0.2,
+          0.0
+        ],
+        "follower": [
+          -2.35,
+          -0.2,
+          3.141592653589793
+        ]
+      }
+    },
+    "over": {
+      "aisle_width": 2.9,
+      "obstacle_size": [
+        0.6,
+        0.65,
+        0.23
+      ],
+      "obstacle_x": 0.0,
+      "robot_lane_y": 1.05,
+      "initial_spawn_x_offset_m": -0.2,
+      "spawn": {
+        "leader": [
+          -3.7,
+          -1.05,
+          1.5707963267948966
+        ],
+        "follower": [
+          -3.7,
+          1.05,
+          -1.5707963267948966
+        ]
+      }
+    },
+    "regrasp": {
+      "aisle_width": 4.0,
+      "gap": 0.7,
+      "gate_length": 1.5,
+      "gate_height": 1.6,
+      "gate_x": 1.0,
+      "support_x": -1.5,
+      "spawn": {
+        "leader": [
+          -3.95,
+          -0.65,
+          1.5707963267948966
+        ],
+        "follower": [
+          -3.05,
+          0.65,
+          -1.5707963267948966
+        ]
+      }
+    }
+  }
+}
